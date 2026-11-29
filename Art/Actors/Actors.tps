@@ -335,6 +335,8 @@
             <key type="filename">Penitent-assets/Move04.png</key>
             <key type="filename">Penitent-assets/Move05.png</key>
             <key type="filename">Penitent-assets/Move06.png</key>
+            <key type="filename">Penitent-assets/Move07.png</key>
+            <key type="filename">Penitent-assets/Move08.png</key>
             <key type="filename">Penitent-assets/MoveCarry01.png</key>
             <key type="filename">Penitent-assets/MoveCarry02.png</key>
             <key type="filename">Penitent-assets/MoveCarry03.png</key>
@@ -351,6 +353,14 @@
             <key type="filename">Penitent-assets/MoveFast06.png</key>
             <key type="filename">Penitent-assets/MoveFast07.png</key>
             <key type="filename">Penitent-assets/MoveFast08.png</key>
+            <key type="filename">Penitent-assets/PickUp01.png</key>
+            <key type="filename">Penitent-assets/PickUp02.png</key>
+            <key type="filename">Penitent-assets/PickUp03.png</key>
+            <key type="filename">Penitent-assets/PickUp04.png</key>
+            <key type="filename">Penitent-assets/PickUp05.png</key>
+            <key type="filename">Penitent-assets/PickUp06.png</key>
+            <key type="filename">Penitent-assets/PickUp07.png</key>
+            <key type="filename">Penitent-assets/PickUp08.png</key>
             <key type="filename">Penitent-assets/Place01.png</key>
             <key type="filename">Penitent-assets/Place02.png</key>
             <key type="filename">Penitent-assets/Place03.png</key>
@@ -361,6 +371,9 @@
             <key type="filename">Penitent-assets/Punch03.png</key>
             <key type="filename">Penitent-assets/Punch04.png</key>
             <key type="filename">Penitent-assets/Punch05.png</key>
+            <key type="filename">Penitent-assets/Punch06.png</key>
+            <key type="filename">Penitent-assets/Punch07.png</key>
+            <key type="filename">Penitent-assets/Punch08.png</key>
             <key type="filename">Penitent-assets/RaiseArm01.png</key>
             <key type="filename">Penitent-assets/RaiseArm02.png</key>
             <key type="filename">Penitent-assets/RaiseArm03.png</key>
@@ -376,6 +389,8 @@
             <key type="filename">Penitent-assets/RestOut01.png</key>
             <key type="filename">Penitent-assets/RestOut02.png</key>
             <key type="filename">Penitent-assets/RestOut03.png</key>
+            <key type="filename">Penitent-assets/Stand01.png</key>
+            <key type="filename">Penitent-assets/Stand02.png</key>
             <key type="filename">Penitent-assets/StandCarry01.png</key>
             <key type="filename">Penitent-assets/StandUp01.png</key>
             <key type="filename">Penitent-assets/StandUp02.png</key>
@@ -520,34 +535,6 @@
                 <rect>7,6,14,12</rect>
                 <key>scale9Paddings</key>
                 <rect>7,6,14,12</rect>
-                <key>scale9FromFile</key>
-                <false/>
-            </struct>
-            <key type="filename">Penitent-assets/Move07.png</key>
-            <key type="filename">Penitent-assets/Move08.png</key>
-            <key type="filename">Penitent-assets/PickUp01.png</key>
-            <key type="filename">Penitent-assets/PickUp02.png</key>
-            <key type="filename">Penitent-assets/PickUp03.png</key>
-            <key type="filename">Penitent-assets/PickUp04.png</key>
-            <key type="filename">Penitent-assets/PickUp05.png</key>
-            <key type="filename">Penitent-assets/PickUp06.png</key>
-            <key type="filename">Penitent-assets/PickUp07.png</key>
-            <key type="filename">Penitent-assets/PickUp08.png</key>
-            <key type="filename">Penitent-assets/Punch06.png</key>
-            <key type="filename">Penitent-assets/Punch07.png</key>
-            <key type="filename">Penitent-assets/Punch08.png</key>
-            <key type="filename">Penitent-assets/Stand01.png</key>
-            <struct type="IndividualSpriteSettings">
-                <key>pivotPoint</key>
-                <point_f>0.5,0.5</point_f>
-                <key>spriteScale</key>
-                <double>1</double>
-                <key>scale9Enabled</key>
-                <false/>
-                <key>scale9Borders</key>
-                <rect>7,5,14,11</rect>
-                <key>scale9Paddings</key>
-                <rect>7,5,14,11</rect>
                 <key>scale9FromFile</key>
                 <false/>
             </struct>

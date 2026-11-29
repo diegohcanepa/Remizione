@@ -17,7 +17,6 @@ namespace Remizione
         private readonly Sprite icon = new(Atlases.UI.HeartIcon) { PivotOrigin = RectanglePoint.Center, Position = new(8) };
         private int lastHp = int.MinValue;
         private int lastMaxHp = int.MinValue;
-        private readonly FlatMeter meter;
         private readonly FloatTween rotationTween = new();
         private readonly Vector2Tween scaleTween = new();
 
@@ -29,11 +28,6 @@ namespace Remizione
         public UIPlayerHPMeter(GameSession session)
             : base(session)
         {
-            this.meter = new(Colors.HPMeterPlayer.Border, Colors.HPMeterPlayer.Back, Colors.HPMeterPlayer.Fore, Colors.HPMeterPlayer.Diff, new(21, 4), 0)
-            {
-                Position = icon.BoundingBox.GetPoint(RectanglePoint.Right, 10.5f, -3),
-            };
-
             container.Position = icon.BoundingBox.GetPoint(RectanglePoint.Right, -1, -1);
 
             this.capacityMeter = new()
@@ -70,8 +64,6 @@ namespace Remizione
 
             lastHp = actor.HP;
             lastMaxHp = actor.MaxHP;
-            meter.MaximumValue = lastMaxHp;
-            meter.Value = lastHp;
 
             capacityMeter.CurrentAmount = lastHp;
             capacityMeter.MaximumAmount = lastMaxHp;
@@ -109,7 +101,6 @@ namespace Remizione
                 Refresh();
 
             icon.Update(gameTime);
-            meter.Update(gameTime);
         }
 
         #endregion

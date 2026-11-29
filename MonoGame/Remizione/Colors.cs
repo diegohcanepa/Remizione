@@ -43,31 +43,13 @@ namespace Remizione
         // DestinationMark
         internal static Color DestinationMark { get; } = Palette.AmountText;
 
-        // HPMeterActor
-        internal static class HPMeterActor
+        // HPMeter
+        internal static class HPMeter
         {
             internal static Color Back { get; } = Palette.TerraDarker;
             internal static Color Border { get; } = Palette.AlmostBlack;
             internal static Color Diff { get; } = Palette.Orange;
             internal static Color Fore { get; } = new(145, 56, 56);
-        }
-
-        // HPMeterPlayer
-        internal static class HPMeterPlayer
-        {
-            internal static Color Back { get; } = Palette.AmountTextDark;
-            internal static Color Border { get; } = Palette.AlmostBlack;
-            internal static Color Diff { get; } = Palette.RedBloody;
-            internal static Color Fore { get; } = Palette.AmountText;
-        }
-
-        // HPMeterProp
-        internal static class HPMeterProp
-        {
-            internal static Color Back { get; } = Palette.TerraDarker;
-            internal static Color Border { get; } = Palette.AlmostBlack;
-            internal static Color Diff { get; } = Palette.TerraLight;
-            internal static Color Fore { get; } = Palette.Terra;
         }
 
         // Inventory
@@ -117,7 +99,7 @@ namespace Remizione
             internal static Vector4 Highlight { get; } = (Color.WhiteSmoke * .5f).ToVector4();
 
             // SubText
-            internal static Color SubText { get; } = Palette.Text;
+            internal static Color SubText { get; } = Palette.AmountText;
 
             // Tooltip
             internal static Color Tooltip { get; } = Palette.Text;

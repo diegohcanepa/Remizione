@@ -138,11 +138,14 @@ namespace Remizione
         // DrawInteractionTargetMarker
         private void DrawInteractionTargetMarker(GameTime gameTime)
         {
-            if (InteractionData.Target?.IsHPMeterVisible == false)
+            if (InteractionData.Target?.IsHPMeterVisible() == false)
             {
-                Game.SpriteBatch.Begin(Camera);
-                interactionTargetMarker.Draw(gameTime);
-                Game.SpriteBatch.End();
+                if (Player?.IsMoving == true)
+                {
+                    Game.SpriteBatch.Begin(Camera);
+                    interactionTargetMarker.Draw(gameTime);
+                    Game.SpriteBatch.End();
+                }
             }
         }
 
@@ -221,7 +224,7 @@ namespace Remizione
             {
                 foreach (var orb in room.Children.OfType<Orb>())
                 {
-                    if (orb.ItemReward is {  ItemKind: ItemKind.Key } itemDef)
+                    if (orb.ItemReward is { ItemKind: ItemKind.Key } itemDef)
                     {
                         var value = $"{itemDef.Name}|{XmlConvert.ToString(orb.ItemRewardAmount)}|{room.Name}|{DataConvert.ToString(orb.Position)}";
                         list.Add(value);
@@ -284,11 +287,14 @@ namespace Remizione
             SepiaEffect.Draw(gameTime);
 
             ApplyGrainEffect();
-            DrawInteractionTargetMarker(gameTime);
+
             DrawFlyOffs(gameTime);
 
             if (Player != null && !Player.IsDead)
+            {
+                DrawInteractionTargetMarker(gameTime);
                 HUD?.Draw(gameTime);
+            }
 
             console?.Draw(gameTime);
 

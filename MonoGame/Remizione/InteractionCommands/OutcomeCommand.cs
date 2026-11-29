@@ -12,7 +12,7 @@ namespace Remizione.InteractionCommands
         // CanExecute
         public override bool CanExecute(InteractionData data, Actor player, GameThing target, Verb verb)
         {
-            if (player.Session.InteractionContext.UnarmedAttackMode)
+            if (player.Session.InteractionContext.UnarmedAttackMode && target is not Orb)
                 return false;
 
             var heldItem = player.Session.InteractionContext.HeldItem;

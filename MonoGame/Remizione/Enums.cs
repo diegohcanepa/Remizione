@@ -90,6 +90,9 @@ namespace Remizione
     // FloatingMessage
     public enum FloatingMessage { Failed, Success }
 
+    // HPMeterDisplayMode
+    public enum HPMeterDisplayMode { HoverAndDamage, DamageOnly }
+
     // ImpactType
     public enum ImpactType { Low, Medium, High }
 

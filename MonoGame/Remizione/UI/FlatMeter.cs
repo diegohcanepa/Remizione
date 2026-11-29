@@ -35,7 +35,7 @@ namespace Remizione
             {
                 Color = borderColor,
                 ScaleY = size.Y,
-                ScaleX = size.X + (BorderSize.X * 2) // ancho fijo para el container
+                ScaleX = size.X + (BorderSize.X * 2)
             };
 
             // Back
@@ -217,6 +217,8 @@ namespace Remizione
 
                     field = value;
                     fore.ScaleX = newWidth;
+
+                    Invalidate();
                 }
             }
         }

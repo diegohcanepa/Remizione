@@ -73,7 +73,7 @@ namespace Remizione
                 player.FaceTo(target);
                 Clear();
             }
-            else if (moveToResult == MoveToResult.LessThan1px || destination == Vector2.Zero)
+            else if (moveToResult == MoveToResult.LessThan2px || destination == Vector2.Zero)
             {
                 // Medir cuánto se desplazó el target desde que se inició la orden
                 float targetDisplacement = Vector2.Distance(target.Position, this.TargetPosition);
@@ -195,7 +195,7 @@ namespace Remizione
         }
 
         // IsAttack
-        public bool IsAttack => activeCommand == combatCommand;
+        public bool IsAttack => activeCommand == combatCommand || activeCommand == unarmedAttackCommand;
 
         // ProcessPrimaryAction
         public void ProcessPrimaryAction(Actor player)

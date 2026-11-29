@@ -40,10 +40,6 @@ namespace Remizione
 
         #endregion
 
-        // CanHideLoot
-        [ScriptProperty]
-        public bool CanHideLoot { get; set; }
-
         // GetHeldPropImageName
         public override string GetHeldPropImageName()
         {

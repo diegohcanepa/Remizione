@@ -18,7 +18,9 @@ namespace Remizione
 
         private Blinker<float>? blinkTimer;
         private BloodSplash? bloodSplash;
+        private FloatTween? breathTween;
         private readonly StateMachine<Actor>? combatMachine;
+        private FloatTween? creepTween;
         private ParticlePopEffect? footstepEffect;
         private SpriteFrame? footstepLastUsedFrame;
         private Sprite? heldPropSprite;
@@ -27,6 +29,7 @@ namespace Remizione
         private readonly FloatTween moveVerticalTween = new();
         private readonly List<Vector2> pendingPathNodes = [];
         private List<AtlasImage>? remainsPieces;
+        private Vector2 scaleFactor;
         private SpeechText? speechText;
         private readonly ColorTween tintTween = new();
         private float moveAccelerationMultiplier = .75f;
@@ -153,6 +156,24 @@ namespace Remizione
         {
             base.MoveTo(pendingPathNodes[0]);
             pendingPathNodes.RemoveAt(0);
+        }
+
+        // RefreshBreathTween
+        private void RefreshBreathTween()
+        {
+            if (BreathEffectForce <= 0 || BreathEffectInterval <= 0)
+                breathTween = null;
+            else
+                breathTween = FloatTween.Create(TweenStyle.CubicInOut, 0, BreathEffectForce, BreathEffectInterval, -1);
+        }
+
+        // RefreshCreepTween
+        private void RefreshCreepTween()
+        {
+            if (CreepEffectSize == 0 || CreepEffectInterval == 0)
+                creepTween = null;
+            else
+                creepTween = FloatTween.Create(TweenStyle.CubicInOut, 0, CreepEffectSize, CreepEffectInterval, -1);
         }
 
         // SpawnRemains
@@ -392,7 +413,13 @@ namespace Remizione
             if (blinkTimer?.IsRunning == true)
                 OpacityFactor -= blinkTimer.CurrentValue;
 
+            if (scaleFactor != Vector2.Zero)
+                Sprite.ScaleFactor += scaleFactor;
+
             base.OnDraw(gameTime);
+
+            if (scaleFactor != Vector2.Zero)
+                Sprite.ScaleFactor -= scaleFactor;
 
             if (blinkTimer?.IsRunning == true)
                 OpacityFactor += blinkTimer.CurrentValue;
@@ -533,6 +560,12 @@ namespace Remizione
             if (BodyMachine.CurrentState is BodyDeathState && !AnimationPlayer.IsPlaying)
                 SpawnRemains();
 
+            breathTween?.Update(gameTime);
+            scaleFactor.Y = !IsMoving && breathTween != null ? breathTween.CurrentValue : 0;
+
+            creepTween?.Update(gameTime);
+            scaleFactor.X = IsMoving && creepTween?.IsRunning == true ? creepTween.CurrentValue : 0;
+
             blinkTimer?.Update(gameTime);
             speechText?.Update(gameTime);
             moveVerticalTween.Update(gameTime);
@@ -615,6 +648,36 @@ namespace Remizione
         [ScriptProperty]
         public Vector2 BloodSplashOrigin { get; set; }
 
+        // BreathEffectForce
+        [ScriptProperty]
+        public float BreathEffectForce
+        {
+            get;
+            set
+            {
+                if (value != field)
+                {
+                    field = value;
+                    RefreshBreathTween();
+                }
+            }
+        }
+
+        // BreathEffectInterval
+        [ScriptProperty]
+        public int BreathEffectInterval
+        {
+            get;
+            set
+            {
+                if (value != field)
+                {
+                    field = value;
+                    RefreshBreathTween();
+                }
+            }
+        }
+
         // CanInteract
         public override bool CanInteract()
         {
@@ -646,6 +709,36 @@ namespace Remizione
 
         // CombatBehavior
         public CombatBehavior? CombatBehavior { get; }
+
+        // CreepEffectSize
+        [ScriptProperty]
+        public float CreepEffectSize
+        {
+            get;
+            set
+            {
+                if (value != field)
+                {
+                    field = value;
+                    RefreshCreepTween();
+                }
+            }
+        }
+
+        // CreepEffectInterval
+        [ScriptProperty]
+        public int CreepEffectInterval
+        {
+            get;
+            set
+            {
+                if (value != field)
+                {
+                    field = value;
+                    RefreshCreepTween();
+                }
+            }
+        }
 
         // Definition
         public override ActorDefinition? Definition { get; }
@@ -1067,8 +1160,8 @@ namespace Remizione
             if (!CanMove)
                 return MoveToResult.MoveNotAllowed;
 
-            if (destination == Position || DistanceTo(destination) <= 1)
-                return MoveToResult.LessThan1px;
+            if (destination == Position || DistanceTo(destination) <= 2)
+                return MoveToResult.LessThan2px;
 
             var path = WalkArea.FindPath(this, destination);
 
@@ -1078,7 +1171,7 @@ namespace Remizione
 
             // Only one path node equals to starting position
             if (path.Length == 1 && path[0] == Position)
-                return MoveToResult.LessThan1px;
+                return MoveToResult.LessThan2px;
 
             this.FastMove = fastMove && HeldProp == null;
 

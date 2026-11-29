@@ -46,7 +46,7 @@ namespace Remizione
                 return null;
             }
 
-            if (context.UnarmedAttackMode)
+            if (context.UnarmedAttackMode && target is not Orb)
                 return target == null ? MouseCursorIcon.TargetOff : MouseCursorIcon.TargetOn;
 
             if (heldItem != null && (target == null || !Utils.IsGoToVerb(target.Verb)))
@@ -130,8 +130,6 @@ namespace Remizione
             {
                 MouseCursor.Text = target.Label;
                 MouseCursor.SubText = target.AshCostLabel;
-                if (target.AshCost > 0)
-                    MouseCursor.SubTextColor = Colors.Palette.Terra;
 
                 if (target.ItemRewardAmount > 1)
                     MouseCursor.Text += $" (x{target.ItemRewardAmount})";

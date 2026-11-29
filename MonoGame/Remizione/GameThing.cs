@@ -200,6 +200,17 @@ namespace Remizione
             }
         }
 
+        // CreateHPMeter
+        private FlatMeter CreateHPMeter()
+        {
+            var back = Colors.HPMeter.Back;
+            var border = Colors.HPMeter.Border;
+            var fore = Colors.HPMeter.Fore;
+            var diff = Colors.HPMeter.Diff;
+
+            return new(border, back, fore, diff, new(10, 2.5f), .75f);
+        }
+
         // GetPivotBasedPolyOffset
         private Vector2 GetPivotBasedPolyOffset(Vector2 scale)
         {
@@ -431,17 +442,6 @@ namespace Remizione
             return CollisionDetection;
         }
 
-        // CreateHPMeter
-        protected virtual FlatMeter CreateHPMeter()
-        {
-            var back = Colors.HPMeterActor.Back;
-            var border = Colors.HPMeterActor.Border;
-            var fore = Colors.HPMeterActor.Fore;
-            var diff = Colors.HPMeterActor.Diff;
-
-            return new(border, back, fore, diff, new(10, 3), .75f);
-        }
-
         // DropLoot
         protected void DropLoot()
         {
@@ -494,19 +494,19 @@ namespace Remizione
         // OnDraw
         protected override void OnDraw(GameTime gameTime)
         {
-            if (floatingTween != null && floatingTween.IsRunning)
+            if (floatingTween?.IsRunning == true)
                 Altitude += floatingTween.CurrentValue;
 
-            if (hurtShakeTween != null && hurtShakeTween.IsRunning)
+            if (hurtShakeTween?.IsRunning == true)
                 Position += hurtShakeTween.CurrentValue;
 
             base.OnDraw(gameTime);
 
-            if (floatingTween != null && floatingTween.IsRunning)
-                Altitude -= floatingTween.CurrentValue;
-
-            if (hurtShakeTween != null && hurtShakeTween.IsRunning)
+            if (hurtShakeTween?.IsRunning == true)
                 Position -= hurtShakeTween.CurrentValue;
+
+            if (floatingTween?.IsRunning == true)
+                Altitude -= floatingTween.CurrentValue;
         }
 
         // OnDrawShadow
@@ -584,7 +584,7 @@ namespace Remizione
             hurtShakeTween?.Update(gameTime);
             shadowSpot.Update(gameTime);
 
-            if (hpMeter != null)
+            if (hpMeter != null && IsHPMeterVisible())
             {
                 hpMeter.Update(gameTime);
                 hpMeter.Position = GetOverheadPosition(new(0, -3));
@@ -894,7 +894,7 @@ namespace Remizione
         // DrawMeter
         public void DrawMeter(GameTime gameTime)
         {
-            if (IsHPMeterVisible)
+            if (IsHPMeterVisible())
                 hpMeter?.Draw(gameTime);
         }
 
@@ -1116,10 +1116,6 @@ namespace Remizione
             return Room?.WalkArea == null || Room.WalkArea.HasLineOfSight(Position, target.Position, RaycastContext.LineOfSight, this, out _);
         }
 
-        // HideHPMeter
-        [ScriptProperty]
-        public bool HideHPMeter { get; set; }
-
         // HitTest
         public bool HitTest(Vector2 value)
         {
@@ -1176,6 +1172,10 @@ namespace Remizione
                 }
             }
         }
+
+        // HPMeterDisplayMode
+        [ScriptProperty]
+        public HPMeterDisplayMode HPMeterDisplayMode { get; set; }
 
         // HPRatio
         [ScriptProperty]
@@ -1248,7 +1248,17 @@ namespace Remizione
         public bool IsHittable { get; set; }
 
         // IsHPMeterVisible
-        public bool IsHPMeterVisible => !IsPlayer && hpMeter != null && !HideHPMeter && (Session.InteractionContext.Target == this || hpMeter.IsAnimating);
+        public virtual bool IsHPMeterVisible()
+        {
+            if (IsPlayer || hpMeter == null || IsDead
+                )
+                return false;
+
+            if (HPMeterDisplayMode == HPMeterDisplayMode.DamageOnly)
+                return hpMeter.IsAnimating;
+            else
+                return Session.InteractionContext.Target == this;
+        }
 
         // IsIlluminated
         public bool IsIlluminated => Room?.IsIlluminated(this) == true;

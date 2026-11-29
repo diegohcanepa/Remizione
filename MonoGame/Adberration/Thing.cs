@@ -263,7 +263,7 @@ namespace Adberration
                 return MoveToResult.MoveNotAllowed;
 
             if (destination == Position)
-                return MoveToResult.LessThan1px;
+                return MoveToResult.LessThan2px;
 
             moveSegment.SetPath(Position, destination);
 
