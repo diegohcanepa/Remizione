@@ -11,7 +11,7 @@
             if (player == target || !target.CanBeHit())
                 return false;
 
-            return player.Session.InteractionContext.UnarmedAttackMode;
+            return player.Session.InteractionContext.HandMode == HandMode.Unarmed;
         }
 
         // Execute

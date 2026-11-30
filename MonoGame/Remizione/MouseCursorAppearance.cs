@@ -8,6 +8,7 @@ namespace Remizione
     /// </summary>
     internal sealed class MouseCursorAppearance(InteractionContext context)
     {
+        private HandMode lastKnownHandMode;
         private Item? lastKnownHeldItem;
         private GameThing? lastKnownTarget;
         private Verb? lastKnownVerb;
@@ -17,15 +18,10 @@ namespace Remizione
         // DetermineIcon
         private MouseCursorIcon? DetermineIcon()
         {
-            var player = context.Session.Player;
             var target = context.Target;
-            var heldItem = context.HeldItem;
 
             if (target != null && !target.CanInteract())
                 return null;
-
-            if (player?.HeldProp != null && target != null)
-                return target.IsPlayer ? MouseCursorIcon.Cross : MouseCursorIcon.Disabled;
 
             // Modal speech text active
             if (SpeechText.ModalInstance != null)
@@ -46,11 +42,26 @@ namespace Remizione
                 return null;
             }
 
-            if (context.UnarmedAttackMode && target is not Orb)
-                return target == null ? MouseCursorIcon.TargetOff : MouseCursorIcon.TargetOn;
+            switch (context.HandMode)
+            {
+                case HandMode.Prop:
+                    if (target != null)
+                        return target.IsPlayer ? MouseCursorIcon.Cross : MouseCursorIcon.Disabled;
+                    break;
 
-            if (heldItem != null && (target == null || !Utils.IsGoToVerb(target.Verb)))
-                return null;
+                case HandMode.Item:
+                    if (target == null || !Utils.IsGoToVerb(target.Verb))
+                        return null;
+                    break;
+
+                case HandMode.Unarmed:
+                    if (target is not Orb)
+                        return target == null ? MouseCursorIcon.TargetOff : MouseCursorIcon.TargetOn;
+                    break;
+
+                case HandMode.None:
+                    break;
+            }
 
             if (target != null)
             {
@@ -68,7 +79,7 @@ namespace Remizione
         {
             var player = context.Session.Player;
             var target = context.Target;
-            var heldItem = context.HeldItem;
+            var isItemMode = context.HandMode == HandMode.Item;
 
             // 1. Player is dead
             if (player?.IsDead == true)
@@ -78,10 +89,10 @@ namespace Remizione
             }
 
             // 2. Held item
-            MouseCursor.CustomImage = heldItem?.Definition.Image;
+            MouseCursor.CustomImage = isItemMode ? context.HeldItem?.Definition.Image : null;
 
             // 3. Highlight Color
-            if (heldItem != null && (target == null || !Utils.IsGoToVerb(target.Verb)))
+            if (isItemMode && (target == null || !Utils.IsGoToVerb(target.Verb)))
             {
                 MouseCursor.HightlightColor = target == null ? null : Colors.MouseCursor.Highlight;
             }
@@ -121,29 +132,48 @@ namespace Remizione
         private void SyncText()
         {
             var target = context.Target;
-            var heldItem = context.HeldItem;
 
             MouseCursor.TextColor = Colors.MouseCursor.Tooltip;
             MouseCursor.SubTextColor = Colors.MouseCursor.SubText;
 
-            if (target != null && heldItem == null)
+            switch (context.HandMode)
             {
-                MouseCursor.Text = target.Label;
-                MouseCursor.SubText = target.AshCostLabel;
+                case HandMode.Prop:
+                    MouseCursor.Text = null;
+                    MouseCursor.SubText = null;
+                    break;
 
-                if (target.ItemRewardAmount > 1)
-                    MouseCursor.Text += $" (x{target.ItemRewardAmount})";
-            }
-            else if (heldItem != null)
-            {
-                MouseCursor.Text = heldItem.Definition.Label;
-                MouseCursor.TextColor = heldItem.Definition.LabelColor;
-                MouseCursor.SubText = target?.Label;
-            }
-            else
-            {
-                MouseCursor.Text = null;
-                MouseCursor.SubText = null;
+                case HandMode.Item:
+                    var heldItem = context.HeldItem;
+                    if (heldItem != null)
+                    {
+                        MouseCursor.Text = heldItem.Definition.Label;
+                        MouseCursor.TextColor = heldItem.Definition.LabelColor;
+                        MouseCursor.SubText = target?.Label;
+                    }
+                    else
+                    {
+                        MouseCursor.Text = null;
+                        MouseCursor.SubText = null;
+                    }
+                    break;
+
+                case HandMode.Unarmed:
+                case HandMode.None:
+                    if (target != null)
+                    {
+                        MouseCursor.Text = target.Label;
+                        MouseCursor.SubText = target.AshCostLabel;
+
+                        if (target.ItemRewardAmount > 1)
+                            MouseCursor.Text += $" (x{target.ItemRewardAmount})";
+                    }
+                    else
+                    {
+                        MouseCursor.Text = null;
+                        MouseCursor.SubText = null;
+                    }
+                    break;
             }
         }
 
@@ -154,13 +184,18 @@ namespace Remizione
         {
             RefreshIcon();
 
+            var handMode = context.HandMode;
             var target = context.Target;
             var heldItem = context.HeldItem;
             var verb = target?.Verb;
 
-            if (target != lastKnownTarget || verb != lastKnownVerb || heldItem != lastKnownHeldItem)
+            if (handMode != lastKnownHandMode ||
+                target != lastKnownTarget ||
+                verb != lastKnownVerb ||
+                heldItem != lastKnownHeldItem)
             {
                 SyncText();
+                lastKnownHandMode = handMode;
                 lastKnownTarget = target;
                 lastKnownHeldItem = heldItem;
                 lastKnownVerb = verb;

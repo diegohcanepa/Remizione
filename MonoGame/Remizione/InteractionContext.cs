@@ -37,7 +37,7 @@ namespace Remizione
                     if (target.CanInteract() && target.RuntimeHotspot.Contains(mousePos))
                     {
                         if (Session.CycleManager.CurrentCycle == Cycle.Dark)
-                            return Session.Room?.IsIlluminated(target) == true ? target : null;
+                            return Session.Room.IsIlluminated(target) ? target : null;
                         else
                             return target;
                     }
@@ -48,6 +48,31 @@ namespace Remizione
         }
 
         #endregion
+
+        // ClearHandMode
+        public void ClearHandMode()
+        {
+            HeldItem = null;
+            UnarmedAttackMode = false;
+        }
+
+        // HandMode
+        public HandMode HandMode
+        {
+            get
+            {
+                if (Session.Player?.HeldProp != null)
+                    return HandMode.Prop;
+
+                if (HeldItem != null)
+                    return HandMode.Item;
+
+                if (UnarmedAttackMode)
+                    return HandMode.Unarmed;
+
+                return HandMode.None;
+            }
+        }
 
         // HeldItem
         public Item? HeldItem
@@ -69,7 +94,9 @@ namespace Remizione
         {
             Target = Session.IsGameplayActive ? ScanTarget() : null;
 
-            if (HeldItem?.Amount == 0)
+            if (Session.Player?.HeldProp != null)
+                ClearHandMode();
+            else if (HeldItem?.Amount == 0)
                 HeldItem = null;
 
             mouseCursorAppearance.Refresh();
@@ -89,8 +116,13 @@ namespace Remizione
             {
                 if (value != field)
                 {
+                    if (value && Session.Player?.HeldProp != null)
+                        return;
+
                     field = value;
-                    HeldItem = null;
+                    
+                    if (field)
+                        HeldItem = null;
                 }
             }
         }

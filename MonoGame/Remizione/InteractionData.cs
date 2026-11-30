@@ -34,7 +34,8 @@ namespace Remizione
         // ApproachAndExecute
         private void ApproachAndExecute(Actor player, GameThing target)
         {
-            AttackRange range = GetCurrentAttackRange(player);
+            var context = player.Session.InteractionContext;
+            AttackRange range = GetCurrentAttackRange(context);
             Vector2 destination;
 
             // Solo si requiere cálculo especial de tiro a distancia (Medium / Long)
@@ -60,9 +61,11 @@ namespace Remizione
             }
             else
             {
-                ApproachBehavior? behavior = this.IsAttack || player.HeldProp != null ? ApproachBehavior.ClosestSide : null;
+                ApproachBehavior? behavior = this.IsAttack || context.HandMode == HandMode.Prop
+                    ? ApproachBehavior.ClosestSide
+                    : null;
                 destination = target.GetApproachPosition(player, behavior);
-                
+
                 if (target.Room?.WalkArea != null && !target.Room.WalkArea.IsWalkableAt(destination))
                     destination = target.GetApproachPosition(player, ApproachBehavior.OppositeToClosestSide);
             }
@@ -93,25 +96,19 @@ namespace Remizione
         }
 
         // GetCurrentAttackRange
-        private static AttackRange GetCurrentAttackRange(Actor player)
+        private static AttackRange GetCurrentAttackRange(InteractionContext context)
         {
-            // 1. Props en mano: solo es Medium si es explícitamente arrojable
-            if (player.HeldProp != null)
-                return AttackRange.None;
-
-            // 2. Ítem equipado
-            var heldItem = player.Session.InteractionContext.HeldItem;
-            if (heldItem != null)
-                return heldItem.Definition.AttackRange;
-
-            // 3. Sin ítem ni prop (piña / interacción básica) -> Approch estándar
-            return AttackRange.None;
+            return context.HandMode switch
+            {
+                HandMode.Item => context.HeldItem?.Definition.AttackRange ?? AttackRange.None,
+                _ => AttackRange.None
+            };
         }
 
         // IsInThrowZone
         private static bool IsInThrowZone(Actor player, GameThing target)
         {
-            AttackRange range = GetCurrentAttackRange(player);
+            AttackRange range = GetCurrentAttackRange(player.Session.InteractionContext);
 
             if (range == AttackRange.None)
                 return false;
@@ -136,25 +133,29 @@ namespace Remizione
         {
             Clear();
 
-            if (player.HeldProp != null)
+            var context = player.Session.InteractionContext;
+
+            switch (context.HandMode)
             {
-                verb = Verb.Disabled;
-            }
-            else
-            {
-                var heldItem = player.Session.InteractionContext.HeldItem;
-                if (heldItem != null && !Utils.IsGoToVerb(verb))
-                {
-                    if (!target.CanBeHit() && heldItem.Definition.Category == ItemCategory.Weapon)
+                case HandMode.Prop:
+                    verb = Verb.Disabled;
+                    break;
+
+                case HandMode.Item:
+                    var heldItem = context.HeldItem;
+                    if (heldItem != null && !Utils.IsGoToVerb(verb))
                     {
-                        return;
-                    }
-                    else if (player == target)
-                    {
-                        if (!heldItem.Definition.AllowSelfAction)
+                        if (!target.CanBeHit() && heldItem.Definition.Category == ItemCategory.Weapon)
+                            return;
+
+                        if (player == target && !heldItem.Definition.AllowSelfAction)
                             return;
                     }
-                }
+                    break;
+
+                case HandMode.Unarmed:
+                case HandMode.None:
+                    break;
             }
 
             this.Target = target;
@@ -228,13 +229,12 @@ namespace Remizione
             }
 
             // Identificar si la acción actual involucra un ataque a distancia o lanzamiento
-            AttackRange currentRange = GetCurrentAttackRange(player);
+            AttackRange currentRange = GetCurrentAttackRange(context);
             bool isRangedAction = currentRange is AttackRange.Medium or AttackRange.Long;
 
             // In-place action?
-            bool executeInPlace = (context.HeldItem == null && Target == player && player.HeldProp == null) ||
-                                  (context.HeldItem?.Definition.AllowSelfAction == true && Target.IsPlayer) ||
-                                  (Target == player && context.HeldItem != null) ||
+            bool isSelfTarget = Target == player || Target.IsPlayer;
+            bool executeInPlace = (isSelfTarget && context.HandMode != HandMode.Prop) ||
                                   (isRangedAction && IsInThrowZone(player, Target));
 
             if (executeInPlace)
@@ -258,20 +258,27 @@ namespace Remizione
 
             Clear();
 
-            if (player.HeldProp != null)
+            switch (context.HandMode)
             {
-                player.ReleaseHeldProp();
-            }
-            else if (context.HeldItem == null)
-            {
-                context.UnarmedAttackMode = !context.UnarmedAttackMode;
-                MouseCursor.Click();
-            }
-            else
-            {
-                player.StopMoving();
-                context.HeldItem = null;
-                MouseCursor.Click();
+                case HandMode.Prop:
+                    player.ReleaseHeldProp();
+                    break;
+
+                case HandMode.Item:
+                    player.StopMoving();
+                    context.ClearHandMode();
+                    MouseCursor.Click();
+                    break;
+
+                case HandMode.Unarmed:
+                    context.ClearHandMode();
+                    MouseCursor.Click();
+                    break;
+
+                case HandMode.None:
+                    context.UnarmedAttackMode = true;
+                    MouseCursor.Click();
+                    break;
             }
         }
 
