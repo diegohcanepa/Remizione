@@ -91,6 +91,15 @@ namespace Remizione
     // FloatingMessage
     public enum FloatingMessage { Failed, Success }
 
+    // HandMode
+    public enum HandMode
+    {
+        None,
+        Item,
+        Prop,
+        Unarmed
+    }
+
     // HPMeterDisplayMode
     public enum HPMeterDisplayMode { HoverAndDamage, DamageOnly }
 

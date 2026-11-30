@@ -244,6 +244,8 @@
             <key type="filename">InertShadow-assets/Stand02.png</key>
             <key type="filename">InertShadow-assets/Stand03.png</key>
             <key type="filename">InertShadow-assets/Stand04.png</key>
+            <key type="filename">Penitent-assets/ThrowSpear03.png</key>
+            <key type="filename">Penitent-assets/ThrowSpear06.png</key>
             <struct type="IndividualSpriteSettings">
                 <key>pivotPoint</key>
                 <point_f>0.5,0.5</point_f>
@@ -414,116 +416,6 @@
             <key type="filename">Penitent-assets/UseCross03.png</key>
             <key type="filename">Penitent-assets/UseCross04.png</key>
             <key type="filename">Penitent-assets/UseCross05.png</key>
-            <key type="filename">PenitentA-assets/Consume01.png</key>
-            <key type="filename">PenitentA-assets/Consume02.png</key>
-            <key type="filename">PenitentA-assets/Consume03.png</key>
-            <key type="filename">PenitentA-assets/Consume04.png</key>
-            <key type="filename">PenitentA-assets/Consume05.png</key>
-            <key type="filename">PenitentA-assets/Consume06.png</key>
-            <key type="filename">PenitentA-assets/Death01.png</key>
-            <key type="filename">PenitentA-assets/Death02.png</key>
-            <key type="filename">PenitentA-assets/Death03.png</key>
-            <key type="filename">PenitentA-assets/Death04.png</key>
-            <key type="filename">PenitentA-assets/Death05.png</key>
-            <key type="filename">PenitentA-assets/Death06.png</key>
-            <key type="filename">PenitentA-assets/Death07.png</key>
-            <key type="filename">PenitentA-assets/Death08.png</key>
-            <key type="filename">PenitentA-assets/Death09.png</key>
-            <key type="filename">PenitentA-assets/Death10.png</key>
-            <key type="filename">PenitentA-assets/Death11.png</key>
-            <key type="filename">PenitentA-assets/Fatigue01.png</key>
-            <key type="filename">PenitentA-assets/Fatigue02.png</key>
-            <key type="filename">PenitentA-assets/Fatigue03.png</key>
-            <key type="filename">PenitentA-assets/Fatigue04.png</key>
-            <key type="filename">PenitentA-assets/Fatigue05.png</key>
-            <key type="filename">PenitentA-assets/Fatigue06.png</key>
-            <key type="filename">PenitentA-assets/Fatigue07.png</key>
-            <key type="filename">PenitentA-assets/Fatigue08.png</key>
-            <key type="filename">PenitentA-assets/Fatigue09.png</key>
-            <key type="filename">PenitentA-assets/Fatigue10.png</key>
-            <key type="filename">PenitentA-assets/Fatigue11.png</key>
-            <key type="filename">PenitentA-assets/Fatigue12.png</key>
-            <key type="filename">PenitentA-assets/Fatigue13.png</key>
-            <key type="filename">PenitentA-assets/Fatigue14.png</key>
-            <key type="filename">PenitentA-assets/Hurt01.png</key>
-            <key type="filename">PenitentA-assets/Hurt02.png</key>
-            <key type="filename">PenitentA-assets/Hurt03.png</key>
-            <key type="filename">PenitentA-assets/Hurt04.png</key>
-            <key type="filename">PenitentA-assets/Move01.png</key>
-            <key type="filename">PenitentA-assets/Move02.png</key>
-            <key type="filename">PenitentA-assets/Move03.png</key>
-            <key type="filename">PenitentA-assets/Move04.png</key>
-            <key type="filename">PenitentA-assets/Move05.png</key>
-            <key type="filename">PenitentA-assets/Move06.png</key>
-            <key type="filename">PenitentA-assets/Move07.png</key>
-            <key type="filename">PenitentA-assets/Move08.png</key>
-            <key type="filename">PenitentA-assets/MoveCarry01.png</key>
-            <key type="filename">PenitentA-assets/MoveCarry02.png</key>
-            <key type="filename">PenitentA-assets/MoveCarry03.png</key>
-            <key type="filename">PenitentA-assets/MoveCarry04.png</key>
-            <key type="filename">PenitentA-assets/MoveCarry05.png</key>
-            <key type="filename">PenitentA-assets/MoveCarry06.png</key>
-            <key type="filename">PenitentA-assets/MoveCarry07.png</key>
-            <key type="filename">PenitentA-assets/MoveCarry08.png</key>
-            <key type="filename">PenitentA-assets/MoveFast01.png</key>
-            <key type="filename">PenitentA-assets/MoveFast02.png</key>
-            <key type="filename">PenitentA-assets/MoveFast03.png</key>
-            <key type="filename">PenitentA-assets/MoveFast04.png</key>
-            <key type="filename">PenitentA-assets/MoveFast05.png</key>
-            <key type="filename">PenitentA-assets/MoveFast06.png</key>
-            <key type="filename">PenitentA-assets/MoveFast07.png</key>
-            <key type="filename">PenitentA-assets/MoveFast08.png</key>
-            <key type="filename">PenitentA-assets/PickUp01.png</key>
-            <key type="filename">PenitentA-assets/PickUp02.png</key>
-            <key type="filename">PenitentA-assets/PickUp03.png</key>
-            <key type="filename">PenitentA-assets/PickUp04.png</key>
-            <key type="filename">PenitentA-assets/PickUp05.png</key>
-            <key type="filename">PenitentA-assets/PickUp06.png</key>
-            <key type="filename">PenitentA-assets/PickUp07.png</key>
-            <key type="filename">PenitentA-assets/PickUp08.png</key>
-            <key type="filename">PenitentA-assets/Place01.png</key>
-            <key type="filename">PenitentA-assets/Place02.png</key>
-            <key type="filename">PenitentA-assets/Place03.png</key>
-            <key type="filename">PenitentA-assets/Place04.png</key>
-            <key type="filename">PenitentA-assets/Place05.png</key>
-            <key type="filename">PenitentA-assets/Punch01.png</key>
-            <key type="filename">PenitentA-assets/Punch02.png</key>
-            <key type="filename">PenitentA-assets/Punch03.png</key>
-            <key type="filename">PenitentA-assets/Punch04.png</key>
-            <key type="filename">PenitentA-assets/Punch05.png</key>
-            <key type="filename">PenitentA-assets/Punch06.png</key>
-            <key type="filename">PenitentA-assets/Punch07.png</key>
-            <key type="filename">PenitentA-assets/Punch08.png</key>
-            <key type="filename">PenitentA-assets/RaiseArm01.png</key>
-            <key type="filename">PenitentA-assets/RaiseArm02.png</key>
-            <key type="filename">PenitentA-assets/RaiseArm03.png</key>
-            <key type="filename">PenitentA-assets/RestIn01.png</key>
-            <key type="filename">PenitentA-assets/RestIn02.png</key>
-            <key type="filename">PenitentA-assets/RestIn03.png</key>
-            <key type="filename">PenitentA-assets/RestIn04.png</key>
-            <key type="filename">PenitentA-assets/RestIn05.png</key>
-            <key type="filename">PenitentA-assets/RestOut01.png</key>
-            <key type="filename">PenitentA-assets/RestOut02.png</key>
-            <key type="filename">PenitentA-assets/RestOut03.png</key>
-            <key type="filename">PenitentA-assets/Stand01.png</key>
-            <key type="filename">PenitentA-assets/StandCarry01.png</key>
-            <key type="filename">PenitentA-assets/StandUp01.png</key>
-            <key type="filename">PenitentA-assets/StandUp02.png</key>
-            <key type="filename">PenitentA-assets/StandUp03.png</key>
-            <key type="filename">PenitentA-assets/StandUp04.png</key>
-            <key type="filename">PenitentA-assets/StandUp05.png</key>
-            <key type="filename">PenitentA-assets/StandUp06.png</key>
-            <key type="filename">PenitentA-assets/Talk01.png</key>
-            <key type="filename">PenitentA-assets/ThrowObject01.png</key>
-            <key type="filename">PenitentA-assets/ThrowObject02.png</key>
-            <key type="filename">PenitentA-assets/ThrowObject03.png</key>
-            <key type="filename">PenitentA-assets/ThrowObject04.png</key>
-            <key type="filename">PenitentA-assets/ThrowObject05.png</key>
-            <key type="filename">PenitentA-assets/UseCross01.png</key>
-            <key type="filename">PenitentA-assets/UseCross02.png</key>
-            <key type="filename">PenitentA-assets/UseCross03.png</key>
-            <key type="filename">PenitentA-assets/UseCross04.png</key>
-            <key type="filename">PenitentA-assets/UseCross05.png</key>
             <struct type="IndividualSpriteSettings">
                 <key>pivotPoint</key>
                 <point_f>0.5,0.5</point_f>
@@ -535,6 +427,113 @@
                 <rect>7,6,14,12</rect>
                 <key>scale9Paddings</key>
                 <rect>7,6,14,12</rect>
+                <key>scale9FromFile</key>
+                <false/>
+            </struct>
+            <key type="filename">Penitent-assets/ThrowSpear01.png</key>
+            <key type="filename">Penitent-assets/ThrowSpear11.png</key>
+            <struct type="IndividualSpriteSettings">
+                <key>pivotPoint</key>
+                <point_f>0.5,0.5</point_f>
+                <key>spriteScale</key>
+                <double>1</double>
+                <key>scale9Enabled</key>
+                <false/>
+                <key>scale9Borders</key>
+                <rect>2,5,3,10</rect>
+                <key>scale9Paddings</key>
+                <rect>2,5,3,10</rect>
+                <key>scale9FromFile</key>
+                <false/>
+            </struct>
+            <key type="filename">Penitent-assets/ThrowSpear02.png</key>
+            <struct type="IndividualSpriteSettings">
+                <key>pivotPoint</key>
+                <point_f>0.5,0.5</point_f>
+                <key>spriteScale</key>
+                <double>1</double>
+                <key>scale9Enabled</key>
+                <false/>
+                <key>scale9Borders</key>
+                <rect>2,5,5,10</rect>
+                <key>scale9Paddings</key>
+                <rect>2,5,5,10</rect>
+                <key>scale9FromFile</key>
+                <false/>
+            </struct>
+            <key type="filename">Penitent-assets/ThrowSpear04.png</key>
+            <key type="filename">Penitent-assets/ThrowSpear05.png</key>
+            <struct type="IndividualSpriteSettings">
+                <key>pivotPoint</key>
+                <point_f>0.5,0.5</point_f>
+                <key>spriteScale</key>
+                <double>1</double>
+                <key>scale9Enabled</key>
+                <false/>
+                <key>scale9Borders</key>
+                <rect>5,5,11,10</rect>
+                <key>scale9Paddings</key>
+                <rect>5,5,11,10</rect>
+                <key>scale9FromFile</key>
+                <false/>
+            </struct>
+            <key type="filename">Penitent-assets/ThrowSpear07.png</key>
+            <struct type="IndividualSpriteSettings">
+                <key>pivotPoint</key>
+                <point_f>0.5,0.5</point_f>
+                <key>spriteScale</key>
+                <double>1</double>
+                <key>scale9Enabled</key>
+                <false/>
+                <key>scale9Borders</key>
+                <rect>4,5,8,9</rect>
+                <key>scale9Paddings</key>
+                <rect>4,5,8,9</rect>
+                <key>scale9FromFile</key>
+                <false/>
+            </struct>
+            <key type="filename">Penitent-assets/ThrowSpear08.png</key>
+            <struct type="IndividualSpriteSettings">
+                <key>pivotPoint</key>
+                <point_f>0.5,0.5</point_f>
+                <key>spriteScale</key>
+                <double>1</double>
+                <key>scale9Enabled</key>
+                <false/>
+                <key>scale9Borders</key>
+                <rect>4,5,7,9</rect>
+                <key>scale9Paddings</key>
+                <rect>4,5,7,9</rect>
+                <key>scale9FromFile</key>
+                <false/>
+            </struct>
+            <key type="filename">Penitent-assets/ThrowSpear09.png</key>
+            <struct type="IndividualSpriteSettings">
+                <key>pivotPoint</key>
+                <point_f>0.5,0.5</point_f>
+                <key>spriteScale</key>
+                <double>1</double>
+                <key>scale9Enabled</key>
+                <false/>
+                <key>scale9Borders</key>
+                <rect>3,5,6,9</rect>
+                <key>scale9Paddings</key>
+                <rect>3,5,6,9</rect>
+                <key>scale9FromFile</key>
+                <false/>
+            </struct>
+            <key type="filename">Penitent-assets/ThrowSpear10.png</key>
+            <struct type="IndividualSpriteSettings">
+                <key>pivotPoint</key>
+                <point_f>0.5,0.5</point_f>
+                <key>spriteScale</key>
+                <double>1</double>
+                <key>scale9Enabled</key>
+                <false/>
+                <key>scale9Borders</key>
+                <rect>1,5,3,9</rect>
+                <key>scale9Paddings</key>
+                <rect>1,5,3,9</rect>
                 <key>scale9FromFile</key>
                 <false/>
             </struct>
