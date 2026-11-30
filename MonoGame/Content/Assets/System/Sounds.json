@@ -65,6 +65,8 @@
     { "name": "LockOpen" },
     { "name": "Monk", "soundCount": 3 },
     { "name": "MoveToSack" },
+    { "name": "OrbEaten", "maxInstances": 4 },
+    { "name": "OrbVanish", "maxInstances": 8 },
     { "name": "OrganicRevive" },
     { "name": "PenitentHurt", "soundCount": 2 },
     { "name": "PenitentWheeze", "soundCount": 2, "volume": 0.3 },

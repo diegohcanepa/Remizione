@@ -35,6 +35,8 @@
         internal const string LockOpen = nameof(LockOpen);
         internal const string LootSack = nameof(LootSack);
         internal const string MoveToSack = nameof(MoveToSack);
+        internal const string OrbEaten = nameof(OrbEaten);
+        internal const string OrbVanish = nameof(OrbVanish);
         internal const string PickupSack = nameof(PickupSack);
         internal const string PickupGeneric = nameof(PickupGeneric);
         internal const string PickupKey = nameof(PickupKey);

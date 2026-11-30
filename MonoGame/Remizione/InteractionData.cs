@@ -58,11 +58,13 @@ namespace Remizione
 
                 destination = rangedDestination.Value;
             }
-            // Para TODO lo demás (piñas, interacciones, props no arrojables, etc.)
             else
             {
                 ApproachBehavior? behavior = this.IsAttack || player.HeldProp != null ? ApproachBehavior.ClosestSide : null;
                 destination = target.GetApproachPosition(player, behavior);
+                
+                if (target.Room?.WalkArea != null && !target.Room.WalkArea.IsWalkableAt(destination))
+                    destination = target.GetApproachPosition(player, ApproachBehavior.OppositeToClosestSide);
             }
 
             var fastMove = this.IsAttack || Vector2.Distance(player.Position, destination) > GameSettings.WalkThreshold;

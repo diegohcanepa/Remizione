@@ -9,6 +9,8 @@ namespace Remizione
     public sealed class Orb : Pickable
     {
         private readonly FloatTween fadeTween = new();
+        private readonly FloatTween shakeTween = new();
+        private float warningShakeTime;
 
         #region Constructor
 
@@ -21,11 +23,24 @@ namespace Remizione
             Hotspot = new Polygon("11,0;11,9;0,9;0,0");
             RenderLayer = RenderLayer.Default;
             AttachedLightPosition = new(5, 4);
+            ShadowSpotSize = 0;
         }
 
         #endregion
 
         #region Protected members
+
+        // OnDraw
+        protected override void OnDraw(GameTime gameTime)
+        {
+            if (shakeTween.IsRunning)
+                X += shakeTween.CurrentValue;
+
+            base.OnDraw(gameTime);
+
+            if (shakeTween.IsRunning)
+                X -= shakeTween.CurrentValue;
+        }
 
         // OnItemRewardChanged
         protected override void OnItemRewardChanged()
@@ -49,7 +64,8 @@ namespace Remizione
             this.AttachedLight.LightKind = ItemReward.OrbLightKind;
             this.Color = AttachedLight.Color;
             this.ExpirationTimer = ItemReward.ItemKind == ItemKind.Key ? 0 : GameData.WorldSettings.OrbExpirationInterval;
-            LabelKey = ItemReward != null ? $"Item.{ItemReward.Name}.Name" : string.Empty;
+            this.warningShakeTime = 3.5f;
+            this.LabelKey = ItemReward != null ? $"Item.{ItemReward.Name}.Name" : string.Empty;
         }
 
         // OnLoad
@@ -59,7 +75,7 @@ namespace Remizione
 
             fadeTween.Start(TweenStyle.CubicIn, 0, 1, 1000);
             Tweens.OpacityTween = FloatTween.Create(TweenStyle.Linear, .9f, 1, 90, -1);
-            Tweens.ScaleTween = Vector2Tween.Create(TweenStyle.CubicIn, .1f, .75f, 400);
+            Tweens.ScaleTween = Vector2Tween.Create(TweenStyle.CubicIn, .1f, .6f, 400);
         }
 
         // OnUpdate
@@ -76,12 +92,21 @@ namespace Remizione
             if (ExpirationTimer > 0 && ItemReward != null)
             {
                 ExpirationTimer -= (float)gameTime.ElapsedGameTime.TotalSeconds;
-                if (ExpirationTimer <= 0)
+
+                if (ExpirationTimer <= warningShakeTime && !shakeTween.IsRunning)
                 {
+                    PlaySound(SoundNames.OrbVanish);
+                    shakeTween.Start(TweenStyle.Linear, 0, .2f, 40, -1);
+                }
+                else if (ExpirationTimer <= 0)
+                {
+                    PlaySound(SoundNames.OrbEaten);
                     fadeTween.Start(TweenStyle.CubicIn, OpacityFactor, 0, 2500, Unparent);
-                    Tweens.ScaleTween = Vector2Tween.Create(TweenStyle.CubicIn, Scale, Vector2.Zero, 3500);
+                    Tweens.ScaleTween = Vector2Tween.Create(TweenStyle.CubicIn, Scale, Vector2.Zero, 1200);
                 }
             }
+
+            shakeTween.Update(gameTime);
         }
 
         #endregion

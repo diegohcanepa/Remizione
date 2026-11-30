@@ -1012,6 +1012,14 @@ namespace Remizione
                         targetX = myBox.Right + (requesterBox.Width / 2);
                     break;
 
+                case ApproachBehavior.OppositeToClosestSide:
+                    // "Párate en mi flanco opuesto al más cercano (fallback cuando el cercano está bloqueado)"
+                    if (requester.X < X)
+                        targetX = myBox.Right + (requesterBox.Width / 2);
+                    else
+                        targetX = myBox.Left - (requesterBox.Width / 2);
+                    break;
+
                 case ApproachBehavior.InFront:
                     // "Párate en mi centro X"
                     targetX = myBox.Center.X;
