@@ -26,7 +26,7 @@ namespace Remizione
         public InventorySlot()
         {
             // Amount
-            this.amount = new(Fonts.Common)
+            this.amount = new(Fonts.CommonOutline)
             {
                 Color = Colors.Palette.Text,
                 PivotOrigin = RectanglePoint.Top,

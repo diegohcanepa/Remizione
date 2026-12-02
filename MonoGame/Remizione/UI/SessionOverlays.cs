@@ -58,11 +58,11 @@ namespace Remizione
 
         #endregion
 
-        // ShowDialogMenu
-        public void ShowDialogMenu(DialogBlock dialogBlock)
+        // ShowDialog
+        public void ShowDialog(Dialog dialog)
         {
             session.DialogOptionId = -1;
-            var scene = new DialogBlockScene(session, dialogBlock);
+            var scene = new DialogScene(session, dialog);
             session.Game.SceneManager.Push(scene);
         }
 

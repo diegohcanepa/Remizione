@@ -45,7 +45,9 @@ namespace Remizione
             if (Session.DisplayHPMeter)
             {
                 PlayerHPMeter.Draw(gameTime);
-                CycleMeter.Draw(gameTime);
+
+                if (Session.CycleManager.IsEnabled)
+                    CycleMeter.Draw(gameTime);
             }
 
             AshMeter.Draw(gameTime);

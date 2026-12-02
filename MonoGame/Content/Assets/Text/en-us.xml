@@ -54,6 +54,9 @@
   <String Key="Item.GadlingKnuckle.Description" />
   <String Key="Item.GadlingKnuckle.Effect" />
   <String Key="Item.GadlingKnuckle.Name">Gadling knuckle</String>
+  <String Key="Item.IronKey.Description"></String>
+  <String Key="Item.IronKey.Effect" />
+  <String Key="Item.IronKey.Name">Iron key</String>
   <String Key="Item.Lift.Description">Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</String>
   <String Key="Item.Lift.Name">Lift</String>
   <String Key="Item.Loquat.Name">Loquat</String>
@@ -72,8 +75,8 @@
   <String Key="Item.RusticAxe.Name">Rustic axe</String>
   <String Key="Item.ServantCross.Name">Servant's Cross</String>
   <String Key="Item.SulfurStone.Description"></String>
-  <String Key="Item.SulfurStone.Effect">Light bonfires</String>
-  <String Key="Item.SulfurStone.Name">Sulfur stone</String>
+  <String Key="Item.SulfurStone.Effect">Light the sulfur</String>
+  <String Key="Item.SulfurStone.Name">Sulfurite</String>
   <String Key="Item.TrapdoorKey.Name">Trapdoor key</String>
   <String Key="Item.Verse.Name">Verse</String>
   <String Key="ItemCategory.KeyItem">Key item</String>
@@ -186,6 +189,7 @@
   <String Key="MessageKind.CannotPlaceItem">There is not enough space on the ground.</String>
   <String Key="MessageKind.ExtraHeart">You feel stronger!</String>
   <String Key="MessageKind.GameSaved">Game saved</String>
+  <String Key="MessageKind.InventoryAccess">Slide cursor down to open the sack.</String>
   <String Key="MessageKind.InventoryFull">Out of space.</String>
   <String Key="MessageKind.ItemBroken">Item broken!</String>
   <String Key="MessageKind.ItemCrafted">Item crafted!</String>
@@ -259,7 +263,7 @@ Bla bla bla</String>
   <String Key="Playtime.LessThanAMinute">Less than a minute</String>
   <String Key="Playtime.Minute">minute</String>
   <String Key="Playtime.Minutes">minutes</String>
-  <String Key="Prop.Bonfire">Bonfire</String>
+  <String Key="Prop.Bonfire">Sulfu bonfire</String>
   <String Key="Prop.Chest">Chest</String>
   <String Key="Prop.CineraryUrn">Cinerary urn</String>
   <String Key="Prop.Coin">Coin</String>

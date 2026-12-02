@@ -1,5 +1,4 @@
 ﻿using Adberration.Scripting;
-using System.Collections.ObjectModel;
 
 namespace Remizione
 {
@@ -10,50 +9,23 @@ namespace Remizione
     {
         private readonly FlagCondition? condition;
 
-        #region Constructor
-
         // Constructor
-        public DialogOption(DialogBlock dialog, int id, string text, FlagCondition? condition, int[] requiresRead)
+        public DialogOption(Dialog dialog, int id, string text, FlagCondition? condition)
         {
             this.Dialog = dialog;
             this.Id = id;
             this.Text = text;
             this.condition = condition;
-            this.RequiresRead = new ReadOnlyCollection<int>(requiresRead ?? []);
         }
 
-        #endregion
-
         // Dialog
-        public DialogBlock Dialog { get; }
+        public Dialog Dialog { get; }
 
         // Id
         public int Id { get; }
 
         // IsAvailable
-        public bool IsAvailable
-        {
-            get
-            {
-                if (condition != null && !condition.Evaluate())
-                    return false;
-
-                if (RequiresRead.Count > 0)
-                {
-                    for (int i = 0; i < RequiresRead.Count; i++)
-                    {
-                        var requiredOption = Dialog.FindOption(RequiresRead[i]);
-                        if (requiredOption == null)
-                            return false;
-                    }
-                }
-
-                return true;
-            }
-        }
-
-        // RequiresRead
-        public ReadOnlyCollection<int> RequiresRead { get; }
+        public bool IsAvailable => condition == null || condition.Evaluate();
 
         // Text
         public string Text { get; }

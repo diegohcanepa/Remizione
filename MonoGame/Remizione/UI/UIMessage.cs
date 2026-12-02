@@ -10,23 +10,57 @@ namespace Remizione
     /// </summary>
     public sealed class UIMessage : GameObject
     {
-        private readonly Sprite container = new(Atlases.UI.GetImage("MessageContainer")) { PivotOrigin = RectanglePoint.Center };
+        private readonly Sprite bottomIcon = new() { PivotOrigin = RectanglePoint.Top };
         private readonly FloatTween fadeTween = new();
-        private readonly Sprite icon = new() { PivotOrigin = RectanglePoint.Right };
+        private readonly Sprite leftIcon = new() { PivotOrigin = RectanglePoint.Right };
         private readonly TextSprite messageText;
         private readonly Vector2 scale = ScaleInfo.Text.VeryLarge;
         private readonly Vector2Tween scaleTween = new();
+        private readonly Sprite topIcon = new() { PivotOrigin = RectanglePoint.Bottom };
+
+        #region Constructor
 
         // Constructor
         public UIMessage(RectanglePoint pivotOrigin, Vector2 position)
         {
             this.messageText = new(Fonts.CommonOutline)
             {
-                MaximumWidth = 170,
+                MaximumWidth = 150,
                 PivotOrigin = pivotOrigin,
                 Position = position
             };
         }
+
+        #endregion
+
+        #region Private members
+
+        // GetDefaultOptions
+        private static UIMessageOptions GetDefaultOptions(MessageKind message) => message switch
+        {
+            MessageKind.NotEnoughAshes => new()
+            {
+                LeftIcon = Atlases.UI.CineraryUrn
+            },
+            MessageKind.InventoryAccess => new()
+            {
+                DurationMs = 7000,
+                BottomIcon = Atlases.UI.ArrowDownIcon
+            },
+            MessageKind.InventoryFull => new()
+            {
+                Color = Colors.Palette.Yellow,
+                LeftIcon = Atlases.UI.Sack
+            },
+            MessageKind.StackFull => new()
+            {
+                Color = Colors.Palette.Orange,
+                DurationMs = 5000
+            },
+            _ => UIMessageOptions.Default
+        };
+
+        #endregion
 
         #region Protected members
 
@@ -37,10 +71,10 @@ namespace Remizione
                 return;
 
             Game.SpriteBatch.Begin(Game.Camera, SamplerState.PointClamp);
-            //container.Draw(gameTime);
 
-            if (icon.RenderImage != null)
-                icon.Draw(gameTime);
+            leftIcon.Draw(gameTime);
+            bottomIcon.Draw(gameTime);
+            topIcon.Draw(gameTime);
 
             Game.SpriteBatch.End();
 
@@ -61,10 +95,22 @@ namespace Remizione
             float currentOpacity = fadeTween.IsRunning ? fadeTween.CurrentValue : 1f;
             messageText.Opacity = currentOpacity;
 
-            if (icon.RenderImage != null)
+            if (bottomIcon.RenderImage != null)
             {
-                icon.Opacity = currentOpacity;
-                icon.Position = messageText.BoundingBox.GetPoint(RectanglePoint.Left, -1, 0);
+                bottomIcon.Opacity = currentOpacity;
+                bottomIcon.Position = messageText.BoundingBox.GetPoint(RectanglePoint.Bottom);
+            }
+
+            if (leftIcon.RenderImage != null)
+            {
+                leftIcon.Opacity = currentOpacity;
+                leftIcon.Position = messageText.BoundingBox.GetPoint(RectanglePoint.Left, -1, 0);
+            }
+
+            if (topIcon.RenderImage != null)
+            {
+                topIcon.Opacity = currentOpacity;
+                topIcon.Position = messageText.BoundingBox.GetPoint(RectanglePoint.Top);
             }
 
             if (!fadeTween.IsRunning)
@@ -84,47 +130,39 @@ namespace Remizione
         // InventoryFull
         public void InventoryFull()
         {
-            var text = Localization.GetValue(MessageKind.InventoryFull);
-            Show(text, Colors.Palette.Yellow, Atlases.UI.Sack, 3000);
+            Show(MessageKind.InventoryFull);
         }
 
         // IsVisible
         public bool IsVisible { get; private set; }
 
         // Show
-        public void Show(MessageKind message, AtlasImage? image = null)
+        public void Show(MessageKind message, UIMessageOptions? overrideOptions = null)
         {
             var text = Localization.GetValue(message);
-            var color = Colors.Palette.Text;
+            var options = overrideOptions ?? GetDefaultOptions(message);
 
-            if (image == null)
-            {
-                if (message == MessageKind.NotEnoughAshes)
-                {
-                    image = Atlases.UI.CineraryUrn;
-                }
-
-                Show(text, color, image, 3000);
-            }
+            Show(text, options);
         }
 
         // Show
         public void Show(string text)
         {
-            Show(text, Colors.Palette.Text, null, 3000);
+            Show(text, UIMessageOptions.Default);
         }
 
         // Show
-        public void Show(string text, Color color, AtlasImage? image, int duration)
+        public void Show(string text, UIMessageOptions options)
         {
-            messageText.Color = color;
+            messageText.Color = options.Color;
             messageText.Text = text;
-            icon.RenderImage = image;
-            fadeTween.StartDelay = duration;
+            bottomIcon.RenderImage = options.BottomIcon;
+            leftIcon.RenderImage = options.LeftIcon;
+            topIcon.RenderImage = options.TopIcon;
+            fadeTween.StartDelay = options.DurationMs;
             fadeTween.Start(TweenStyle.CubicIn, 1f, 0f, 200);
             scaleTween.Start(TweenStyle.CubicIn, scale * .8f, scale, 50);
             messageText.Tweens.ScaleTween = scaleTween;
-            container.Position = messageText.BoundingBox.Center + Vector2.UnitY;
             IsVisible = true;
             Sound.Play(SoundNames.UIMessageAlert);
         }
@@ -132,13 +170,18 @@ namespace Remizione
         // ShowItem
         public void ShowItem(Item item, Color color)
         {
-            Show(item.Definition.Label, color, item.Definition.Image, 5000);
+            Show(item.Definition.Label, new UIMessageOptions
+            {
+                Color = color,
+                LeftIcon = item.Definition.Image,
+                DurationMs = 5000
+            });
         }
 
         // StackFull
         public void StackFull()
         {
-            Show(Localization.GetValue(MessageKind.StackFull), Colors.Palette.Orange, null, 5000);
+            Show(MessageKind.StackFull);
         }
     }
 }

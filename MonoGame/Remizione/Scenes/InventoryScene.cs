@@ -23,13 +23,7 @@ namespace Remizione
         private int lastSeenContainerVersion = -1;
         private float selectionHysteresisTimer;
         private readonly InventorySlot[] slots = new InventorySlot[ItemContainer.MaximumCapacity];
-        private readonly TextSprite emptyMessage = new(Fonts.Common)
-        {
-            Color = Colors.Palette.Text,
-            PivotOrigin = RectanglePoint.Center,
-            Scale = ScaleInfo.Text.VeryLarge,
-            Text = "El saco está vacío."
-        };
+        private readonly TextSprite emptyMessage;
 
         #endregion
 
@@ -66,7 +60,7 @@ namespace Remizione
             };
 
             // Empty message
-            this.emptyMessage = new(Fonts.Common)
+            this.emptyMessage = new(Fonts.CommonOutline)
             {
                 Color = Colors.Palette.Text,
                 PivotOrigin = RectanglePoint.Center,
@@ -215,7 +209,7 @@ namespace Remizione
 
             Game.SpriteBatch.Begin(Game.Camera);
 
-            background.Draw(gameTime);
+            //background.Draw(gameTime);
 
             Session.HUD.AshMeter.Draw(gameTime);
 
@@ -339,7 +333,7 @@ namespace Remizione
                     MouseCursor.Text = null;
 
                     lastSelectedItem = null;
-                    selectionHysteresisTimer = 0f;
+                    selectionHysteresisTimer = 0;
                 }
             }
         }
@@ -347,7 +341,7 @@ namespace Remizione
         #endregion
 
         // AutoHideThreshold
-        public const int AutoHideThreshold = 98;
+        public const int AutoHideThreshold = 103;
 
         // GetItemAt
         public Item? GetItemAt(Vector2 position)

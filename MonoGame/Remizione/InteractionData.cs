@@ -276,8 +276,11 @@ namespace Remizione
                     break;
 
                 case HandMode.None:
-                    context.UnarmedAttackMode = true;
-                    MouseCursor.Click();
+                    if (context.Session.UnarmedAttackEnabled)
+                    {
+                        context.UnarmedAttackMode = true;
+                        MouseCursor.Click();
+                    }
                     break;
             }
         }

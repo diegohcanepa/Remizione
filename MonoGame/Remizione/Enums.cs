@@ -154,7 +154,7 @@ namespace Remizione
     public enum Answer { Yes, No, Cancel, Accept }
 
     // MessageKind
-    public enum MessageKind { AreaNotSafe, CannotPlaceItem, GameSaved, InventoryFull, ItemBroken, ItemCrafted, OutOfReach, OutOfSight, StackFull, NotEnoughAshes }
+    public enum MessageKind { AreaNotSafe, CannotPlaceItem, GameSaved, InventoryAccess, InventoryFull, ItemBroken, ItemCrafted, OutOfReach, OutOfSight, StackFull, NotEnoughAshes }
 
     // MeterColor
     public enum MeterColor { Green, Orange, Purple, SkyBlue, White }

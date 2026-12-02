@@ -168,8 +168,8 @@ namespace Remizione
                 float otherMass = other.Mass;
 
                 // Semiejes
-                float myRadiusX = CollisionSize.X * 0.5f;
-                float myRadiusY = CollisionSize.Y * 0.5f;
+                float myRadiusX = CollisionSize.X * .5f;
+                float myRadiusY = CollisionSize.Y * .5f;
                 float aspectY = myRadiusX / MathF.Max(0.1f, myRadiusY);
 
                 // Escalamos delta Y
@@ -177,7 +177,7 @@ namespace Remizione
                 diff.Y *= aspectY;
 
                 float distSq = diff.LengthSquared();
-                float minDistX = myRadiusX + (other.CollisionSize.X * 0.5f);
+                float minDistX = myRadiusX + (other.CollisionSize.X * .5f);
 
                 if (distSq > 0 && distSq < (minDistX * minDistX))
                 {
@@ -856,7 +856,17 @@ namespace Remizione
         public void DrawDebugBoxes()
         {
             if (ShowColliders)
-                DrawBox(holePoly.BoundingRectangleF, Color.Red * .2f);
+            {
+                if (CollisionSize != Vector2.Zero)
+                {
+                    var pos = Position;
+                    pos.X -= CollisionSize.X / 2;
+                    pos.Y -= CollisionSize.Y / 2;
+                    DrawBox(new RectangleF(pos, CollisionSize), Color.Red * .2f);
+                }
+                else
+                    DrawBox(holePoly.BoundingRectangleF, Color.Red * .2f);
+            }
 
             if (ShowHotspots)
                 DrawBox(RuntimeHotspot.BoundingRectangleF, Color.Purple * .2f);

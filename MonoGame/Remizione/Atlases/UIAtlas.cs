@@ -12,6 +12,7 @@ namespace Remizione
         public UIAtlas()
             : base(EngendroGame.Instance.Content, "UI", ContentManagerExtension.EncodePath(ContentFolder.Atlases, "UI"))
         {
+            ArrowDownIcon = this[nameof(ArrowDownIcon)];
             BonfireIcon = this[nameof(BonfireIcon)];
             CineraryUrn = this[nameof(CineraryUrn)];
             BackButton = this[nameof(BackButton)];
@@ -51,6 +52,9 @@ namespace Remizione
             WoodIcon = this[nameof(WoodIcon)];
             WorldIcon = this[nameof(WorldIcon)];
         }
+
+        // ArrowDownIcon
+        public AtlasImage ArrowDownIcon { get; }
 
         // BackButton
         public AtlasImage BackButton { get; }

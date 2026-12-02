@@ -20,12 +20,12 @@ namespace Remizione.Scripting
         // OnExecute
         protected override void OnExecute()
         {
-            if (Session is not GameSession session || DialogBlock.Instance == null || DialogBlock.Instance.AvailableOptions.Count == 0)
+            if (Session is not GameSession session || Dialog.Instance == null || Dialog.Instance.AvailableOptions.Count == 0)
                 return;
 
             Sound.Play(SoundNames.UIMessageAlert);
-            session.ShowDialogMenu(DialogBlock.Instance);
-            DialogBlock.Instance = null;
+            session.Overlays.ShowDialog(Dialog.Instance);
+            Dialog.Instance = null;
         }
 
         protected override void OnExecutionCompleted()
@@ -38,7 +38,7 @@ namespace Remizione.Scripting
         // IsAwaiting
         public override bool IsAwaiting()
         {
-            return Game.SceneManager.CurrentScene is DialogBlockScene;
+            return Game.SceneManager.CurrentScene is DialogScene;
         }
     }
 }

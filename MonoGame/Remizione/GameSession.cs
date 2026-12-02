@@ -192,7 +192,7 @@ namespace Remizione
             AotTypeRegistry.Register("await-dialog-block", typeof(AwaitDialogBlockCommand));
             AotTypeRegistry.Register("await-input", typeof(AwaitInputCommand));
             AotTypeRegistry.Register("craft-item", typeof(CraftItemCommand));
-            AotTypeRegistry.Register("create-dialog-block", typeof(CreateDialogBlockCommand));
+            AotTypeRegistry.Register("create-dialog", typeof(CreateDialogCommand));
             AotTypeRegistry.Register("echo", typeof(EchoCommand));
             AotTypeRegistry.Register("ensure-session-scene", typeof(EnsureSessionSceneCommand));
             AotTypeRegistry.Register("epigrah", typeof(EpigraphCommand));
@@ -210,7 +210,6 @@ namespace Remizione
             AotTypeRegistry.Register("set-light", typeof(SetLightCommand));
             AotTypeRegistry.Register("show-message", typeof(ShowMessageCommand));
             AotTypeRegistry.Register("spawn-prop", typeof(SpawnPropCommand));
-            AotTypeRegistry.Register("terminate-dialog-block", typeof(TerminateDialogBlockCommand));
             AotTypeRegistry.Register("x-tween", typeof(XTweenCommand));
             AotTypeRegistry.Register("y-tween", typeof(YTweenCommand));
         }
@@ -290,7 +289,7 @@ namespace Remizione
 
             DrawFlyOffs(gameTime);
 
-            if (Player != null && !Player.IsDead)
+            if (Player != null && !Player.IsDead && Player.MaxHP > 0)
             {
                 DrawInteractionTargetMarker(gameTime);
                 HUD?.Draw(gameTime);
@@ -426,6 +425,10 @@ namespace Remizione
             if (sessionNode.Attributes["SepiaIntensity"]?.Value is string sepiaIntensityValue)
                 SepiaEffect.Intensity = XmlConvert.ToSingle(sepiaIntensityValue);
 
+            // UnarmedAttackEnabled
+            if (sessionNode.Attributes[nameof(UnarmedAttackEnabled)]?.Value is string unarmedAttackEnabledValue)
+                UnarmedAttackEnabled = XmlConvert.ToBoolean(unarmedAttackEnabledValue);
+
             // UnlockedDefinitions
             if (sessionNode.Attributes["UnlockedDefinitions"]?.Value is string UnlockedDefinitionsValue)
                 UnlockManager.Deserialize(UnlockedDefinitionsValue);
@@ -452,7 +455,7 @@ namespace Remizione
             }
 
             // CurrentCycle
-            Cycle currentCycle = Cycle.Light;
+            var currentCycle = Cycle.Light;
             if (sessionNode.Attributes[nameof(CycleManager.CurrentCycle)]?.Value is string currentCycleValue)
                 currentCycle = Enum.Parse<Cycle>(currentCycleValue);
 
@@ -1004,14 +1007,6 @@ namespace Remizione
                 Camera.Shake(TweenStyle.Linear, new Vector2(3.4f), 50, 4);
         }
 
-        // ShowDialogMenu
-        public void ShowDialogMenu(DialogBlock dialogBlock)
-        {
-            DialogOptionId = -1;
-            var scene = new DialogBlockScene(this, dialogBlock);
-            Game.SceneManager.Push(scene);
-        }
-
         // TryCraft
         public ItemDefinition? TryCraft()
         {
@@ -1040,6 +1035,10 @@ namespace Remizione
 
             return table.GetItem()?.Context as ItemDefinition;
         }
+
+        // UnarmedAttackEnabled
+        [ScriptProperty]
+        public bool UnarmedAttackEnabled { get; set; }
 
         // UnlockManager
         public UnlockManager UnlockManager { get; }

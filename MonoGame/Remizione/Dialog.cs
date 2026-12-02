@@ -1,27 +1,23 @@
 ﻿using Adberration.Scripting;
-using Engendro;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 
 namespace Remizione
 {
     /// <summary>
-    /// DialogBlock
+    /// Dialog
     /// </summary>
-    public sealed class DialogBlock : Collection<DialogOption>
+    public sealed class Dialog : Collection<DialogOption>
     {
         private readonly List<DialogOption> availableOptions = [];
 
         #region Constructor
 
         // Constructor
-        public DialogBlock(Script? script, bool allowQuit, HorizontalAlignment alignment)
+        public Dialog(bool preventQuit)
         {
-            this.Script = script;
-            this.AllowQuit = allowQuit;
-            this.AvailableOptions = new ReadOnlyCollection<DialogOption>(availableOptions);
-            this.Alignment = alignment;
-
+            this.PreventQuit = preventQuit;
+            this.AvailableOptions = new(availableOptions);
             Invalidate();
         }
 
@@ -60,18 +56,12 @@ namespace Remizione
         #endregion
 
         // Add
-        public DialogOption Add(int id, string text, FlagCondition? condition, int[] requiredOptions)
+        public DialogOption Add(int id, string text, FlagCondition? condition)
         {
-            var result = new DialogOption(this, id, text, condition, requiredOptions);
+            var result = new DialogOption(this, id, text, condition);
             Add(result);
             return result;
         }
-
-        // Alignment
-        public HorizontalAlignment Alignment { get; }
-
-        // AllowQuit
-        public bool AllowQuit { get; }
 
         // AvailableOptions
         public ReadOnlyCollection<DialogOption> AvailableOptions { get; private set; }
@@ -88,23 +78,16 @@ namespace Remizione
             return null;
         }
 
-        // Instance
-        public static DialogBlock? Instance { get; set; }
-
-        // IndexOf
-        public int IndexOf(int id)
-        {
-            var option = FindOption(id);
-            return option == null ? -1 : IndexOf(option);
-        }
-
         // Insert
-        public DialogOption Insert(int index, int id, string text, FlagCondition? condition, int[] requiredOptions)
+        public DialogOption Insert(int index, int id, string text, FlagCondition? condition)
         {
-            var result = new DialogOption(this, id, text, condition, requiredOptions);
+            var result = new DialogOption(this, id, text, condition);
             Insert(index, result);
             return result;
         }
+
+        // Instance
+        public static Dialog? Instance { get; set; }
 
         // Invalidate
         public void Invalidate()
@@ -120,6 +103,9 @@ namespace Remizione
         // IsEmpty
         public bool IsEmpty => AvailableOptions.Count == 0;
 
+        // PreventQuit
+        public bool PreventQuit { get; }
+
         // Remove
         public bool Remove(int id)
         {
@@ -134,9 +120,6 @@ namespace Remizione
 
             return false;
         }
-
-        // Script
-        public Script? Script { get; }
 
         // Title
         public string Title { get; set; } = string.Empty;

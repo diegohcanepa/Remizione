@@ -95,7 +95,7 @@ namespace Remizione
             }
             else
             {
-                Verb = base.Verb;
+                Verb = Verb.None;
             }
         }
 

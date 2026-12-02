@@ -38,11 +38,11 @@ namespace Remizione
             // Text sprite
             this.textSprite = new(Fonts.Common)
             {
-                Color = Colors.Palette.Yellow * .8f,
-                MaximumWidth = (int)(Screen.NativeWidth * .7f),
-                PivotOrigin = RectanglePoint.Top,
-                Position = background.BoundingBox.GetPoint(RectanglePoint.Top, 0, 25),
-                Scale = ScaleInfo.Text.ExtraLarge
+                Color = Colors.Palette.AmountText,
+                MaximumWidth = (int)(Screen.NativeWidth * .6f),
+                PivotOrigin = RectanglePoint.Center,
+                Position = Screen.Center - new Vector2(0, 20),
+                Scale = ScaleInfo.Text.Huge
             };
         }
 

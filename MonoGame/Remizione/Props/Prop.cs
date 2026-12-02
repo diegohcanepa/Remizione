@@ -28,7 +28,7 @@ namespace Remizione
             this.IsStatic = true;
             this.HPMeterDisplayMode = HPMeterDisplayMode.DamageOnly;
             this.IgnoreKnockback = true;
-            this.Verb = Verb.Use;
+            this.Verb = Verb.LookAt;
 
             // Shadow
             this.Shadow = new()
@@ -201,7 +201,7 @@ namespace Remizione
 
             Shadow.Update(gameTime);
 
-            if (!RevealArea.IsEmpty)
+            if (!RevealArea.IsEmpty && Session.Player?.MaxHP > 0)
                 UpdateOpacityFactor(gameTime);
         }
 

@@ -20,6 +20,14 @@
 			"spawn": true
 		},
 		{
+			"name": "CrudeKey",
+			"category": "Access",
+			"actionKind": "Outcome",
+			"isDepletable": true,
+			"isStackable": true,
+			"unlockMode": "None"
+		},
+		{
 			"name": "EmptyBowl",
 			"category": "Misc",
 			"actionKind": "Outcome",
@@ -62,6 +70,15 @@
 			]
 		},
 		{
+			"name": "IronKey",
+			"category": "Access",
+			"actionKind": "Outcome",
+			"isDepletable": true,
+			"itemKind": "Key",
+			"isStackable": true,
+			"unlockMode": "None"
+		},
+		{
 			"name": "Loquat",
 			"selfUseAction": "Consume",
 			"animationName": "Consume",
@@ -85,15 +102,6 @@
 			"category": "Misc",
 			"actionKind": "Outcome",
 			"isDepletable": true,
-			"isStackable": true,
-			"unlockMode": "None"
-		},
-		{
-			"name": "CrudeKey",
-			"category": "Access",
-			"actionKind": "Outcome",
-			"isDepletable": true,
-			"itemKind": "Key",
 			"isStackable": true,
 			"unlockMode": "None"
 		},

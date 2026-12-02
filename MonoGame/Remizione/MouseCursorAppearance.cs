@@ -33,7 +33,7 @@ namespace Remizione
                 if (context.Session.AwaitingScript?.CurrentStatement is SayCommand)
                     return MouseCursorIcon.Talk;
 
-                if (EngendroGame.Instance.SceneManager.CurrentScene is DialogBlockScene)
+                if (EngendroGame.Instance.SceneManager.CurrentScene is DialogScene)
                     return MouseCursorIcon.Cross;
 
                 if (context.Session.IsCurrentScene)
@@ -138,11 +138,13 @@ namespace Remizione
 
             switch (context.HandMode)
             {
+                // Prop
                 case HandMode.Prop:
                     MouseCursor.Text = null;
                     MouseCursor.SubText = null;
                     break;
 
+                // Item
                 case HandMode.Item:
                     var heldItem = context.HeldItem;
                     if (heldItem != null)
@@ -150,6 +152,9 @@ namespace Remizione
                         MouseCursor.Text = heldItem.Definition.Label;
                         MouseCursor.TextColor = heldItem.Definition.LabelColor;
                         MouseCursor.SubText = target?.Label;
+
+                        if (MouseCursor.SubText != null)
+                            MouseCursor.SubTextColor = Colors.Palette.Text;
                     }
                     else
                     {

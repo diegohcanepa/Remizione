@@ -197,13 +197,12 @@
 		<!-- Text & Dialog -->
 		<Keywords fontWeight="regular" foreground="#2B91AF">
 			<Word>add-dialog-option</Word>
-			<Word>create-dialog-block</Word>
+			<Word>create-dialog</Word>
 			<Word>echo</Word>
 			<Word>hide-overlay-text</Word>
 			<Word>narrate</Word>
 			<Word>say</Word>
 			<Word>show-overlay-text</Word>
-			<Word>terminate-dialog-block</Word>
 		</Keywords>
 
 		<!-- Begin/End -->

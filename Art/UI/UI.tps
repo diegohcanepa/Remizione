@@ -260,6 +260,7 @@
             <key type="filename">Items-assets/Fig.png</key>
             <key type="filename">Items-assets/FulguriteCrystal.png</key>
             <key type="filename">Items-assets/GadlingKnuckle.png</key>
+            <key type="filename">Items-assets/IronKey.png</key>
             <key type="filename">Items-assets/Loquat.png</key>
             <key type="filename">Items-assets/Material.png</key>
             <key type="filename">Items-assets/PyritePebble.png</key>
@@ -394,6 +395,7 @@
             <key type="filename">MouseCursors-assets/MouseCursorDisabledIcon.png</key>
             <key type="filename">UI-assets/CheckMark.png</key>
             <key type="filename">UI-assets/PointingHand.png</key>
+            <key type="filename">UIIcons-assets/ArrowDownIcon.png</key>
             <struct type="IndividualSpriteSettings">
                 <key>pivotPoint</key>
                 <point_f>0.5,0.5</point_f>

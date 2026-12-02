@@ -3,18 +3,15 @@
 namespace Remizione.Scripting
 {
     // AddDialogOptionCommand
-    // Syntax: {Id:Integer} {"Text"} [#condition:FlagCondition] [#lid:Integer] [#requires-read:Id[,Id...]] [#requires-read:Id[,Id...]]
+    // Syntax: {Id:Integer} {"Text"} [#condition:FlagCondition] [#lid:Integer]
     internal sealed class AddDialogOptionCommand : LocalizableCommand
     {
-        private const string RequiresReadArg = "#requires-read";
-
         // Constructor
         internal AddDialogOptionCommand(Script script, string source, StatementBody body)
-            : base(script, source, body, 2, ConditionArg, LocalizationIdArg, RequiresReadArg)
+            : base(script, source, body, 2, ConditionArg, LocalizationIdArg)
         {
             Parser.ParseInt32(this, 0);
             Parser.ParseQuotedString(this, 1);
-            Parser.ParseInt32ArrayArgument(this, RequiresReadArg);
             Parser.ParseFlagConditionArgument(this, ConditionArg);
         }
 
@@ -27,13 +24,11 @@ namespace Remizione.Scripting
         // OnExecute
         protected override void OnExecute()
         {
-            var block = DialogBlock.Instance ?? throw new ScriptException(this, "No dialog block has been created.");
+            var dialog = Dialog.Instance ?? throw new ScriptException(this, "No dialog has been created.");
             var id = Parser.ParseInt32(this, 0);
             var text = GetDisplayText();
             var condition = Parser.ParseFlagConditionArgument(this, ConditionArg);
-            int[] requiredReadOptions = Parser.ParseInt32ArrayArgument(this, RequiresReadArg);
-
-            block.Insert(block.Count, id, text, condition, requiredReadOptions);
+            dialog.Insert(dialog.Count, id, text, condition);
         }
 
         // TextClauseIndex

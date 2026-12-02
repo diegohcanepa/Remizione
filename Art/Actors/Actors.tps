@@ -567,7 +567,6 @@
                     <filename>InertShadow-assets</filename>
                     <filename>Hopeless-assets</filename>
                     <filename>Monk-assets</filename>
-                    <filename>PenitentA-assets</filename>
                     <filename>Zabul-assets</filename>
                 </array>
             </struct>

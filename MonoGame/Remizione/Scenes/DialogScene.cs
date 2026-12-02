@@ -1,27 +1,22 @@
-﻿using Adberration.Scripting;
-using Engendro;
+﻿using Engendro;
 using Engendro.Audio;
 using Engendro.Input;
 using Microsoft.Xna.Framework;
-using System.Globalization;
 
 namespace Remizione
 {
     /// <summary>
-    /// DialogBlockScene 
+    /// DialogScene 
     /// </summary>
-    public sealed class DialogBlockScene : Scene
+    public sealed class DialogScene : Scene
     {
         #region Private fields
 
         private readonly Sprite background = new(Atlases.UI.EchoBackground) { PivotOrigin = RectanglePoint.LeftBottom, Position = Screen.Area.GetPoint(RectanglePoint.LeftBottom) };
         private readonly Sprite bottomOrnament = new(Atlases.UI.GetImage("DialogOrnament")) { PivotOrigin = RectanglePoint.Top, Scale = ScaleInfo.UIElement.Small };
-        private bool completed;
-        private readonly DialogBlock dialogBlock;
-        private readonly UIContextMenu<string> menu;
-        private Script? runningScript;
+        private readonly Dialog dialog;
+        private readonly UIContextMenu<int> menu;
         private readonly GameSession session;
-        private bool terminate;
         private readonly Sprite topOrnament = new(Atlases.UI.GetImage("DialogOrnament")) { PivotOrigin = RectanglePoint.Bottom, Scale = ScaleInfo.UIElement.Small, Effects = Microsoft.Xna.Framework.Graphics.SpriteEffects.FlipVertically };
 
         #endregion
@@ -29,14 +24,14 @@ namespace Remizione
         #region Constructor
 
         // Constructor
-        public DialogBlockScene(GameSession session, DialogBlock dialogBlock)
+        public DialogScene(GameSession session, Dialog dialog)
         {
             this.session = session;
-            this.dialogBlock = dialogBlock;
+            this.dialog = dialog;
 
-            this.menu = new UIContextMenu<string>(Fonts.CommonOutline)
+            this.menu = new UIContextMenu<int>(Fonts.CommonOutline)
             {
-                Alignment = dialogBlock.Alignment,
+                Alignment = HorizontalAlignment.Center,
                 OptionSpacing = 2,
                 OptionColor = Colors.Button.Text,
                 OptionSelectedColor = Colors.Button.Hover,
@@ -49,40 +44,21 @@ namespace Remizione
 
         #region Private members
 
-        // EndOption
-        private void EndOption()
-        {
-            runningScript = null;
-
-            if (RunningOption != null)
-            {
-                InvalidateOptions();
-                if (dialogBlock.AvailableOptions.Count == 0)
-                    completed = true;
-
-                if (completed)
-                    Game.SceneManager.Pop();
-
-                RunningOption = null;
-
-                InputManager.Suspend(500);
-            }
-        }
-
         // HandleMouseInput
         private bool HandleMouseInput()
         {
-            if (dialogBlock.AllowQuit && InputManager.DefaultPlayer.Mouse.IsRightButtonPressed())
+            if (!dialog.PreventQuit && InputManager.DefaultPlayer.Mouse.IsRightButtonPressed())
             {
+                session.DialogOptionId = -1;
                 Game.SceneManager.Pop();
+                return true;
             }
-            else if (menu.SelectedOption != null && InputManager.DefaultPlayer.Mouse.IsLeftButtonPressed())
+
+            if (menu.SelectedOption != null && InputManager.DefaultPlayer.Mouse.IsLeftButtonPressed())
             {
-                if (menu.GetOptionAt(InputManager.DefaultPlayer.Mouse.VirtualPosition) != null)
-                {
-                    RunSelectedOption();
-                    return true;
-                }
+                session.DialogOptionId = menu.SelectedOption.Key;
+                Game.SceneManager.Pop();
+                return true;
             }
 
             return false;
@@ -93,12 +69,12 @@ namespace Remizione
         {
             menu.Clear();
 
-            dialogBlock.Invalidate();
+            dialog.Invalidate();
 
-            foreach (var option in dialogBlock.AvailableOptions)
+            foreach (var option in dialog.AvailableOptions)
             {
                 var optionText = option.Text;
-                var menuOption = menu.AddOption(option.Id.ToString(CultureInfo.InvariantCulture), optionText);
+                var menuOption = menu.AddOption(option.Id, optionText);
                 menuOption.IconOffset = new(0, -1);
             }
 
@@ -108,34 +84,11 @@ namespace Remizione
         // Layout
         private void Layout()
         {
-            menu.X = dialogBlock.Alignment == HorizontalAlignment.Left ? 8 : Screen.Area.Center.X;
+            menu.X = Screen.Area.Center.X;
             menu.Y = Screen.HUDArea.Bottom - menu.BoundingBox.Height - 10;
             bottomOrnament.Position = Screen.Area.GetPoint(RectanglePoint.Bottom, 0, -10);
             topOrnament.X = bottomOrnament.X;
             topOrnament.Y = menu.BoundingBox.Top - 3;
-        }
-
-        // RunSelectedOption
-        private void RunSelectedOption()
-        {
-            if (menu.SelectedOption is UIContextMenuOption<string> menuOption)
-            {
-                RunningOption = dialogBlock.FindOption(int.Parse(menuOption.Key, CultureInfo.InvariantCulture));
-
-                if (RunningOption != null)
-                {
-                    session.DialogOptionId = RunningOption.Id;
-                    if (dialogBlock.Script != null)
-                    {
-                        runningScript = dialogBlock.Script;
-                        session.AwaitScript(runningScript);
-                    }
-                    else
-                    {
-                        Game.SceneManager.Pop();
-                    }
-                }
-            }
         }
 
         #endregion
@@ -145,9 +98,6 @@ namespace Remizione
         // OnDraw
         protected override void OnDraw(GameTime gameTime)
         {
-            if (completed || RunningOption != null)
-                return;
-
             Game.SpriteBatch.Begin(Game.Camera);
             background.Draw(gameTime);
             session.HUD.AshMeter.Draw(gameTime);
@@ -163,11 +113,9 @@ namespace Remizione
         // OnHandleInput
         protected override HandleInputResult OnHandleInput(GameTime gameTime)
         {
-            if (RunningOption != null)
-                return HandleInputResult.Unhandled;
-
-            if (dialogBlock.AllowQuit && InputBindings.Back.IsPressed(0))
+            if (!dialog.PreventQuit && InputBindings.Back.IsPressed(PlayerIndex.One))
             {
+                session.DialogOptionId = -1;
                 Game.SceneManager.Pop();
                 return HandleInputResult.Handled;
             }
@@ -200,31 +148,9 @@ namespace Remizione
         protected override void OnUpdate(GameTime gameTime)
         {
             base.OnUpdate(gameTime);
-
-            if (RunningOption == null)
-                menu.Update(gameTime);
-
-            if (runningScript != null && !session.ScriptProcessor.IsExecutingScript(runningScript) && IsCurrentScene)
-            {
-                EndOption();
-
-                if (terminate)
-                {
-                    terminate = false;
-                    Game.SceneManager.Pop();
-                }
-            }
+            menu.Update(gameTime);
         }
 
         #endregion
-
-        // RunningOption
-        public DialogOption? RunningOption { get; private set; }
-
-        // Terminate
-        public void Terminate()
-        {
-            terminate = true;
-        }
     }
 }
