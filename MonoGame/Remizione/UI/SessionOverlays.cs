@@ -66,6 +66,17 @@ namespace Remizione
             session.Game.SceneManager.Push(scene);
         }
 
+        // ShowDialogBox
+        public void ShowDialogBox(string text)
+        {
+            if (session.Game.SceneManager.CurrentScene is not DialogBoxScene)
+            {
+                var scene = new DialogBoxScene();
+                session.Game.SceneManager.Push(scene);
+                scene.Show(text);
+            }
+        }
+
         // ShowEcho
         public void ShowEcho(string displayText)
         {
@@ -73,20 +84,10 @@ namespace Remizione
             echoScene.Show(displayText);
         }
 
-        // ShowEpigraph
-        public void ShowEpigraph(string text)
-        {
-            if (session.Game.SceneManager.CurrentScene is not EpigrahScene)
-            {
-                var scene = new EpigrahScene();
-                session.Game.SceneManager.Push(scene);
-                scene.Show(text);
-            }
-        }
-
         // ShowInventory
         public void ShowInventory()
         {
+            session.Player?.StopMoving();
             PushScene<InventoryScene>(inventoryScene);
             Sound.Play(SoundNames.SackOpen);
         }

@@ -2,13 +2,13 @@
 
 namespace Remizione.Scripting
 {
-    // EpigraphCommand
+    // AwaitDialogBoxCommand
     // Arguments: {"Text"} [#lid:Integer] [#literal]
     [ForceAwait]
-    internal sealed class EpigraphCommand : LocalizableCommand
+    internal sealed class AwaitDialogBoxCommand : LocalizableCommand
     {
         // Constructor
-        public EpigraphCommand(Script script, string source, StatementBody body)
+        public AwaitDialogBoxCommand(Script script, string source, StatementBody body)
             : base(script, source, body, 1, LiteralArg, LocalizationIdArg)
         {
             Parser.ParseQuotedString(this, 0);
@@ -20,7 +20,7 @@ namespace Remizione.Scripting
         protected override void OnExecute()
         {
             if (Session is GameSession session)
-                session.Overlays.ShowEpigraph(GetDisplayText());
+                session.Overlays.ShowDialogBox(GetDisplayText());
         }
 
         // TextClauseIndex
@@ -31,13 +31,13 @@ namespace Remizione.Scripting
         // GetTextEmitterName
         protected override string GetTextEmitterName()
         {
-            return "(Epigrah)";
+            return "(DialogBox)";
         }
 
         // IsAwaiting
         public override bool IsAwaiting()
         {
-            return Game.SceneManager.CurrentScene is EpigrahScene scene && !scene.CanClose;
+            return Game.SceneManager.CurrentScene is DialogBoxScene scene && !scene.CanClose;
         }
     }
 }

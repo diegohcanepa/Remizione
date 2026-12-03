@@ -14,6 +14,14 @@ namespace Remizione
         {
         }
 
+        // Enter
+        public override void Enter()
+        {
+            base.Enter();
+            if (Owner.IsPlayer && Owner.MaxHP == 0)
+                Sound.Play(SoundNames.SoulMove);
+        }
+
         // GetAnimationName
         protected override string GetAnimationName()
         {

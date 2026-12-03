@@ -170,7 +170,7 @@
 		},
 		{
 			"name": "SulfurStone",
-			"selfUseAction": "Light",
+			"selfUseAction": "RubAgainstGround",
 			"animationName": "PickUp",
 			"category": "Misc",
 			"actionKind": "Outcome",

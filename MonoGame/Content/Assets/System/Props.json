@@ -56,6 +56,25 @@
           "weight": 10
         }
       ]    
+    },
+    {
+      "name": "Skull",
+      "ashReward": 5,
+      "unlockMode": "None",
+      "maxPerRoom": 5,
+      "requiresPlaceholder": false,
+      "layer": "Ground",
+      "hp": 0,
+      "lootPool": [
+        {
+          "item": "SulfurStone",
+          "weight": 100
+        },
+        {
+          "item": "<Nothing>",
+          "weight": 200
+        }
+      ]    
     },    
     {
       "name": "TreeA",

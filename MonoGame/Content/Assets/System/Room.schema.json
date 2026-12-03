@@ -24,50 +24,32 @@
         {
           "type": "object",
           "properties": {
-            "allowPools": {
-              "type": "array",
-              "uniqueItems": true,
-              "items": {
-                "$ref": "enums.schema.json#/$defs/Tag"
-              }
-            },
-            "allowTags": {
-              "type": "array",
-              "uniqueItems": true,
-              "items": {
-                "$ref": "enums.schema.json#/$defs/Tag"
-              }
-            },
-            "denyPools": {
-              "type": "array",
-              "uniqueItems": true,
-              "items": {
-                "$ref": "enums.schema.json#/$defs/Tag"
-              }
-            },
-            "denyTags": {
-              "type": "array",
-              "uniqueItems": true,
-              "items": {
-                "$ref": "enums.schema.json#/$defs/Tag"
-              }
-            },
-            "minEnemies": {
+            "minActors": {
               "type": "integer",
               "default": 0,
               "minimum": 0
             },
-            "minProps": {
+            "maxActors": {
               "type": "integer",
               "default": 0,
               "minimum": 0
             },
-            "maxEnemies": {
+            "minGroundProps": {
               "type": "integer",
               "default": 0,
               "minimum": 0
             },
-            "maxProps": {
+            "maxGroundProps": {
+              "type": "integer",
+              "default": 0,
+              "minimum": 0
+            },
+            "minStructureProps": {
+              "type": "integer",
+              "default": 0,
+              "minimum": 0
+            },
+            "maxStructureProps": {
               "type": "integer",
               "default": 0,
               "minimum": 0

@@ -18,7 +18,15 @@
       "allOf": [
         {
           "$ref": "./Thing.schema.json"
-        }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "layer": {
+              "$ref": "./enums.schema.json#/$defs/PropLayer"
+            }
+          }
+        }        
       ],
       "unevaluatedProperties": false
     }

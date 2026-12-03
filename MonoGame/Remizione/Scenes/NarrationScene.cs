@@ -41,7 +41,7 @@ namespace Remizione
                 Color = Colors.Palette.AmountText,
                 MaximumWidth = (int)(Screen.NativeWidth * .6f),
                 PivotOrigin = RectanglePoint.Center,
-                Position = Screen.Center - new Vector2(0, 20),
+                Position = Screen.Center - new Vector2(0, 10),
                 Scale = ScaleInfo.Text.Huge
             };
         }
@@ -147,7 +147,7 @@ namespace Remizione
                 {
                     soundEffectInstance = soundEffect.CreateInstance();
                     soundEffectInstance.Volume = AudioManager.VoiceCategory.Volume.Effective;
-                    soundEffectInstance.Pitch = .1f;
+                    //soundEffectInstance.Pitch = .1f;
                     soundEffectInstance.Play();
                 }
             }

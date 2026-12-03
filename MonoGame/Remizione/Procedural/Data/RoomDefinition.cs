@@ -21,23 +21,32 @@ namespace Remizione
         public RoomDefinition(JsonElement element)
             : base(element)
         {
-            // MinEnemies
-            this.MinEnemies = element.GetInt32("minEnemies", 0);
+            // MinActors
+            this.MinActors = element.GetInt32("minActors", 0);
 
-            // MaxEnemies
-            this.MaxEnemies = element.GetInt32("maxEnemies", 0);
+            // MaxActors
+            this.MaxActors = element.GetInt32("maxActors", 0);
 
-            if (MinEnemies > MaxEnemies)
-                RaiseValidationError(this, $"Minimum enemies exceeds maximum enemies.");
+            if (MinActors > MaxActors)
+                RaiseValidationError(this, $"Minimum actors exceeds maximum actors.");
 
-            // MinProps
-            this.MinProps = element.GetInt32("minProps", 0);
+            // MinGroundProps
+            this.MinGroundProps = element.GetInt32("minGroundProps", 0);
 
-            // MaxProps
-            this.MaxProps = element.GetInt32("maxProps", 0);
+            // MaxGroundProps
+            this.MaxGroundProps = element.GetInt32("maxGroundProps", 0);
 
-            if (MinProps > MaxProps)
-                RaiseValidationError(this, $"Minimum props exceeds maximum props.");
+            if (MinGroundProps > MaxGroundProps)
+                RaiseValidationError(this, $"Minimum ground props exceeds maximum ground props.");
+
+            // MinStructureProps
+            this.MinStructureProps = element.GetInt32("minStructureProps", 0);
+
+            // MaxStructureProps
+            this.MaxStructureProps = element.GetInt32("maxStructureProps", 0);
+
+            if (MinStructureProps > MaxStructureProps)
+                RaiseValidationError(this, $"Minimum structure props exceeds maximum structure props.");
 
             // Placeholders
             if (element.TryGetProperty("placeholders", out JsonElement placeholdersElement))
@@ -48,10 +57,6 @@ namespace Remizione
                 }
             }
 
-            // Scope
-            this.Scope = TagScope.FromJson(element);
-
-            // Placeholders
             Placeholders = new(placeholders);
         }
 
@@ -71,22 +76,25 @@ namespace Remizione
             return result;
         }
 
-        // MaxEnemies
-        public int MaxEnemies { get; }
+        // MaxActors
+        public int MaxActors { get; }
 
-        // MaxProps
-        public int MaxProps { get; }
+        // MaxGroundProps
+        public int MaxGroundProps { get; }
 
-        // MinEnemies
-        public int MinEnemies { get; }
+        // MaxStructureProps
+        public int MaxStructureProps { get; }
 
-        // MinProps
-        public int MinProps { get; }
+        // MinActors
+        public int MinActors { get; }
+
+        // MinGroundProps
+        public int MinGroundProps { get; }
+
+        // MinStructureProps
+        public int MinStructureProps { get; }
 
         // Placeholders
         public ReadOnlyPlaceholderCollection Placeholders { get; }
-
-        // Scope
-        public TagScope Scope { get; }
     }
 }

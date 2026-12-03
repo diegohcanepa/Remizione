@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with TexturePacker https://www.codeandweb.com/texturepacker -->
-<!-- $TexturePacker:SmartUpdate:356c77d355099aca265a8fddffa839f8:5f02373df1f624912aa4abf6b25a5023:124b3bd0ff56be329062dd178e80040a$ -->
+<!-- $TexturePacker:SmartUpdate:2ae6ad2abc5e3276e79ed02487b7a479:f146dff898956926336d746ea921e305:124b3bd0ff56be329062dd178e80040a$ -->
 <!--Format:
 n  => name of the sprite
 x  => sprite x pos in texture
@@ -20,39 +20,39 @@ verticesUV => points in sheet coordinate system (x0,y0,x1,y1,x2,y2, ...)
 triangles  => sprite triangulation, 3 vertex indices per triangle
 -->
 <TextureAtlas imagePath="Props.png" width="512" height="512">
-    <sprite n="Bonfire01.png" x="310" y="2" w="27" h="18"/>
-    <sprite n="Bonfire02.png" x="310" y="2" w="27" h="18"/>
-    <sprite n="BonfireFlame01.png" x="339" y="2" w="27" h="18"/>
-    <sprite n="BonfireFlame02.png" x="368" y="2" w="27" h="18"/>
-    <sprite n="BonfireFlame03.png" x="397" y="2" w="27" h="18"/>
-    <sprite n="BonfireFlame04.png" x="426" y="2" w="27" h="18"/>
-    <sprite n="BonfireFlame05.png" x="455" y="2" w="27" h="18"/>
-    <sprite n="BonfireFlame06.png" x="310" y="22" w="27" h="18"/>
-    <sprite n="BonfireFlame07.png" x="339" y="22" w="27" h="18"/>
-    <sprite n="BonfireFlame08.png" x="368" y="22" w="27" h="18"/>
-    <sprite n="BonfirePatch.png" x="397" y="22" w="27" h="18"/>
-    <sprite n="Chest.png" x="120" y="107" w="16" h="14"/>
-    <sprite n="ChestShadow.png" x="331" y="42" w="16" h="14"/>
-    <sprite n="CineraryUrnDark.png" x="247" y="75" w="15" h="15"/>
-    <sprite n="CineraryUrnLight.png" x="264" y="90" w="15" h="15"/>
-    <sprite n="CineraryUrnlShadow.png" x="150" y="148" w="12" h="6"/>
+    <sprite n="Bonfire01.png" x="279" y="2" w="27" h="18"/>
+    <sprite n="Bonfire02.png" x="279" y="2" w="27" h="18"/>
+    <sprite n="BonfireFlame01.png" x="308" y="2" w="27" h="18"/>
+    <sprite n="BonfireFlame02.png" x="337" y="2" w="27" h="18"/>
+    <sprite n="BonfireFlame03.png" x="366" y="2" w="27" h="18"/>
+    <sprite n="BonfireFlame04.png" x="395" y="2" w="27" h="18"/>
+    <sprite n="BonfireFlame05.png" x="424" y="2" w="27" h="18"/>
+    <sprite n="BonfireFlame06.png" x="453" y="2" w="27" h="18"/>
+    <sprite n="BonfireFlame07.png" x="482" y="2" w="27" h="18"/>
+    <sprite n="BonfireFlame08.png" x="279" y="22" w="27" h="18"/>
+    <sprite n="BonfirePatch.png" x="308" y="22" w="27" h="18"/>
+    <sprite n="Chest.png" x="138" y="107" w="16" h="14"/>
+    <sprite n="ChestShadow.png" x="156" y="118" w="16" h="14"/>
+    <sprite n="CineraryUrnDark.png" x="174" y="118" w="15" h="15"/>
+    <sprite n="CineraryUrnLight.png" x="154" y="134" w="15" h="15"/>
+    <sprite n="CineraryUrnlShadow.png" x="486" y="59" w="12" h="6"/>
     <sprite n="CineraryUrnRemains1.png" x="58" y="85" w="3" h="3"/>
-    <sprite n="CineraryUrnRemains2.png" x="502" y="97" w="5" h="2"/>
+    <sprite n="CineraryUrnRemains2.png" x="158" y="93" w="5" h="2"/>
     <sprite n="CineraryUrnRemains3.png" x="58" y="46" w="4" h="3"/>
-    <sprite n="CineraryUrnRemains4.png" x="504" y="87" w="5" h="3"/>
+    <sprite n="CineraryUrnRemains4.png" x="112" y="140" w="5" h="3"/>
     <sprite n="CineraryUrnRemains5.png" x="58" y="51" w="3" h="5"/>
-    <sprite n="CrossA.png" x="267" y="70" w="15" h="18"/>
+    <sprite n="CrossA.png" x="137" y="133" w="15" h="18"/>
     <sprite n="CrossARemains1.png" x="26" y="506" w="7" h="4"/>
     <sprite n="CrossARemains2.png" x="58" y="58" w="3" h="5"/>
-    <sprite n="CrossARemains3.png" x="502" y="92" w="5" h="3"/>
+    <sprite n="CrossARemains3.png" x="112" y="145" w="5" h="3"/>
     <sprite n="CrossARemains4.png" x="58" y="90" w="2" h="5"/>
     <sprite n="CrossAShadow.png" x="2" y="506" w="10" h="4"/>
-    <sprite n="CrossB.png" x="247" y="55" w="18" h="18"/>
-    <sprite n="CrossBShadow.png" x="175" y="74" w="18" h="18"/>
-    <sprite n="CrossC.png" x="279" y="46" w="18" h="22"/>
-    <sprite n="CrossCShadow.png" x="227" y="55" w="18" h="22"/>
-    <sprite n="CrossLargeA.png" x="451" y="22" w="23" h="39"/>
-    <sprite n="CrossLargeAShadow.png" x="139" y="93" w="17" h="8"/>
+    <sprite n="CrossB.png" x="175" y="88" w="18" h="18"/>
+    <sprite n="CrossBShadow.png" x="195" y="106" w="18" h="18"/>
+    <sprite n="CrossC.png" x="227" y="86" w="18" h="22"/>
+    <sprite n="CrossCShadow.png" x="197" y="82" w="18" h="22"/>
+    <sprite n="CrossLargeA.png" x="304" y="42" w="23" h="39"/>
+    <sprite n="CrossLargeAShadow.png" x="175" y="108" w="17" h="8"/>
     <sprite n="FigTree01.png" x="2" y="2" w="54" h="61"/>
     <sprite n="FigTree02.png" x="2" y="65" w="54" h="61"/>
     <sprite n="FigTree03.png" x="2" y="128" w="54" h="61"/>
@@ -63,20 +63,20 @@ triangles  => sprite triangulation, 3 vertex indices per triangle
     <sprite n="FigTree08.png" x="2" y="443" w="54" h="61"/>
     <sprite n="FigTree09.png" x="64" y="2" w="54" h="61"/>
     <sprite n="FigTreeShadow.png" x="120" y="64" w="44" h="27"/>
-    <sprite n="GravestoneA01.png" x="231" y="79" w="14" h="14"/>
-    <sprite n="GravestoneA02.png" x="212" y="94" w="14" h="14"/>
-    <sprite n="GravestoneA03.png" x="228" y="95" w="14" h="14"/>
-    <sprite n="GravestoneA04.png" x="244" y="105" w="14" h="14"/>
-    <sprite n="GravestoneA05.png" x="175" y="94" w="14" h="14"/>
-    <sprite n="GravestoneA06.png" x="191" y="101" w="14" h="14"/>
-    <sprite n="GravestoneAShadow.png" x="138" y="121" w="14" h="5"/>
-    <sprite n="GravestoneB.png" x="139" y="103" w="16" h="16"/>
-    <sprite n="GravestoneBShadow.png" x="222" y="111" w="13" h="5"/>
-    <sprite n="GroundTorch01.png" x="284" y="70" w="13" h="26"/>
-    <sprite n="GroundTorch02.png" x="120" y="123" w="13" h="26"/>
-    <sprite n="GroundTorch03.png" x="207" y="110" w="13" h="26"/>
-    <sprite n="GroundTorch04.png" x="191" y="117" w="13" h="26"/>
-    <sprite n="GroundTorch05.png" x="173" y="121" w="13" h="26"/>
+    <sprite n="GravestoneA01.png" x="95" y="156" w="14" h="14"/>
+    <sprite n="GravestoneA02.png" x="64" y="171" w="14" h="14"/>
+    <sprite n="GravestoneA03.png" x="64" y="187" w="14" h="14"/>
+    <sprite n="GravestoneA04.png" x="363" y="22" w="14" h="14"/>
+    <sprite n="GravestoneA05.png" x="379" y="22" w="14" h="14"/>
+    <sprite n="GravestoneA06.png" x="395" y="22" w="14" h="14"/>
+    <sprite n="GravestoneAShadow.png" x="443" y="22" w="14" h="5"/>
+    <sprite n="GravestoneB.png" x="120" y="107" w="16" h="16"/>
+    <sprite n="GravestoneBShadow.png" x="474" y="45" w="13" h="5"/>
+    <sprite n="GroundTorch01.png" x="80" y="171" w="13" h="26"/>
+    <sprite n="GroundTorch02.png" x="459" y="22" w="13" h="26"/>
+    <sprite n="GroundTorch03.png" x="443" y="29" w="13" h="26"/>
+    <sprite n="GroundTorch04.png" x="411" y="33" w="13" h="26"/>
+    <sprite n="GroundTorch05.png" x="426" y="33" w="13" h="26"/>
     <sprite n="GroundTorchShadow.png" x="14" y="506" w="10" h="4"/>
     <sprite n="LargeRockA.png" x="120" y="2" w="54" h="42"/>
     <sprite n="LargeRockAShadow.png" x="176" y="2" w="50" h="17"/>
@@ -90,59 +90,65 @@ triangles  => sprite triangulation, 3 vertex indices per triangle
     <sprite n="PotteryARemains3.png" x="50" y="506" w="5" h="4"/>
     <sprite n="PotteryARemains4.png" x="58" y="16" w="4" h="4"/>
     <sprite n="PotteryARemains5.png" x="58" y="22" w="4" h="4"/>
-    <sprite n="PotteryB.png" x="206" y="138" w="12" h="12"/>
-    <sprite n="PotteryB_Cracked.png" x="188" y="145" w="12" h="12"/>
+    <sprite n="PotteryB.png" x="489" y="45" w="12" h="12"/>
+    <sprite n="PotteryB_Cracked.png" x="472" y="52" w="12" h="12"/>
     <sprite n="PotteryBRemains1.png" x="58" y="79" w="3" h="4"/>
     <sprite n="PotteryBRemains2.png" x="58" y="65" w="3" h="5"/>
-    <sprite n="PotteryBRemains3.png" x="476" y="41" w="6" h="5"/>
-    <sprite n="PotteryBRemains4.png" x="476" y="33" w="6" h="6"/>
-    <sprite n="PotteryBRemains5.png" x="476" y="48" w="6" h="5"/>
-    <sprite n="PotteryBRemains6.png" x="505" y="54" w="5" h="5"/>
-    <sprite n="PotteryC.png" x="317" y="50" w="12" h="19"/>
+    <sprite n="PotteryBRemains3.png" x="166" y="90" w="6" h="5"/>
+    <sprite n="PotteryBRemains4.png" x="329" y="53" w="6" h="6"/>
+    <sprite n="PotteryBRemains5.png" x="217" y="88" w="6" h="5"/>
+    <sprite n="PotteryBRemains6.png" x="272" y="63" w="5" h="5"/>
+    <sprite n="PotteryC.png" x="458" y="50" w="12" h="19"/>
     <sprite n="PotteryCPiece1.png" x="58" y="28" w="4" h="4"/>
     <sprite n="PotteryCPiece2.png" x="58" y="9" w="4" h="5"/>
     <sprite n="PotteryCPiece3.png" x="57" y="506" w="5" h="4"/>
     <sprite n="PotteryCPiece4.png" x="58" y="72" w="3" h="5"/>
-    <sprite n="PotteryCPiece5.png" x="505" y="61" w="5" h="5"/>
-    <sprite n="PotteryCPiece6.png" x="505" y="46" w="5" h="6"/>
-    <sprite n="PotteryCShadow.png" x="222" y="118" w="12" h="19"/>
-    <sprite n="PotteryD.png" x="154" y="125" w="13" h="21"/>
-    <sprite n="PotteryDPiece1.png" x="504" y="75" w="5" h="4"/>
-    <sprite n="PotteryDPiece2.png" x="504" y="81" w="5" h="4"/>
-    <sprite n="PotteryDPiece3.png" x="476" y="62" w="5" h="5"/>
+    <sprite n="PotteryCPiece5.png" x="272" y="70" w="5" h="5"/>
+    <sprite n="PotteryCPiece6.png" x="272" y="55" w="5" h="6"/>
+    <sprite n="PotteryCShadow.png" x="441" y="57" w="12" h="19"/>
+    <sprite n="PotteryD.png" x="474" y="22" w="13" h="21"/>
+    <sprite n="PotteryDPiece1.png" x="112" y="128" w="5" h="4"/>
+    <sprite n="PotteryDPiece2.png" x="112" y="134" w="5" h="4"/>
+    <sprite n="PotteryDPiece3.png" x="217" y="102" w="5" h="5"/>
     <sprite n="PotteryDPiece4.png" x="58" y="34" w="4" h="4"/>
     <sprite n="PotteryDPiece5.png" x="35" y="506" w="6" h="4"/>
-    <sprite n="PotteryDPiece6.png" x="504" y="68" w="5" h="5"/>
-    <sprite n="PotteryDShadow.png" x="135" y="128" w="13" h="21"/>
-    <sprite n="PotteryE.png" x="158" y="93" w="15" h="19"/>
-    <sprite n="PotteryEPiece1.png" x="472" y="69" w="7" h="6"/>
-    <sprite n="PotteryEPiece2.png" x="472" y="77" w="7" h="5"/>
-    <sprite n="PotteryEPiece3.png" x="110" y="65" w="7" h="7"/>
+    <sprite n="PotteryDPiece6.png" x="215" y="109" w="5" h="5"/>
+    <sprite n="PotteryDShadow.png" x="489" y="22" w="13" h="21"/>
+    <sprite n="PotteryE.png" x="158" y="97" w="15" h="19"/>
+    <sprite n="PotteryEPiece1.png" x="166" y="82" w="7" h="6"/>
+    <sprite n="PotteryEPiece2.png" x="218" y="74" w="7" h="5"/>
+    <sprite n="PotteryEPiece3.png" x="110" y="75" w="7" h="7"/>
     <sprite n="PotteryEPiece4.png" x="58" y="40" w="4" h="4"/>
-    <sprite n="PotteryEPiece5.png" x="476" y="55" w="6" h="5"/>
-    <sprite n="PotteryEPiece6.png" x="472" y="84" w="7" h="5"/>
-    <sprite n="PotteryEShadow.png" x="299" y="60" w="15" h="19"/>
-    <sprite n="Sack.png" x="110" y="74" w="7" h="7"/>
-    <sprite n="StoneSmallA.png" x="247" y="92" w="15" h="11"/>
-    <sprite n="StoneSmallAShadow.png" x="195" y="88" w="15" h="11"/>
-    <sprite n="StoneSmallB.png" x="175" y="110" w="14" h="9"/>
-    <sprite n="StoneSmallBShadow.png" x="157" y="114" w="14" h="9"/>
-    <sprite n="StoneSmallC.png" x="195" y="74" w="17" h="12"/>
-    <sprite n="StoneSmallCShadow.png" x="120" y="93" w="17" h="12"/>
-    <sprite n="TreeA.png" x="484" y="2" w="24" h="33"/>
-    <sprite n="TreeARemains1.png" x="166" y="72" w="7" h="8"/>
-    <sprite n="TreeARemains2.png" x="476" y="22" w="6" h="9"/>
+    <sprite n="PotteryEPiece5.png" x="217" y="95" w="6" h="5"/>
+    <sprite n="PotteryEPiece6.png" x="218" y="81" w="7" h="5"/>
+    <sprite n="PotteryEShadow.png" x="120" y="125" w="15" h="19"/>
+    <sprite n="Sack.png" x="269" y="77" w="7" h="7"/>
+    <sprite n="Skull.png" x="166" y="72" w="8" h="8"/>
+    <sprite n="SkullRemains1.png" x="58" y="97" w="1" h="1"/>
+    <sprite n="SkullRemains2.png" x="61" y="97" w="1" h="1"/>
+    <sprite n="SkullRemains3.png" x="61" y="97" w="1" h="1"/>
+    <sprite n="SkullRemains4.png" x="58" y="97" w="1" h="1"/>
+    <sprite n="SkullRemains5.png" x="58" y="97" w="1" h="1"/>
+    <sprite n="StoneSmallA.png" x="95" y="143" w="15" h="11"/>
+    <sprite n="StoneSmallAShadow.png" x="119" y="146" w="15" h="11"/>
+    <sprite n="StoneSmallB.png" x="411" y="22" w="14" h="9"/>
+    <sprite n="StoneSmallBShadow.png" x="427" y="22" w="14" h="9"/>
+    <sprite n="StoneSmallC.png" x="120" y="93" w="17" h="12"/>
+    <sprite n="StoneSmallCShadow.png" x="139" y="93" w="17" h="12"/>
+    <sprite n="TreeA.png" x="337" y="22" w="24" h="33"/>
+    <sprite n="TreeARemains1.png" x="110" y="65" w="7" h="8"/>
+    <sprite n="TreeARemains2.png" x="329" y="42" w="6" h="9"/>
     <sprite n="TreeARemains3.png" x="167" y="60" w="7" h="10"/>
-    <sprite n="TreeAShadow.png" x="299" y="50" w="16" h="8"/>
+    <sprite n="TreeAShadow.png" x="138" y="123" w="16" h="8"/>
     <sprite n="TreeB.png" x="64" y="83" w="29" h="42"/>
-    <sprite n="TreeBShadow.png" x="279" y="2" w="29" h="42"/>
-    <sprite n="TreeC.png" x="95" y="83" w="23" h="42"/>
-    <sprite n="TreeCShadow.png" x="426" y="22" w="23" h="42"/>
-    <sprite n="Trunk01.png" x="484" y="46" w="19" h="20"/>
-    <sprite n="Trunk02.png" x="451" y="63" w="19" h="20"/>
-    <sprite n="TrunkLoot.png" x="483" y="68" w="19" h="20"/>
-    <sprite n="TrunkShadow.png" x="310" y="42" w="19" h="6"/>
-    <sprite n="WaterPuddleA.png" x="484" y="37" w="22" h="7"/>
-    <sprite n="WaterPuddleB.png" x="214" y="79" w="15" h="13"/>
-    <sprite n="WaterPuddleC.png" x="481" y="90" w="19" h="12"/>
+    <sprite n="TreeBShadow.png" x="64" y="127" w="29" h="42"/>
+    <sprite n="TreeC.png" x="95" y="84" w="23" h="42"/>
+    <sprite n="TreeCShadow.png" x="279" y="42" w="23" h="42"/>
+    <sprite n="Trunk01.png" x="251" y="55" w="19" h="20"/>
+    <sprite n="Trunk02.png" x="227" y="64" w="19" h="20"/>
+    <sprite n="TrunkLoot.png" x="248" y="77" w="19" h="20"/>
+    <sprite n="TrunkShadow.png" x="197" y="74" w="19" h="6"/>
+    <sprite n="WaterPuddleA.png" x="227" y="55" w="22" h="7"/>
+    <sprite n="WaterPuddleB.png" x="95" y="128" w="15" h="13"/>
+    <sprite n="WaterPuddleC.png" x="176" y="74" w="19" h="12"/>
 </TextureAtlas>

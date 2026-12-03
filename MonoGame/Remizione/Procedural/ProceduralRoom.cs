@@ -4,7 +4,6 @@ using Engendro.Collections;
 using Microsoft.Xna.Framework;
 using System;
 using System.Collections.Generic;
-using System.Linq;
 
 namespace Remizione
 {
@@ -63,9 +62,11 @@ namespace Remizione
         {
             var outList = new List<TDefinition>();
 
-            foreach (var definition in definitions)
+            for (int i = 0; i < definitions.Count; i++)
             {
-                if (definition.SpawnWeight == 0)
+                var definition = definitions[i];
+
+                if (definition.SpawnWeight <= 0)
                     continue;
 
                 if (!Session.UnlockManager.IsUnlocked(definition.Name))
@@ -74,7 +75,7 @@ namespace Remizione
                 if (Session.GetProceduralThing(definition.Name) == null)
                     continue;
 
-                if (!TagScope.Test(Definition.Scope, Definition.Pools, definition.Tags))
+                if (!TagScope.Test(definition.Scope, Definition.Tags))
                     continue;
 
                 outList.Add(definition);
@@ -83,80 +84,12 @@ namespace Remizione
             return outList;
         }
 
-        // GetSafeArea
-        private static RectangleF GetSafeArea(Vector2 pos, float cameraZoom)
-        {
-            cameraZoom = Math.Max(cameraZoom, .1f);
-            var width = 240 / cameraZoom;
-            var height = 135 / cameraZoom;
-            return new RectangleF(pos.X - width * .5f, pos.Y - height * .5f, width, height);
-        }
-
-        // GetWalkAreaCandidates
-        private List<T> GetWalkAreaCandidates<T>(List<T> list) where T : ThingDefinition
-        {
-            var result = new List<T>();
-
-            for (int i = 0; i < list.Count; i++)
-            {
-                var def = list[i];
-                if (!def.RequiresPlaceholder && def.PassesMaxPerRoomConstraint(spawnCounter.GetCount(def.Name)))
-                {
-                    result.Add(def);
-                }
-            }
-
-            return result;
-        }
-
-        // GetSpawnPoints
-        private static List<Vector2> GetSpawnPoints(Polygon polygon, int count, int cellSize, Random rng)
-        {
-            var cells = new List<Vector2>();
-            var area = polygon.BoundingRectangle;
-
-            for (int y = area.Top; y < area.Bottom; y += cellSize)
-            {
-                for (int x = area.Left; x < area.Right; x += cellSize)
-                {
-                    float cx = x + (cellSize * 0.5f);
-                    float cy = y + (cellSize * 0.5f);
-
-                    float offsetRange = cellSize * 0.25f;
-                    cx += (rng.NextSingle() * offsetRange * 2) - offsetRange;
-                    cy += (rng.NextSingle() * offsetRange * 2) - offsetRange;
-
-                    var candidate = new Vector2(cx, cy);
-
-                    if (polygon.Contains(candidate))
-                    {
-                        cells.Add(candidate);
-                    }
-                }
-            }
-
-            for (int i = cells.Count - 1; i > 0; i--)
-            {
-                int j = rng.Next(i + 1);
-                (cells[i], cells[j]) = (cells[j], cells[i]);
-            }
-
-            if (cells.Count > count)
-                cells.RemoveRange(count, cells.Count - count);
-
-            return cells;
-        }
-
         // IsPositionOccupied
-        private bool IsPositionOccupied(Vector2 position, float minDistance = 20)
+        private bool IsPositionOccupied(Vector2 position, RectangleF safeArea, float minDistance = 20f)
         {
-            // 1. Validar si cae dentro del viewport
-            var rect = Session.Camera.VisibleBox;
-            rect.Inflate(15, 15);
-            if (rect.Contains(position))
+            if (safeArea.Contains(position))
                 return true;
 
-            // 2. Validar ocupación normal de otros Actores/Props
             float minDistanceSq = minDistance * minDistance;
             for (int i = 0; i < occupiedPositions.Count; i++)
             {
@@ -168,7 +101,7 @@ namespace Remizione
         }
 
         // PopulatePlaceholders
-        private int PopulatePlaceholders<TDefinition>(List<Placeholder> placeholders, IList<TDefinition> candidates, RectangleF? safeArea)
+        private int PopulatePlaceholders<TDefinition>(List<Placeholder> placeholders, IList<TDefinition> candidates, RectangleF safeArea)
             where TDefinition : ThingDefinition
         {
             if (placeholders.Count == 0 || candidates.Count == 0)
@@ -182,14 +115,12 @@ namespace Remizione
             {
                 var ph = shuffled[i];
 
-                if (safeArea?.Contains(ph.Position) == true)
+                if (safeArea.Contains(ph.Position))
                     continue;
 
-                // 1. PRESENCIA: El Placeholder decide si vive o muere este slot
                 if (!ph.FillChance.Roll(Session.Random))
                     continue;
 
-                // 2. SELECCIÓN: Se arma la tabla de candidatos válidos
                 var phTable = new ChanceTable();
 
                 for (int j = 0; j < candidates.Count; j++)
@@ -205,15 +136,12 @@ namespace Remizione
                     if (!def.PassesMaxPerRoomConstraint(spawnCounter.GetCount(def.Name)))
                         continue;
 
-                    // El SpawnWeight entra directo como peso relativo para competir
-                    if (def.SpawnWeight > 0)
-                        phTable.Add(def.Name, def.SpawnWeight, def);
+                    phTable.Add(def.Name, def.SpawnWeight, def);
                 }
 
                 if (phTable.Count == 0)
                     continue;
 
-                // 3. INSTANCIACIÓN: Sale el ganador de la competencia de pesos
                 if (phTable.GetItem(Session.Random)?.Context is TDefinition chosen)
                 {
                     SpawnThing<GameThing>(chosen.Name, ph.Position);
@@ -224,116 +152,134 @@ namespace Remizione
             return spawnedCount;
         }
 
+        // SpawnActorPack
+        private void SpawnActorPack(ActorDefinition definition, Vector2 anchorPosition, RectangleF safeArea)
+        {
+            int packSize = definition.RollPackSize(Session.Random);
+            SpawnThing<Actor>(definition.Name, anchorPosition);
+
+            for (int i = 1; i < packSize; i++)
+            {
+                float angle = Session.Random.NextSingle() * MathHelper.TwoPi;
+                float radius = 8f + (Session.Random.NextSingle() * 16f);
+                var offset = new Vector2(MathF.Cos(angle) * radius, MathF.Sin(angle) * radius);
+                var memberPosition = anchorPosition + offset;
+
+                if (WalkArea == null || !WalkArea.Polygon.Contains(memberPosition) || safeArea.Contains(memberPosition))
+                    memberPosition = anchorPosition;
+
+                SpawnThing<Actor>(definition.Name, memberPosition, countTowardsLimit: false);
+            }
+        }
+
         // SpawnActors
-        private void SpawnActors(RectangleF? safeArea)
+        private void SpawnActors(RectangleF safeArea)
         {
             var candidates = GetCandidateDefinitions(GameData.Actors);
             if (candidates.Count == 0)
                 return;
 
-            // 1. Placeholders
             var actorPlaceholders = Definition.GetPlaceholders(PlaceholderContentType.Actor);
-            var spawnedCount = PopulatePlaceholders(actorPlaceholders, candidates, safeArea);
+            PopulatePlaceholders(actorPlaceholders, candidates, safeArea);
 
-            // 2. WalkArea
-            if (WalkArea == null)
+            if (WalkArea == null || Definition.MaxActors <= 0)
                 return;
 
-            int targetTotal = Session.Random.Next(Definition.MinEnemies, Definition.MaxEnemies + 1);
-            int remainingToSpawn = targetTotal - spawnedCount;
-
-            if (remainingToSpawn <= 0)
-                return;
-
-            var walkAreaCandidates = GetWalkAreaCandidates(candidates);
-            if (walkAreaCandidates.Count == 0)
-                return;
-
-            // Pedimos más puntos a la grilla para tener margen si IsPositionOccupied o el SpawnWeight descartan posiciones
-            var safePoly = new Polygon(WalkArea.Polygon.Vertices, -45);
-            int requestedPoints = remainingToSpawn * 4;
-            var points = GetSpawnPoints(safePoly, requestedPoints, 45, Session.Random);
-
-            int pointIndex = 0;
-
-            while (remainingToSpawn > 0 && pointIndex < points.Count && walkAreaCandidates.Count > 0)
+            var table = new ChanceTable();
+            for (int i = 0; i < candidates.Count; i++)
             {
-                Vector2 candidatePoint = points[pointIndex];
-                pointIndex++;
+                var def = candidates[i];
+                if (!def.RequiresPlaceholder && def.PassesMaxPerRoomConstraint(spawnCounter.GetCount(def.Name)))
+                    table.Add(def.Name, def.SpawnWeight, def);
+            }
 
-                // Descarta si cae cerca de un Placeholder, Prop o Actor ya instanciado
-                if (safeArea?.Contains(candidatePoint) == true || IsPositionOccupied(candidatePoint))
+            if (table.Count == 0)
+                return;
+
+            int targetCount = Session.Random.Next(Definition.MinActors, Definition.MaxActors + 1);
+            int safetyAttempts = Math.Max(10, targetCount * 6);
+
+            while (targetCount > 0 && safetyAttempts > 0 && table.Count > 0)
+            {
+                safetyAttempts--;
+
+                Vector2 spawnPosition = WalkArea.RandomWalkablePoint(Session.Random);
+                if (spawnPosition == Vector2.Zero || IsPositionOccupied(spawnPosition, safeArea, 20f))
                     continue;
 
-                var chosen = walkAreaCandidates.GetRandomItem(Session.Random);
-                if (chosen == null)
+                if (table.GetItem(Session.Random)?.Context is not ActorDefinition chosen)
                     continue;
 
-                // Tirada de peso para selección
-                if (Session.Random.NextSingle() > MathHelper.Clamp(chosen.SpawnWeight, 0f, 1f))
-                    continue;
-
-                // Instanciación exitosa: se descuenta de la meta de enemigos restantes
-                SpawnThing<Actor>(chosen.Name, candidatePoint);
-                remainingToSpawn--;
+                SpawnActorPack(chosen, spawnPosition, safeArea);
+                targetCount--;
 
                 if (!chosen.PassesMaxPerRoomConstraint(spawnCounter.GetCount(chosen.Name)))
-                {
-                    walkAreaCandidates.Remove(chosen);
-                }
+                    table.Remove(chosen.Name);
+            }
+        }
+
+        // SpawnPropLayer
+        private void SpawnPropLayer(ChanceTable table, int minCount, int maxCount, float minDistance, RectangleF safeArea)
+        {
+            if (table.Count == 0 || maxCount <= 0)
+                return;
+
+            int targetCount = Session.Random.Next(minCount, maxCount + 1);
+            int safetyAttempts = Math.Max(10, targetCount * 6);
+
+            while (targetCount > 0 && safetyAttempts > 0 && table.Count > 0)
+            {
+                safetyAttempts--;
+
+                Vector2 spawnPosition = WalkArea!.RandomWalkablePoint(Session.Random);
+                if (spawnPosition == Vector2.Zero || IsPositionOccupied(spawnPosition, safeArea, minDistance))
+                    continue;
+
+                if (table.GetItem(Session.Random)?.Context is not PropDefinition chosen)
+                    continue;
+
+                SpawnThing<Prop>(chosen.Name, spawnPosition);
+                targetCount--;
+
+                if (!chosen.PassesMaxPerRoomConstraint(spawnCounter.GetCount(chosen.Name)))
+                    table.Remove(chosen.Name);
             }
         }
 
         // SpawnProps
-        private void SpawnProps(RectangleF? safeArea)
+        private void SpawnProps(RectangleF safeArea)
         {
             var candidates = GetCandidateDefinitions(GameData.Props);
             if (candidates.Count == 0)
                 return;
 
-            // 1. Placeholders: Se procesan siempre
             var propPlaceholders = Definition.GetPlaceholders(PlaceholderContentType.Prop);
             PopulatePlaceholders(propPlaceholders, candidates, safeArea);
 
-            // 2. WalkArea: Solo si la sala admite props en piso libre
-            if (WalkArea == null || Definition.MaxProps <= 0)
+            if (WalkArea == null)
                 return;
 
-            var walkAreaCandidates = GetWalkAreaCandidates(candidates);
-            if (walkAreaCandidates.Count == 0)
-                return;
+            var structureTable = new ChanceTable();
+            var groundTable = new ChanceTable();
 
-            // Determina la cuota objetivo a colocar en esta corrida
-            int targetCount = Session.Random.Next(Definition.MinProps, Definition.MaxProps + 1);
-            int safetyAttempts = targetCount * 5; // Margen para reintentar si cae en zona ocupada
-
-            while (targetCount > 0 && safetyAttempts > 0 && walkAreaCandidates.Count > 0)
+            for (int i = 0; i < candidates.Count; i++)
             {
-                safetyAttempts--;
-
-                var chosen = walkAreaCandidates.GetRandomItem(Session.Random);
-                if (chosen == null)
+                var def = candidates[i];
+                if (def.RequiresPlaceholder || !def.PassesMaxPerRoomConstraint(spawnCounter.GetCount(def.Name)))
                     continue;
 
-                // Tirada de peso para selección de candidato
-                if (Session.Random.NextSingle() > MathHelper.Clamp(chosen.SpawnWeight, 0f, 1f))
-                    continue;
-
-                Vector2 spawnPosition = WalkArea.RandomWalkablePoint(Session.Random);
-                if (spawnPosition == Vector2.Zero || safeArea?.Contains(spawnPosition) == true || IsPositionOccupied(spawnPosition))
-                    continue;
-
-                // Instanciación exitosa: se descuenta de la meta objetivo
-                SpawnThing<Prop>(chosen.Name, spawnPosition);
-                targetCount--;
-
-                if (!chosen.PassesMaxPerRoomConstraint(spawnCounter.GetCount(chosen.Name)))
-                    walkAreaCandidates.Remove(chosen);
+                if (def.Layer == PropLayer.Structure)
+                    structureTable.Add(def.Name, def.SpawnWeight, def);
+                else
+                    groundTable.Add(def.Name, def.SpawnWeight, def);
             }
+
+            SpawnPropLayer(structureTable, Definition.MinStructureProps, Definition.MaxStructureProps, 20f, safeArea);
+            SpawnPropLayer(groundTable, Definition.MinGroundProps, Definition.MaxGroundProps, 7f, safeArea);
         }
 
         // SpawnThing
-        private T SpawnThing<T>(string name, Vector2 position)
+        private T SpawnThing<T>(string name, Vector2 position, bool countTowardsLimit = true)
             where T : GameThing
         {
             var instance = Session.CreateThingClone<T>(name);
@@ -341,7 +287,9 @@ namespace Remizione
             instance.Position = position;
             Children.Add(instance);
 
-            spawnCounter.Increment(name);
+            if (countTowardsLimit)
+                spawnCounter.Increment(name);
+
             occupiedPositions.Add(position);
 
             return instance;
@@ -368,7 +316,8 @@ namespace Remizione
         // Spawn
         public void Spawn()
         {
-            var safeArea = Session.Player == null ? RectangleF.Empty : GetSafeArea(Session.Player.Position, Zoom);
+            var safeArea = Session.Camera.VisibleBox;
+            safeArea.Inflate(15f, 15f);
 
             spawnCounter.Clear();
             occupiedPositions.Clear();
@@ -391,6 +340,15 @@ namespace Remizione
             for (var i = 0; i < removeList.Count; i++)
             {
                 Session.RemoveRuntimeClone(removeList[i]);
+            }
+
+            for (int i = 0; i < Children.Count; i++)
+            {
+                if (Children[i] is GameThing survivingThing && survivingThing.InstanceKind == EntityInstanceKind.RuntimeClone)
+                {
+                    spawnCounter.Increment(survivingThing.Name);
+                    occupiedPositions.Add(survivingThing.Position);
+                }
             }
 
             SpawnProps(safeArea);

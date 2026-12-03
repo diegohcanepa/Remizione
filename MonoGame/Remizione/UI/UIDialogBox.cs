@@ -54,6 +54,20 @@ namespace Remizione
 
         #endregion
 
+        // BorderColor
+        public Color BorderColor
+        {
+            get => window.BorderColor;
+            set => window.BorderColor = value;
+        }
+
+        // FillColor
+        public Color FillColor
+        {
+            get => window.FillColor;
+            set => window.FillColor = value;
+        }
+
         // Text
         public string? Text
         {

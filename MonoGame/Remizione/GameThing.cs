@@ -860,6 +860,7 @@ namespace Remizione
                 if (CollisionSize != Vector2.Zero)
                 {
                     var pos = Position;
+
                     pos.X -= CollisionSize.X / 2;
                     pos.Y -= CollisionSize.Y / 2;
                     DrawBox(new RectangleF(pos, CollisionSize), Color.Red * .2f);

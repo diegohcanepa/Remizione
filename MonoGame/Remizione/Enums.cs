@@ -113,7 +113,7 @@ namespace Remizione
     public enum ItemKind { Common, Key, Organic }
 
     // ItemSelfUseAction
-    public enum ItemSelfUseAction { None, Consume, Light, Use }
+    public enum ItemSelfUseAction { None, Consume, Light, RubAgainstGround, Use }
 
     // KnockbackIntensity
     public enum KnockbackIntensity { None, Low, Medium, High }
@@ -154,7 +154,7 @@ namespace Remizione
     public enum Answer { Yes, No, Cancel, Accept }
 
     // MessageKind
-    public enum MessageKind { AreaNotSafe, CannotPlaceItem, GameSaved, InventoryAccess, InventoryFull, ItemBroken, ItemCrafted, OutOfReach, OutOfSight, StackFull, NotEnoughAshes }
+    public enum MessageKind { AreaNotSafe, CannotPlaceItem, GameSaved, OpenSack, InventoryFull, ItemBroken, ItemCrafted, OutOfReach, OutOfSight, StackFull, NotEnoughAshes }
 
     // MeterColor
     public enum MeterColor { Green, Orange, Purple, SkyBlue, White }
@@ -189,6 +189,9 @@ namespace Remizione
 
     // ProjectileTrajectoryType
     public enum ProjectileTrajectoryType { Linear, Parabolic }
+
+    // PropLayer
+    public enum PropLayer { Ground, Structure }
 
     // PuzzleKind
     public enum PuzzleKind { BronzeKey, GateLever }

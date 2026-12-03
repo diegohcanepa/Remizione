@@ -93,10 +93,6 @@ namespace Remizione
             {
                 Verb = Verb.PickUp;
             }
-            else
-            {
-                Verb = Verb.None;
-            }
         }
 
         #endregion

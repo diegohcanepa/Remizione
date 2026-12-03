@@ -9,13 +9,6 @@
     {
       "type": "object",
       "properties": {
-        "pools": {
-          "type": "array",
-          "uniqueItems": true,
-          "items": {
-            "$ref": "./enums.schema.json#/$defs/Tag"
-          }
-        },
         "tags": {
           "type": "array",
           "uniqueItems": true,

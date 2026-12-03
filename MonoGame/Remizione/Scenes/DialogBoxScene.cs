@@ -1,35 +1,29 @@
 ﻿using Engendro;
 using Engendro.Input;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 
 namespace Remizione
 {
     /// <summary>
-    /// EpigrahScene
+    /// DialogBoxScene
     /// </summary>
-    public sealed class EpigrahScene : Scene
+    public sealed class DialogBoxScene : Scene
     {
-        private readonly TextSprite textSprite;
+        private readonly UIDialogBox box = new()
+        {
+            BorderColor = Colors.Palette.AmountTextDark,
+            FillColor = Color.Black,
+            TextColor = Colors.Palette.Text
+        };
 
         #region Constructor
 
         // Constructor
-        public EpigrahScene()
+        public DialogBoxScene()
             : base()
         {
             this.BackgroundColor = Color.Black;
             this.PausePreviousScenes = true;
-
-            // Text sprite
-            this.textSprite = new(Fonts.Common)
-            {
-                Color = Colors.Palette.Text * .8f,
-                MaximumWidth = (int)(Screen.NativeWidth * .6f),
-                PivotOrigin = RectanglePoint.Center,
-                Position = Screen.Center,
-                Scale = ScaleInfo.Text.ExtraLarge
-            };
         }
 
         #endregion
@@ -45,16 +39,8 @@ namespace Remizione
             if (InputManager.DefaultPlayer.Mouse.IsLeftButtonPressed() ||
                 InputManager.DefaultPlayer.Mouse.IsRightButtonPressed())
             {
-                if (textSprite.IsTyping)
-                {
-                    textSprite.StopTyping();
-                }
-                else
-                {
-                    CanClose = true;
-                    Game.SceneManager.Pop();
-                }
-
+                CanClose = true;
+                Game.SceneManager.Pop();
                 return true;
             }
 
@@ -77,8 +63,10 @@ namespace Remizione
         // OnDraw
         protected override void OnDraw(GameTime gameTime)
         {
-            Game.SpriteBatch.Begin(Game.Camera, SamplerState.LinearClamp);
-            textSprite.Draw(gameTime);
+            base.OnDraw(gameTime);
+
+            Game.SpriteBatch.Begin(Game.Camera);
+            box.Draw(gameTime);
             Game.SpriteBatch.End();
         }
 
@@ -99,7 +87,7 @@ namespace Remizione
         // Show
         public void Show(string text)
         {
-            this.textSprite.Text = text;
+            box.Text = text;
             CanClose = false;
         }
     }

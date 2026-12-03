@@ -33,7 +33,7 @@ namespace Remizione
                 Color = Colors.Palette.TextDark,
                 MaximumWidth = (int)(Screen.NativeWidth * .7f),
                 PivotOrigin = RectanglePoint.Top,
-                Position = background.BoundingBox.GetPoint(RectanglePoint.Top, 0, 20),
+                Position = background.BoundingBox.GetPoint(RectanglePoint.Top, 0, 24),
                 Scale = ScaleInfo.Text.ExtraLarge
             };
         }

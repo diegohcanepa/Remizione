@@ -9,6 +9,20 @@
     {
       "type": "object",
       "properties": {
+        "allowTags": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "enums.schema.json#/$defs/Tag"
+          }
+        },
+        "denyTags": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "enums.schema.json#/$defs/Tag"
+          }
+        },
         "baseDropChance": {
           "type": "number",
           "default": 0.5,
@@ -21,7 +35,7 @@
         },
         "hp": {
           "type": "integer",
-          "minimum": 1
+          "minimum": 0
         },
         "lootPool": {
           "type": "array",
@@ -50,11 +64,6 @@
         "requiresPlaceholder": {
           "type": "boolean",
           "default": false
-        },
-        "xp": {
-          "type": "integer",
-          "default": 0,
-          "minimum": 0
         }
       },
       "required": [

@@ -52,7 +52,7 @@
   <String Key="Item.FulguriteCrystal.Description">Una concreción áspera de sílice y escoria, nacida en el instante en que la rabia del cielo calcinó la tierra muerta. En su cara más llana lleva grabado a punzón el glifo de la fijación alquímica, sellado con cera rancia. Al romper el sello sobre un condenado, la piedra clama a las alturas y descarga un rayo fulminante que consume su carne.</String>
   <String Key="Item.FulguriteCrystal.Name">Fulgurite crystal</String>
   <String Key="Item.GadlingKnuckle.Description">Una placa de hierro tosco, martillada a golpes sobre el cuero podrido de un guante de verdugo. De la articulación sobresale una púa piramidal, mellada y negra de mugre seca.</String>
-  <String Key="Item.GadlingKnuckle.Effect"></String>
+  <String Key="Item.GadlingKnuckle.Effect" />
   <String Key="Item.GadlingKnuckle.Name">Puño de púa</String>
   <String Key="Item.IronKey.Description">Un pedazo de hierro deforme, limado a mano. Puede abrir cerrojos forjados en hierro.</String>
   <String Key="Item.IronKey.Effect">Abre cerrojos forjados</String>
@@ -64,19 +64,19 @@
   <String Key="Item.Material.Effect">Construye un item</String>
   <String Key="Item.Material.Name">Material</String>
   <String Key="Item.PrayerBonfire.Name">Plegaria de la hoguera</String>
-  <String Key="Item.Punch.Description" />
-  <String Key="Item.Punch.Effect" />
+  <String Key="Item.Punch.Description"></String>
+  <String Key="Item.Punch.Effect"></String>
   <String Key="Item.Punch.Name">Punch</String>
   <String Key="Item.PyritePebble.Description">Mineral rojo de ignición. Al frotarse contra otra superficie del mismo mineral, la fricción genera chispas de fuego cálido.</String>
   <String Key="Item.PyritePebble.Effect">Enciende fuego</String>
   <String Key="Item.PyritePebble.Name">Guijarro de Pirita</String>
   <String Key="Item.RusticAxe.Description">Un hacha primitiva de piedra caliza.</String>
-  <String Key="Item.RusticAxe.Effect"></String>
+  <String Key="Item.RusticAxe.Effect" />
   <String Key="Item.RusticAxe.Name">Hacha rústica</String>
   <String Key="Item.ServantCross.Name">Cruz del Siervo</String>
-  <String Key="Item.SulfurStone.Description">Un fragmento de piedra cristalizada, denso y áspero. Al entrar en contacto con el azufre desata una llama fría y cenicienta. 
+  <String Key="Item.SulfurStone.Description">Un fragmento de piedra cristalizada que al entrar en contacto con el azufre desata una llama fría y cenicienta.
 
-También puede encenderse raspándola contra la tierra sulfurosa del lugar.</String>
+También puede encederse por si sola al frotarla contra el suelo.</String>
   <String Key="Item.SulfurStone.Effect">Enciende el azufre</String>
   <String Key="Item.SulfurStone.Name">Sulfurita</String>
   <String Key="Item.TrapdoorKey.Name">Llave de trampilla</String>
@@ -87,6 +87,7 @@ También puede encenderse raspándola contra la tierra sulfurosa del lugar.</Str
   <String Key="ItemPerishState.Stale">Pasado</String>
   <String Key="ItemSelfUseAction.Consume">Consumir</String>
   <String Key="ItemSelfUseAction.Light">Encender</String>
+  <String Key="ItemSelfUseAction.RubAgainstGround">Frotar contra el suelo</String>
   <String Key="ItemSelfUseAction.Use">Usar</String>
   <String Key="ItemUsageState.New">Nuevo</String>
   <String Key="ItemUsageState.Used">Usado</String>
@@ -191,11 +192,11 @@ También puede encenderse raspándola contra la tierra sulfurosa del lugar.</Str
   <String Key="MessageKind.CannotPlaceItem">No hay suficiente espacio en el terreno.</String>
   <String Key="MessageKind.ExtraHeart">¡Te sientes más fuerte!</String>
   <String Key="MessageKind.GameSaved">Partida guardada</String>
-  <String Key="MessageKind.InventoryAccess">Desliza el cursor hacia abajo para abrir el saco.</String>
   <String Key="MessageKind.InventoryFull">No te queda espacio.</String>
   <String Key="MessageKind.ItemBroken">¡El ítem se rompió!</String>
   <String Key="MessageKind.ItemCrafted">¡Ítem labrado!</String>
   <String Key="MessageKind.NotEnoughAshes">Cenizas insuficientes.</String>
+  <String Key="MessageKind.OpenSack">Abrir saco</String>
   <String Key="MessageKind.OutOfReach">Fuera de alcance.</String>
   <String Key="MessageKind.OutOfSight">Vista obstruida.</String>
   <String Key="MessageKind.StackFull">No se puede acumular más.</String>
@@ -245,7 +246,7 @@ Bla bla bla</String>
   <String Key="Misc.Recovering">Recuperando</String>
   <String Key="Misc.SelectSlot">Seleccionar ranura</String>
   <String Key="Misc.Stamina">Resistencia</String>
-  <String Key="Misc.StandUp"></String>
+  <String Key="Misc.StandUp" />
   <String Key="Misc.Threshold">Umbral</String>
   <String Key="Misc.Unknown">???</String>
   <String Key="Misc.WithPreposition">con</String>
@@ -265,7 +266,7 @@ Bla bla bla</String>
   <String Key="Playtime.LessThanAMinute">Menos de un minuto</String>
   <String Key="Playtime.Minute">minuto</String>
   <String Key="Playtime.Minutes">minutos</String>
-  <String Key="Prop.Bonfire">Hoguera de azufre</String>
+  <String Key="Prop.Bonfire">Hoguera</String>
   <String Key="Prop.Chest">Cofre</String>
   <String Key="Prop.CineraryUrn">Urna cineraria</String>
   <String Key="Prop.Coin">Moneda</String>

@@ -21,7 +21,7 @@ namespace Remizione
             : base(element)
         {
             // BaseDropChance
-            BaseDropChance = MathF.Max(0, element.GetFloat("baseDropChance", .5f));
+            BaseDropChance = MathF.Max(0, element.GetFloat("baseDropChance", 1));
 
             // AshReward
             AshReward = element.GetInt32("ashReward", 0);
@@ -64,10 +64,11 @@ namespace Remizione
                 }
             }
 
-            Effects = effects.AsReadOnly();
-
             // RequiresPlaceholder
             RequiresPlaceholder = element.GetBool("requiresPlaceholder", defaultForRequiresPlaceholder);
+
+            // Scope
+            Scope = TagScope.FromJson(element);
         }
 
         #endregion
@@ -84,9 +85,6 @@ namespace Remizione
 
         // BaseDropChance
         public Ratio BaseDropChance { get; }
-
-        // Effects
-        public ReadOnlyCollection<EffectDescriptor> Effects { get; }
 
         // HP
         public int HP { get; }
@@ -105,5 +103,8 @@ namespace Remizione
 
         // RequiresPlaceholder
         public bool RequiresPlaceholder { get; }
+
+        // Scope
+        public TagScope Scope { get; }
     }
 }

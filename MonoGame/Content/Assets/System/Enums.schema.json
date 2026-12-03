@@ -155,6 +155,7 @@
         "None",
         "Consume",
         "Light",
+        "RubAgainstGround",
         "Use"
       ]
     },    
@@ -191,6 +192,13 @@
         "Parabolic"
       ]
     },
+    "PropLayer": {
+      "type": "string",
+      "enum": [
+        "Ground",
+        "Structure"
+      ]
+    },  
     "PuzzleKind": {
       "type": "string",
       "enum": [

@@ -18,9 +18,6 @@ namespace Remizione
         protected EntityDefinition(JsonElement element)
             : base(element)
         {
-            // Pools
-            Pools = ReadOnlyEnumSet<Tag>.FromJsonOrEmpty(element, "pools");
-
             // Tags
             Tags = ReadOnlyEnumSet<Tag>.FromJsonOrEmpty(element, "tags");
         }
@@ -40,9 +37,6 @@ namespace Remizione
         }
 
         #endregion
-
-        // Pools
-        public ReadOnlyEnumSet<Tag> Pools { get; }
 
         // Tags
         public ReadOnlyEnumSet<Tag> Tags { get; }

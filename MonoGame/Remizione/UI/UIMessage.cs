@@ -11,6 +11,7 @@ namespace Remizione
     public sealed class UIMessage : GameObject
     {
         private readonly Sprite bottomIcon = new() { PivotOrigin = RectanglePoint.Top };
+        private readonly FloatTween bottomIconTween = FloatTween.Create(TweenStyle.ElasticOut, 0, 1, 400, -1);
         private readonly FloatTween fadeTween = new();
         private readonly Sprite leftIcon = new() { PivotOrigin = RectanglePoint.Right };
         private readonly TextSprite messageText;
@@ -42,9 +43,9 @@ namespace Remizione
             {
                 LeftIcon = Atlases.UI.CineraryUrn
             },
-            MessageKind.InventoryAccess => new()
+            MessageKind.OpenSack => new()
             {
-                DurationMs = 7000,
+                DurationMs = 10000,
                 BottomIcon = Atlases.UI.ArrowDownIcon
             },
             MessageKind.InventoryFull => new()
@@ -89,6 +90,7 @@ namespace Remizione
             if (!IsVisible)
                 return;
 
+            bottomIconTween.Update(gameTime);
             fadeTween.Update(gameTime);
             messageText.Update(gameTime);
 
@@ -98,7 +100,7 @@ namespace Remizione
             if (bottomIcon.RenderImage != null)
             {
                 bottomIcon.Opacity = currentOpacity;
-                bottomIcon.Position = messageText.BoundingBox.GetPoint(RectanglePoint.Bottom);
+                bottomIcon.Position = messageText.BoundingBox.GetPoint(RectanglePoint.Bottom, 0, bottomIconTween.CurrentValue);
             }
 
             if (leftIcon.RenderImage != null)

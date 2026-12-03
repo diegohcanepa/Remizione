@@ -174,6 +174,7 @@ namespace Remizione
             AotTypeRegistry.Register(typeof(Pottery));
             AotTypeRegistry.Register(typeof(ProceduralRoom));
             AotTypeRegistry.Register(typeof(Prop));
+            AotTypeRegistry.Register(typeof(Skull));
             AotTypeRegistry.Register(typeof(SpearTrap));
             AotTypeRegistry.Register(typeof(SulfurStone));
             AotTypeRegistry.Register(typeof(Trunk));
@@ -190,12 +191,12 @@ namespace Remizione
             AotTypeRegistry.Register("await-approach", typeof(AwaitApproachCommand));
             AotTypeRegistry.Register("await-credits", typeof(AwaitCreditsCommand));
             AotTypeRegistry.Register("await-dialog-block", typeof(AwaitDialogBlockCommand));
+            AotTypeRegistry.Register("await-dialog-box", typeof(AwaitDialogBoxCommand));
             AotTypeRegistry.Register("await-input", typeof(AwaitInputCommand));
             AotTypeRegistry.Register("craft-item", typeof(CraftItemCommand));
             AotTypeRegistry.Register("create-dialog", typeof(CreateDialogCommand));
             AotTypeRegistry.Register("echo", typeof(EchoCommand));
             AotTypeRegistry.Register("ensure-session-scene", typeof(EnsureSessionSceneCommand));
-            AotTypeRegistry.Register("epigrah", typeof(EpigraphCommand));
             AotTypeRegistry.Register("exit-session", typeof(ExitSessionCommand));
             AotTypeRegistry.Register("if-can-pickup-item-reward", typeof(IfCanPickUpItemRewardStatement));
             AotTypeRegistry.Register("if-can-use-ashes", typeof(IfCanUseAshesStatement));
@@ -921,6 +922,7 @@ namespace Remizione
         public Random Random { get; private set; } = new(0);
 
         // RenewSeed
+        [ScriptMethod]
         public void RenewSeed()
         {
             Seed = RandomNumberGenerator.GetInt32(int.MaxValue);

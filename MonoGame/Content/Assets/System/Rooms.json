@@ -5,6 +5,7 @@
       "name": "Threshold",
       "minEnemies": 3,
       "maxEnemies": 9,
+      "maxGroundProps": 10,
       "placeholders": [
         {
           "allowTags": ["Pottery"],

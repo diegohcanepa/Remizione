@@ -216,7 +216,12 @@
             </struct>
             <key type="filename">CineraryUrn-assets/CineraryUrnDark.png</key>
             <key type="filename">CineraryUrn-assets/CineraryUrnLight.png</key>
-            <key type="filename">GravestoneA-assets/GravestoneA.png</key>
+            <key type="filename">GravestoneA-assets/GravestoneA01.png</key>
+            <key type="filename">GravestoneA-assets/GravestoneA02.png</key>
+            <key type="filename">GravestoneA-assets/GravestoneA03.png</key>
+            <key type="filename">GravestoneA-assets/GravestoneA04.png</key>
+            <key type="filename">GravestoneA-assets/GravestoneA05.png</key>
+            <key type="filename">GravestoneA-assets/GravestoneA06.png</key>
             <struct type="IndividualSpriteSettings">
                 <key>pivotPoint</key>
                 <point_f>0.5,0.5</point_f>
@@ -673,6 +678,7 @@
             <key type="filename">PotteryC-assets/PotteryCPiece5.png</key>
             <key type="filename">PotteryD-assets/PotteryDPiece3.png</key>
             <key type="filename">PotteryD-assets/PotteryDPiece6.png</key>
+            <key type="filename">Skull-assets/Skull.png</key>
             <struct type="IndividualSpriteSettings">
                 <key>pivotPoint</key>
                 <point_f>0.5,0.5</point_f>
@@ -747,6 +753,25 @@
                 <rect>4,5,7,9</rect>
                 <key>scale9Paddings</key>
                 <rect>4,5,7,9</rect>
+                <key>scale9FromFile</key>
+                <false/>
+            </struct>
+            <key type="filename">Skull-assets/SkullRemains1.png</key>
+            <key type="filename">Skull-assets/SkullRemains2.png</key>
+            <key type="filename">Skull-assets/SkullRemains3.png</key>
+            <key type="filename">Skull-assets/SkullRemains4.png</key>
+            <key type="filename">Skull-assets/SkullRemains5.png</key>
+            <struct type="IndividualSpriteSettings">
+                <key>pivotPoint</key>
+                <point_f>0.5,0.5</point_f>
+                <key>spriteScale</key>
+                <double>1</double>
+                <key>scale9Enabled</key>
+                <false/>
+                <key>scale9Borders</key>
+                <rect>0,0,1,1</rect>
+                <key>scale9Paddings</key>
+                <rect>0,0,1,1</rect>
                 <key>scale9FromFile</key>
                 <false/>
             </struct>
@@ -960,6 +985,7 @@
                     <filename>GravestoneB-assets</filename>
                     <filename>FigTree-assets</filename>
                     <filename>CineraryUrn-assets</filename>
+                    <filename>Skull-assets</filename>
                 </array>
             </struct>
         </map>
