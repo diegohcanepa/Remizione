@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Xml;
 
 namespace Engendro
 {
@@ -476,7 +477,7 @@ namespace Engendro
 
             for (var i = 0; i < result.Length; i++)
             {
-                result[i] = DataConvert.ToVector2(values[i].Trim());
+                result[i] = XmlConvert.ToVector2(values[i].Trim());
             }
 
             return result;

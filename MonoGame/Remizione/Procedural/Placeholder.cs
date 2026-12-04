@@ -2,6 +2,7 @@
 using Engendro.Collections;
 using Microsoft.Xna.Framework;
 using System.Text.Json;
+using System.Xml;
 
 namespace Remizione
 {
@@ -18,7 +19,7 @@ namespace Remizione
             FillChance = element.GetFloat("fillChance", 1);
 
             if (element.GetString("position") is string positionValue && !string.IsNullOrWhiteSpace(positionValue))
-                Position = DataConvert.ToVector2(positionValue);
+                Position = XmlConvert.ToVector2(positionValue);
         }
 
         // AllowTags

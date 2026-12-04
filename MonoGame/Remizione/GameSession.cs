@@ -226,7 +226,7 @@ namespace Remizione
                 {
                     if (orb.ItemReward is { ItemKind: ItemKind.Key } itemDef)
                     {
-                        var value = $"{itemDef.Name}|{XmlConvert.ToString(orb.ItemRewardAmount)}|{room.Name}|{DataConvert.ToString(orb.Position)}";
+                        var value = $"{itemDef.Name}|{XmlConvert.ToString(orb.ItemRewardAmount)}|{room.Name}|{XmlConvert.ToString(orb.Position)}";
                         list.Add(value);
                     }
                 }
@@ -249,7 +249,7 @@ namespace Remizione
 
                     if (thing.InstanceKind == EntityInstanceKind.RuntimeClone)
                     {
-                        var value = $"{thing.DeclaredName}|{XmlConvert.ToString(thing.HP)}|{DataConvert.ToString(thing.Position)}|{XmlConvert.ToString(thing.IsFlippedHorizontally)}";
+                        var value = $"{thing.DeclaredName}|{XmlConvert.ToString(thing.HP)}|{XmlConvert.ToString(thing.Position)}|{XmlConvert.ToString(thing.IsFlippedHorizontally)}";
                         list.Add(value);
                     }
                 }
@@ -408,7 +408,7 @@ namespace Remizione
 
             // Player position
             if (sessionNode.Attributes[nameof(playerPosition)]?.Value is string playerPositionValue)
-                playerPosition = DataConvert.ToVector2(playerPositionValue);
+                playerPosition = XmlConvert.ToVector2(playerPositionValue);
 
             // RestartRoom
             if (sessionNode.Attributes[nameof(RestartRoom)]?.Value is string restartRoom)
@@ -448,7 +448,7 @@ namespace Remizione
                         var amount = XmlConvert.ToInt32(itemData[1]);
                         if (FindEntity<GameRoom>(itemData[2]) is GameRoom room)
                         {
-                            var pos = DataConvert.ToVector2(itemData[3]);
+                            var pos = XmlConvert.ToVector2(itemData[3]);
                             droppedKeyItems.Add(new(itemDefinition, amount, room, pos));
                         }
                     }
@@ -483,7 +483,7 @@ namespace Remizione
                     if (GameData.Actors.Find(itemData[0]) != null || GameData.Props.Find(itemData[0]) != null)
                     {
                         var hp = XmlConvert.ToInt32(itemData[1]);
-                        var pos = DataConvert.ToVector2(itemData[2]);
+                        var pos = XmlConvert.ToVector2(itemData[2]);
                         var isFlipped = XmlConvert.ToBoolean(itemData[3]);
                         savedRuntimeClones.Add(new(itemData[0], hp, pos, isFlipped));
                     }
@@ -670,7 +670,7 @@ namespace Remizione
 
             // PlayerPosition
             if (playerPosition.HasValue)
-                output.WriteAttributeString(nameof(playerPosition), DataConvert.ToString(playerPosition.Value));
+                output.WriteAttributeString(nameof(playerPosition), XmlConvert.ToString(playerPosition.Value));
 
             // RestartRoom
             if (RestartRoom != null)

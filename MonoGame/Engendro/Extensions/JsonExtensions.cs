@@ -1,6 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
 using System;
 using System.Text.Json;
+using System.Xml;
 
 namespace Engendro
 {
@@ -33,7 +34,7 @@ namespace Engendro
             public Color? GetColor(string propertyName)
             {
                 if (element.TryGetProperty(propertyName, out JsonElement prop) && prop.GetString() is string value)
-                    return DataConvert.ToColor(value);
+                    return XmlConvert.ToColor(value);
                 else
                     return null;
             }
@@ -42,7 +43,7 @@ namespace Engendro
             public Color GetColor(string propertyName, Color defaultValue)
             {
                 if (element.TryGetProperty(propertyName, out JsonElement prop) && prop.GetString() is string value)
-                    return DataConvert.ToColor(value);
+                    return XmlConvert.ToColor(value);
 
                 return defaultValue;
             }
@@ -126,7 +127,7 @@ namespace Engendro
             public Vector2? GetVector2(string propertyName)
             {
                 if (element.TryGetProperty(propertyName, out JsonElement prop) && prop.GetString() is string value)
-                    return DataConvert.ToVector2(value);
+                    return XmlConvert.ToVector2(value);
                 else
                     return null;
             }
@@ -135,7 +136,7 @@ namespace Engendro
             public Vector2 GetVector2(string propertyName, Vector2 defaultValue)
             {
                 if (element.TryGetProperty(propertyName, out JsonElement prop) && prop.GetString() is string value)
-                    return DataConvert.ToVector2(value);
+                    return XmlConvert.ToVector2(value);
 
                 return defaultValue;
             }

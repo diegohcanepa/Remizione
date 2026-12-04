@@ -4,6 +4,7 @@ using Engendro.Collections;
 using Microsoft.Xna.Framework;
 using System;
 using System.Collections.Generic;
+using System.Xml;
 
 namespace Remizione
 {
@@ -306,6 +307,32 @@ namespace Remizione
 
             if (!Session.IsFirstRoomSinceLoad)
                 Spawn();
+        }
+
+        // OnWrite
+        protected override void OnWrite(XmlWriter output)
+        {
+            base.OnWrite(output);
+
+            output.WriteStartElement("RuntimeClones");
+
+            for (int i = 0; i < Children.Count; i++)
+            {
+                if (Children[i] is not GameThing thing || thing.InstanceKind != EntityInstanceKind.RuntimeClone)
+                    continue;
+
+                if (thing is Orb { Transient: true })
+                    continue;
+
+                output.WriteStartElement("Clone");
+                output.WriteAttributeString("Name", thing.DeclaredName);
+                output.WriteAttributeString("HP", XmlConvert.ToString(thing.HP));
+                output.WriteAttributeString("Position", XmlConvert.ToString(thing.Position));
+                output.WriteAttributeString("HomePosition", XmlConvert.ToString(thing.HomePosition));
+                output.WriteEndElement();
+            }
+
+            output.WriteEndElement();
         }
 
         #endregion
