@@ -16,6 +16,8 @@ namespace Remizione
         #region Private fields
 
         private readonly List<Vector2> occupiedPositions = [];
+        private readonly record struct SavedClone(string DeclaredName, int HP, Vector2 Position, Vector2 HomePosition);
+        private readonly List<SavedClone> savedClones = [];
         private readonly CounterBank spawnCounter = new();
 
         #endregion
@@ -151,6 +153,31 @@ namespace Remizione
             }
 
             return spawnedCount;
+        }
+
+        // RestoreSavedClones
+        private void RestoreSavedClones()
+        {
+            if (savedClones.Count == 0)
+                return;
+
+            spawnCounter.Clear();
+            occupiedPositions.Clear();
+
+            for (int i = 0; i < savedClones.Count; i++)
+            {
+                var saved = savedClones[i];
+                var instance = Session.CreateThingClone<GameThing>(saved.DeclaredName);
+                instance.HP = saved.HP;
+                instance.HomePosition = saved.HomePosition;
+                instance.Position = saved.Position;
+                Children.Add(instance);
+
+                spawnCounter.Increment(saved.DeclaredName);
+                occupiedPositions.Add(saved.Position);
+            }
+
+            savedClones.Clear();
         }
 
         // SpawnActorPack
@@ -304,9 +331,34 @@ namespace Remizione
         protected override void OnLoad()
         {
             base.OnLoad();
+            RestoreSavedClones();
+        }
 
-            if (!Session.IsFirstRoomSinceLoad)
-                Spawn();
+        // OnRead
+        protected override void OnRead(XmlAttributeCollection attributes)
+        {
+            base.OnRead(attributes);
+
+            savedClones.Clear();
+
+            string? rawClones = attributes["Clones"]?.Value;
+            if (string.IsNullOrEmpty(rawClones))
+                return;
+
+            string[] entries = rawClones.Split('|', StringSplitOptions.RemoveEmptyEntries);
+            for (int i = 0; i < entries.Length; i++)
+            {
+                string[] parts = entries[i].Split(';');
+                if (parts.Length != 4)
+                    continue;
+
+                string declaredName = parts[0];
+                int hp = XmlConvert.ToInt32(parts[1]);
+                Vector2 position = XmlConvert.ToVector2(parts[2]);
+                Vector2 homePosition = XmlConvert.ToVector2(parts[3]);
+
+                savedClones.Add(new SavedClone(declaredName, hp, position, homePosition));
+            }
         }
 
         // OnWrite
@@ -314,7 +366,7 @@ namespace Remizione
         {
             base.OnWrite(output);
 
-            output.WriteStartElement("RuntimeClones");
+            var list = new List<string>();
 
             for (int i = 0; i < Children.Count; i++)
             {
@@ -324,15 +376,11 @@ namespace Remizione
                 if (thing is Orb { Transient: true })
                     continue;
 
-                output.WriteStartElement("Clone");
-                output.WriteAttributeString("Name", thing.DeclaredName);
-                output.WriteAttributeString("HP", XmlConvert.ToString(thing.HP));
-                output.WriteAttributeString("Position", XmlConvert.ToString(thing.Position));
-                output.WriteAttributeString("HomePosition", XmlConvert.ToString(thing.HomePosition));
-                output.WriteEndElement();
+                var value = $"{thing.DeclaredName};{XmlConvert.ToString(thing.HP)};{XmlConvert.ToString(thing.Position)};{XmlConvert.ToString(thing.HomePosition)}";
+                list.Add(value);
             }
 
-            output.WriteEndElement();
+            output.WriteAttributeString("Clones", string.Join("|", list));
         }
 
         #endregion
@@ -343,6 +391,8 @@ namespace Remizione
         // Spawn
         public void Spawn()
         {
+            savedClones.Clear();
+
             var safeArea = Session.Camera.VisibleBox;
             safeArea.Inflate(15f, 15f);
 
