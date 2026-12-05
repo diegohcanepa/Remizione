@@ -6,8 +6,8 @@
       "baseDropChance": 0.3,
       "ashReward": 5,
       "hp": 2,
-      "unlockMode": "Cycles",
-      "requiredCycles": 1,
+      "unlockMode": "DarkCycles",
+      "requiredDarkCycles": 1,
       "effects": [
         {
           "context": "Contact",
@@ -33,8 +33,8 @@
       "ashReward": 2,
       "maxPerRoom": 2,
       "hp": 1,
-      "unlockMode": "Cycles",
-      "requiredCycles": 1,
+      "unlockMode": "DarkCycles",
+      "requiredDarkCycles": 1,
       "effects": [
         {
           "context": "Contact",

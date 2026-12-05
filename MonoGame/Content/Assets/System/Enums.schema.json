@@ -246,7 +246,7 @@
       "enum": [
         "None",
         "Manual",
-        "Cycles",
+        "DarkCycles",
         "Room"
       ]
     }    

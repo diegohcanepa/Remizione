@@ -725,7 +725,7 @@ namespace Remizione
             if (IsDead || string.IsNullOrWhiteSpace(Label))
                 return false;
 
-            if (Session.Player.MaxHP == 0)
+            if (Session.SoulMode)
                 return false;
 
             return InteractCondition == null || InteractCondition.Evaluate();
@@ -972,7 +972,7 @@ namespace Remizione
             if (behavior == ApproachBehavior.None)
                 return Vector2.Zero;
 
-            // 1. Override Manual (Prioridad absoluta del editor)
+            // 1. Override manual
             if (StandPoint != Vector2.Zero)
             {
                 if (HotspotPlacement == PlacementMode.Absolute || behavior is ApproachBehavior.StandPoint)
@@ -981,69 +981,93 @@ namespace Remizione
                     return this.GetAnchoredPosition(StandPoint);
             }
 
-            // Datos básicos
-            var myBox = RuntimeHotspot.BoundingRectangleF;
-            if (myBox.IsEmpty)
-                myBox = BoundingBox;
+            // 2. Semiancho físico en el suelo del que camina
+            float requesterHalfWidth;
+            if (requester.CollisionSize.X > 0)
+                requesterHalfWidth = requester.CollisionSize.X * .5f;
+            else if (!requester.RuntimeHotspot.IsEmpty)
+                requesterHalfWidth = requester.RuntimeHotspot.BoundingRectangleF.Width * .5f;
+            else
+                requesterHalfWidth = requester.BoundingBox.Width * .5f;
 
-            var requesterBox = requester.RuntimeHotspot.BoundingRectangleF;
-            if (requesterBox.IsEmpty)
-                requesterBox = requester.BoundingBox;
+            // Margen extra: evita el umbral exacto de ApplySoftSeparation y da aire para dialogar con Actors
+            const float SafeMargin = 1.5f;
+            float spacing = requesterHalfWidth + (this is Actor ? 3f : SafeMargin);
 
-            // Distancia de "respeto" (Spacing)
-            // Si soy un Actor (NPC), dejo espacio para conversar. Si soy un objeto, te puedes pegar más.
-            float spacing = (this is Actor) ? requesterBox.Width : requesterBox.Width / 2;
+            // 3. Límites horizontales efectivos del destino en el piso
+            float leftEdge;
+            float rightEdge;
+            float centerX = Position.X;
+            float targetY = Position.Y;
 
-            float targetX = X;
-            float targetY = BoundingBox.Bottom + Altitude;
-
-            switch (behavior)
+            if (CollisionSize != Vector2.Zero)
             {
-                case ApproachBehavior.Behind:
-                    // "Párate a mi espalda"
-                    if (Direction == FacingDirection.Left)
-                        targetX = myBox.Right + spacing;  // Estoy mirando izq -> mi espalda está a la derecha
-                    else
-                        targetX = myBox.Left - spacing;   // Estoy mirando der -> mi espalda está a la izquierda
-                    break;
+                float halfWidth = CollisionSize.X * .5f;
+                leftEdge = Position.X - halfWidth;
+                rightEdge = Position.X + halfWidth;
+            }
+            else
+            {
+                var bounds = RuntimeHotspot.IsEmpty ? BoundingBox : RuntimeHotspot.BoundingRectangleF;
 
-                case ApproachBehavior.FaceToFace:
-                    // "Párate frente a mi cara"
-                    if (Direction == FacingDirection.Left)
-                        targetX = myBox.Left - spacing;  // Estoy mirando izq -> ven a mi izq
-                    else
-                        targetX = myBox.Right + spacing; // Estoy mirando der -> ven a mi der
-                    break;
+                if (!Collider.IsEmpty)
+                {
+                    var colBounds = RuntimeCollider.BoundingRectangleF;
+                    bounds = bounds.IsEmpty ? colBounds : RectangleF.Union(bounds, colBounds);
+                }
 
-                case ApproachBehavior.ClosestSide:
-                    // "Párate en mi flanco más cercano a ti"
-                    if (requester.X < X)
-                        targetX = myBox.Left - (requesterBox.Width / 2);
-                    else
-                        targetX = myBox.Right + (requesterBox.Width / 2);
-                    break;
+                leftEdge = bounds.Left;
+                rightEdge = bounds.Right;
+                centerX = bounds.Center.X;
 
-                case ApproachBehavior.OppositeToClosestSide:
-                    // "Párate en mi flanco opuesto al más cercano (fallback cuando el cercano está bloqueado)"
-                    if (requester.X < X)
-                        targetX = myBox.Right + (requesterBox.Width / 2);
-                    else
-                        targetX = myBox.Left - (requesterBox.Width / 2);
-                    break;
-
-                case ApproachBehavior.InFront:
-                    // "Párate en mi centro X"
-                    targetX = myBox.Center.X;
-                    break;
-
-                case ApproachBehavior.Over:
-                    targetX = myBox.Center.X;
-                    targetY = myBox.Center.Y;
-                    break;
+                if (behavior == ApproachBehavior.Over && !bounds.IsEmpty)
+                    targetY = bounds.Center.Y;
             }
 
-            // Mantenemos la Y en la base del objeto (los pies)
-            return new Vector2(targetX, targetY);
+            // 4. Cálculo de posición según comportamiento
+            float targetX = behavior switch
+            {
+                ApproachBehavior.Behind => Direction == FacingDirection.Left ? rightEdge + spacing : leftEdge - spacing,
+
+                ApproachBehavior.FaceToFace => Direction == FacingDirection.Left ? leftEdge - spacing : rightEdge + spacing,
+
+                ApproachBehavior.ClosestSide => requester.X < centerX ? leftEdge - spacing : rightEdge + spacing,
+
+                ApproachBehavior.OppositeToClosestSide => requester.X < centerX ? rightEdge + spacing : leftEdge - spacing,
+
+                ApproachBehavior.InFront or ApproachBehavior.Over => centerX,
+
+                _ => Position.X
+            };
+
+            // Evitar bloqueo por ApplySoftSeparation si se usa InFront entre dos entidades con CollisionSize
+            if (behavior == ApproachBehavior.InFront && CollisionSize != Vector2.Zero && requester.CollisionSize != Vector2.Zero)
+            {
+                float minDistY = (CollisionSize.Y + requester.CollisionSize.Y) * 0.5f + SafeMargin;
+                targetY = Position.Y + (requester.Y < Position.Y ? -minDistY : minDistY);
+            }
+
+            var candidate = new Vector2(targetX, targetY);
+
+            // 5. Fallback automático si el flanco elegido cae fuera del WalkArea
+            var walkArea = requester.Room?.WalkArea;
+            if (walkArea != null && !walkArea.IsWalkableAt(candidate))
+            {
+                if (behavior is ApproachBehavior.ClosestSide or ApproachBehavior.FaceToFace or ApproachBehavior.Behind)
+                {
+                    float mirroredX = targetX < centerX
+                        ? rightEdge + spacing
+                        : leftEdge - spacing;
+
+                    var mirroredCandidate = new Vector2(mirroredX, targetY);
+                    if (walkArea.IsWalkableAt(mirroredCandidate))
+                        return mirroredCandidate;
+                }
+
+                return walkArea.GetWalkablePoint(candidate);
+            }
+
+            return candidate;
         }
 
         // GetFootstepSound

@@ -31,8 +31,6 @@ namespace Remizione
         private Vector2? playerPosition;
         private FrozenDictionary<string, GameThing>? proceduralCatalog;
         private readonly RoomEditor? roomEditor;
-        private record RuntimeCloneInfo(string Name, int HP, Vector2 Position, bool flipped);
-        private readonly List<RuntimeCloneInfo> savedRuntimeClones = [];
 
         #endregion
 
@@ -118,23 +116,6 @@ namespace Remizione
             Game.SpriteBatch.End();
         }
 
-        // OnCycleChanged
-        private void OnCycleChanged(Cycle cycle)
-        {
-            if (CycleManager.CurrentCycle == Cycle.Dark)
-            {
-                Sound.Play(SoundNames.CycleHorn);
-
-                if (Room is ProceduralRoom room)
-                {
-                    RenewSeed();
-                    room.Spawn();
-                }
-            }
-            else if (Room?.Children.Contains<Bonfire>() == true)
-                Save();
-        }
-
         // DrawInteractionTargetMarker
         private void DrawInteractionTargetMarker(GameTime gameTime)
         {
@@ -155,6 +136,27 @@ namespace Remizione
             for (var i = ObjectPools.FlyOffs.InUse.Count - 1; i >= 0; i--)
             {
                 ObjectPools.FlyOffs.InUse[i].Draw(gameTime);
+            }
+        }
+
+        // OnCycleChanged
+        private void OnCycleChanged(Cycle cycle)
+        {
+            if (CycleManager.CurrentCycle == Cycle.Dark)
+            {
+                DarkCycleCount++;
+
+                Sound.Play(SoundNames.CycleHorn);
+
+                if (Room is ProceduralRoom room)
+                {
+                    RenewSeed();
+                    room.Spawn();
+                }
+            }
+            else if (Room?.Children.Contains<Bonfire>() == true)
+            {
+                Save();
             }
         }
 
@@ -227,29 +229,6 @@ namespace Remizione
                     if (orb.ItemReward is { ItemKind: ItemKind.Key } itemDef)
                     {
                         var value = $"{itemDef.Name}|{XmlConvert.ToString(orb.ItemRewardAmount)}|{room.Name}|{XmlConvert.ToString(orb.Position)}";
-                        list.Add(value);
-                    }
-                }
-            }
-
-            return string.Join(";", list);
-        }
-
-        // SerializeRuntimeClones
-        private string SerializeRuntimeClones()
-        {
-            var list = new List<string>();
-
-            if (Room != null)
-            {
-                foreach (var thing in Room.Children.OfType<GameThing>())
-                {
-                    if (thing is Orb)
-                        continue;
-
-                    if (thing.InstanceKind == EntityInstanceKind.RuntimeClone)
-                    {
-                        var value = $"{thing.DeclaredName}|{XmlConvert.ToString(thing.HP)}|{XmlConvert.ToString(thing.Position)}|{XmlConvert.ToString(thing.IsFlippedHorizontally)}";
                         list.Add(value);
                     }
                 }
@@ -460,9 +439,9 @@ namespace Remizione
             if (sessionNode.Attributes[nameof(CycleManager.CurrentCycle)]?.Value is string currentCycleValue)
                 currentCycle = Enum.Parse<Cycle>(currentCycleValue);
 
-            // CycleCount
-            if (sessionNode.Attributes[nameof(CycleManager.CycleCount)]?.Value is string cycleCountValue)
-                CycleManager.CycleCount = XmlConvert.ToInt32(cycleCountValue);
+            // DarkCycleCount
+            if (sessionNode.Attributes[nameof(DarkCycleCount)]?.Value is string darkCycleCountValue)
+                DarkCycleCount = XmlConvert.ToInt32(darkCycleCountValue);
 
             // CycleRemainingTime
             float cycleRemainingTime = 0;
@@ -471,24 +450,6 @@ namespace Remizione
 
             CycleManager.IsEnabled = true;
             CycleManager.SetCycle(currentCycle, cycleRemainingTime);
-
-            // Runtime clones
-            if (sessionNode.Attributes["RuntimeClones"]?.Value is string runtimeClonesValue)
-            {
-                var clones = runtimeClonesValue.Split(';');
-
-                foreach (var item in clones)
-                {
-                    var itemData = item.Split('|');
-                    if (GameData.Actors.Find(itemData[0]) != null || GameData.Props.Find(itemData[0]) != null)
-                    {
-                        var hp = XmlConvert.ToInt32(itemData[1]);
-                        var pos = XmlConvert.ToVector2(itemData[2]);
-                        var isFlipped = XmlConvert.ToBoolean(itemData[3]);
-                        savedRuntimeClones.Add(new(itemData[0], hp, pos, isFlipped));
-                    }
-                }
-            }
         }
 
         // OnResume
@@ -560,21 +521,6 @@ namespace Remizione
                 Orb.Drop(item.itemDef, item.room, item.position, item.amount);
             }
             droppedKeyItems.Clear();
-
-            if (StartingRoom != null)
-            {
-                foreach (var clone in savedRuntimeClones)
-                {
-                    var thing = CreateThingClone<GameThing>(clone.Name);
-                    StartingRoom.Children.Add(thing);
-                    thing.HP = clone.HP;
-                    thing.Position = clone.Position;
-                    if (clone.flipped)
-                        thing.FlipHorizontally();
-                }
-            }
-
-            savedRuntimeClones.Clear();
         }
 
         // OnUpdate
@@ -652,11 +598,11 @@ namespace Remizione
             // CurrentCycle
             output.WriteAttributeString(nameof(CycleManager.CurrentCycle), XmlConvert.ToString((int)CycleManager.CurrentCycle));
 
-            // CycleCount
-            output.WriteAttributeString(nameof(CycleManager.CycleCount), XmlConvert.ToString(CycleManager.CycleCount));
-
             // CycleRemainingTime
             output.WriteAttributeString(nameof(CycleManager.CycleRemainingTime), XmlConvert.ToString(CycleManager.CycleRemainingTime));
+
+            // DarkCycleCount
+            output.WriteAttributeString(nameof(DarkCycleCount), XmlConvert.ToString(DarkCycleCount));
 
             // Inventory
             output.WriteAttributeString(nameof(PlayerData.Inventory), PlayerData.Inventory.Serialize());
@@ -690,9 +636,6 @@ namespace Remizione
 
             // Orbs
             output.WriteAttributeString("Orbs", string.Join(";", SerializeOrbs()));
-
-            // RuntimeClones
-            output.WriteAttributeString("RuntimeClones", string.Join(";", SerializeRuntimeClones()));
         }
 
         #endregion
@@ -795,6 +738,10 @@ namespace Remizione
         {
             return proceduralCatalog == null ? throw new InvalidOperationException() : proceduralCatalog[name];
         }
+
+        // DarkCycleCount
+        public int DarkCycleCount { get; set; }
+
 
         // GoldenKeys
         [ScriptProperty]
@@ -1008,6 +955,9 @@ namespace Remizione
             else
                 Camera.Shake(TweenStyle.Linear, new Vector2(3.4f), 50, 4);
         }
+
+        // SoulMode
+        public bool SoulMode => Player == null || Player.MaxHP == 0;
 
         // TryCraft
         public ItemDefinition? TryCraft()

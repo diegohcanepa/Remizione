@@ -231,7 +231,7 @@ namespace Remizione
     public enum UIControlGroupLayoutStyle { Vertically, Horizontally }
 
     // UnlockMode
-    public enum UnlockMode { None, Manual, Cycles, Crafts, Room }
+    public enum UnlockMode { None, Manual, DarkCycles, Crafts, Room }
 
     // UserAction
     public enum UserAction { Discard, Drop, Use }

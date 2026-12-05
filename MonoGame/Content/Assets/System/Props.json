@@ -14,7 +14,8 @@
     {
       "name": "PotteryA",
       "baseDropChance": 0.5,
-      "unlockMode": "None",
+      "unlockMode": "DarkCycles",
+      "requiredDarkCycles": 1,
       "effects": [
         {
           "context": "Contact",
@@ -37,7 +38,8 @@
     {
       "name": "PotteryB",
       "baseDropChance": 0.8,
-      "unlockMode": "None",
+      "unlockMode": "DarkCycles",
+      "requiredDarkCycles": 1,
       "effects": [
         {
           "context": "Contact",

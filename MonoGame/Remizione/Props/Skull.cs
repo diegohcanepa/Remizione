@@ -20,7 +20,7 @@ namespace Remizione
             Atlas = Atlases.Props;
             DeathSound = Sound.Find(SoundNames.SkullBreak);
             IsStatic = false;
-            Scale = new(.8f);
+            Scale = new(Random.Shared.Next(.6f, .8f));
             ShadowSpotSize = 4;
         }
 
@@ -51,7 +51,7 @@ namespace Remizione
         {
             base.OnUpdate(gameTime);
             
-            if (!isAboutToDie && Session.Player != null && BoundingBox.Contains(Session.Player.Position))
+            if (!Session.SoulMode && !isAboutToDie && Session.Player != null && BoundingBox.Contains(Session.Player.Position))
                 ShakeAndDie();
         }
 

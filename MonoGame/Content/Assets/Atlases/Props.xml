@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with TexturePacker https://www.codeandweb.com/texturepacker -->
-<!-- $TexturePacker:SmartUpdate:2ae6ad2abc5e3276e79ed02487b7a479:f146dff898956926336d746ea921e305:124b3bd0ff56be329062dd178e80040a$ -->
+<!-- $TexturePacker:SmartUpdate:1717666343087baef9b7646043bed025:2d00ac0cd647e05d509714e626d94cf9:124b3bd0ff56be329062dd178e80040a$ -->
 <!--Format:
 n  => name of the sprite
 x  => sprite x pos in texture
@@ -127,8 +127,6 @@ triangles  => sprite triangulation, 3 vertex indices per triangle
     <sprite n="SkullRemains1.png" x="58" y="97" w="1" h="1"/>
     <sprite n="SkullRemains2.png" x="61" y="97" w="1" h="1"/>
     <sprite n="SkullRemains3.png" x="61" y="97" w="1" h="1"/>
-    <sprite n="SkullRemains4.png" x="58" y="97" w="1" h="1"/>
-    <sprite n="SkullRemains5.png" x="58" y="97" w="1" h="1"/>
     <sprite n="StoneSmallA.png" x="95" y="143" w="15" h="11"/>
     <sprite n="StoneSmallAShadow.png" x="119" y="146" w="15" h="11"/>
     <sprite n="StoneSmallB.png" x="411" y="22" w="14" h="9"/>

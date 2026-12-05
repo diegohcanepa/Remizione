@@ -8,6 +8,7 @@
     { "name": "Shadow", "volume": 0.7 }
   ],
   "FX": [
+    { "name": "AshGain" },
     { "name": "BareFist", "soundCount": 3 },
     { "name": "Bible", "soundCount": 3 },
     { "name": "BibleBreak" },
@@ -44,7 +45,6 @@
     { "name": "FootstepWater", "soundCount": 6, "volume": 0.9 },
     { "name": "GateOpen" },
     { "name": "GateStuck" },
-    { "name": "GraceGain" },
     { "name": "GravestoneRaise" },
     { "name": "GutsLarge" },
     { "name": "GutsMedium" },
@@ -89,6 +89,8 @@
     { "name": "TrapdoorOpen" },
     { "name": "TrunkLocked" },
     { "name": "TrunkOpen" },
+    { "name": "UIEcho", "maxInstances": 4 },
+    { "name": "UIHeartActivation" },
     { "name": "UIMessageAlert", "scope": "Global" },
     { "name": "UISelect", "scope": "Global" },
     { "name": "VesselCover" },

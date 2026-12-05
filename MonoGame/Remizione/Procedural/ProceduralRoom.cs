@@ -15,6 +15,7 @@ namespace Remizione
     {
         #region Private fields
 
+        private int darkCycleCount = -1;
         private readonly List<Vector2> occupiedPositions = [];
         private readonly record struct SavedClone(string DeclaredName, int HP, Vector2 Position, Vector2 HomePosition);
         private readonly List<SavedClone> savedClones = [];
@@ -29,7 +30,6 @@ namespace Remizione
             : base(session, name)
         {
             this.Definition = GameData.Rooms.Get(name);
-
             this.LightingSystem = true;
             this.UnloadMode = UnloadMode.Manual;
             this.Zoom = 1.2f;
@@ -331,7 +331,11 @@ namespace Remizione
         protected override void OnLoad()
         {
             base.OnLoad();
-            RestoreSavedClones();
+
+            if (!Session.IsFirstRoomSinceLoad && NeedsSpawn)
+                Spawn();
+            else
+                RestoreSavedClones();
         }
 
         // OnRead
@@ -339,10 +343,14 @@ namespace Remizione
         {
             base.OnRead(attributes);
 
+            if (attributes[nameof(Session.DarkCycleCount)]?.Value is not string lastDarkCycleValue || string.IsNullOrEmpty(lastDarkCycleValue))
+                darkCycleCount = -1;
+            else
+                darkCycleCount = XmlConvert.ToInt32(lastDarkCycleValue);
+
             savedClones.Clear();
 
-            string? rawClones = attributes["Clones"]?.Value;
-            if (string.IsNullOrEmpty(rawClones))
+            if (attributes["Clones"]?.Value is not string rawClones || string.IsNullOrEmpty(rawClones))
                 return;
 
             string[] entries = rawClones.Split('|', StringSplitOptions.RemoveEmptyEntries);
@@ -366,6 +374,8 @@ namespace Remizione
         {
             base.OnWrite(output);
 
+            output.WriteAttributeString(nameof(Session.DarkCycleCount), XmlConvert.ToString(darkCycleCount));
+
             var list = new List<string>();
 
             for (int i = 0; i < Children.Count; i++)
@@ -388,9 +398,13 @@ namespace Remizione
         // Definition
         public RoomDefinition Definition { get; }
 
+        // NeedsSpawn
+        public bool NeedsSpawn => darkCycleCount != Session.DarkCycleCount;
+
         // Spawn
         public void Spawn()
         {
+            darkCycleCount = Session.DarkCycleCount;
             savedClones.Clear();
 
             var safeArea = Session.Camera.VisibleBox;
@@ -423,7 +437,7 @@ namespace Remizione
             {
                 if (Children[i] is GameThing survivingThing && survivingThing.InstanceKind == EntityInstanceKind.RuntimeClone)
                 {
-                    spawnCounter.Increment(survivingThing.Name);
+                    spawnCounter.Increment(survivingThing.DeclaredName);
                     occupiedPositions.Add(survivingThing.Position);
                 }
             }

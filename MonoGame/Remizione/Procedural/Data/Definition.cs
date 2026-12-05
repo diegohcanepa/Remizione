@@ -45,8 +45,8 @@ namespace Remizione
             // RequiredCrafts
             RequiredCrafts = Math.Max(0, element.GetInt32("requiredCrafts", 0));
 
-            // RequiredCycles
-            RequiredCycles = Math.Max(0, element.GetInt32("requiredCycles", 0));
+            // RequiredDarkCycles
+            RequiredDarkCycles = Math.Max(0, element.GetInt32("requiredDarkCycles", 0));
 
             // RequiredRoom
             RequiredRoom = element.GetString("requiredRoom", string.Empty);
@@ -130,8 +130,8 @@ namespace Remizione
         // RequiredCrafts
         public int RequiredCrafts { get; }
 
-        // RequiredCycles
-        public int RequiredCycles { get; }
+        // RequiredDarkCycles
+        public int RequiredDarkCycles { get; }
 
         // RequiredRoom
         public string RequiredRoom { get; }

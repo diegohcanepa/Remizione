@@ -16,7 +16,7 @@
       "type": "integer",
       "minimum": 0
     },   
-    "requiredCycles": {
+    "requiredDarkCycles": {
       "type": "integer",
       "minimum": 0
     },   

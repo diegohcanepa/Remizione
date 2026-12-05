@@ -82,9 +82,6 @@ namespace Remizione
         // CycleChanged
         public event Action<Cycle>? CycleChanged;
 
-        // CycleCount
-        public int CycleCount { get; set; }
-
         // CycleRemainingTime
         public float CycleRemainingTime { get; private set; }
 
@@ -150,10 +147,7 @@ namespace Remizione
             {
                 Cycle nextCycle = CurrentCycle == Cycle.Dark ? Cycle.Light : Cycle.Dark;
                 if (nextCycle == Cycle.Light)
-                {
                     darknessDamageTimer = 0;
-                    CycleCount++;
-                }
                 SetCycle(nextCycle);
                 CycleChanged?.Invoke(nextCycle);
             }

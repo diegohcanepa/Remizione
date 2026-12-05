@@ -759,8 +759,6 @@
             <key type="filename">Skull-assets/SkullRemains1.png</key>
             <key type="filename">Skull-assets/SkullRemains2.png</key>
             <key type="filename">Skull-assets/SkullRemains3.png</key>
-            <key type="filename">Skull-assets/SkullRemains4.png</key>
-            <key type="filename">Skull-assets/SkullRemains5.png</key>
             <struct type="IndividualSpriteSettings">
                 <key>pivotPoint</key>
                 <point_f>0.5,0.5</point_f>

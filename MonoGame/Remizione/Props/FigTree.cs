@@ -56,7 +56,7 @@ namespace Remizione
         {
             base.OnUpdate(gameTime);
 
-            if (Session.CycleManager.CycleCount >= CycleThreshold)
+            if (Session.DarkCycleCount >= CycleThreshold)
             {
                 if (!HasItemReward && CustomState == 3 && GameData.WorldSettings.FigTreeRewardInterval > 0)
                 {
@@ -77,7 +77,7 @@ namespace Remizione
         [ScriptMethod]
         public void Reward()
         {
-            CycleThreshold = Session.CycleManager.CycleCount + 3;
+            CycleThreshold = Session.DarkCycleCount + 3;
             TimeUntilNextReward = GameData.WorldSettings.FigTreeRewardInterval;
 
             if (Room != null && Orb.Drop(ItemNames.Fig, Room, Position + new Vector2(-6, 4)) is { } orb)

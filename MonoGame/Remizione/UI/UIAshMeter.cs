@@ -1,4 +1,5 @@
 ﻿using Engendro;
+using Engendro.Audio;
 using Microsoft.Xna.Framework;
 using Remizione.UI;
 using System.Globalization;
@@ -82,6 +83,7 @@ namespace Remizione
                 {
                     Animate();
                     tween.Start(TweenStyle.Linear, lastKnownValue, Session.PlayerData.Ashes, duration);
+                    Sound.Play(SoundNames.AshGain);
                 }
 
                 lastKnownValue = Session.PlayerData.Ashes;

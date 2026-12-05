@@ -5,6 +5,7 @@
     /// </summary>
     internal static class SoundNames
     {
+        internal const string AshGain = nameof(AshGain);
         internal const string BareFist = nameof(BareFist);
         internal const string Bones = nameof(Bones);
         internal const string Bonfire = nameof(Bonfire);
@@ -49,6 +50,7 @@
         internal const string StatusPoison = nameof(StatusPoison);
         internal const string TrunkLocked = nameof(TrunkLocked);
         internal const string TrunkOpen = nameof(TrunkOpen);
+        internal const string UIEcho = nameof(UIEcho);
         internal const string UIMessageAlert = nameof(UIMessageAlert);
         internal const string UISelect = nameof(UISelect);
         internal const string VesselCover = nameof(VesselCover);
