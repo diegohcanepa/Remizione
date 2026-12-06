@@ -66,7 +66,7 @@
       "maxPerRoom": 5,
       "requiresPlaceholder": false,
       "layer": "Ground",
-      "hp": 0,
+      "hp": 1,
       "lootPool": [
         {
           "item": "SulfurStone",
@@ -74,7 +74,7 @@
         },
         {
           "item": "<Nothing>",
-          "weight": 200
+          "weight": 100
         }
       ]    
     },    

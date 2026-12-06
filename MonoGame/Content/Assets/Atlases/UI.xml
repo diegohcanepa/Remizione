@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with TexturePacker https://www.codeandweb.com/texturepacker -->
-<!-- $TexturePacker:SmartUpdate:3e688837036f184378c695af0e3c5879:3305acced2d3fa8fd0d92358f7f8879d:8a2bcf6183f5f6907875966dbe68a151$ -->
+<!-- $TexturePacker:SmartUpdate:48c214338620a7c20b68a75a701c4c63:853be55f4f75a25dcc135b717d9da520:8a2bcf6183f5f6907875966dbe68a151$ -->
 <!--Format:
 n  => name of the sprite
 x  => sprite x pos in texture
@@ -40,22 +40,22 @@ triangles  => sprite triangulation, 3 vertex indices per triangle
     <sprite n="DialogArrowLarge.png" x="86" y="194" w="7" h="5"/>
     <sprite n="DialogBlockContainer.png" x="2" y="71" w="240" h="53"/>
     <sprite n="DialogBoxBorderB.png" x="24" y="217" w="4" h="4"/>
-    <sprite n="DialogBoxBorderL.png" x="194" y="177" w="4" h="4"/>
-    <sprite n="DialogBoxBorderLB.png" x="187" y="182" w="4" h="4"/>
-    <sprite n="DialogBoxBorderLT.png" x="173" y="183" w="4" h="4"/>
-    <sprite n="DialogBoxBorderR.png" x="166" y="184" w="4" h="4"/>
-    <sprite n="DialogBoxBorderRB.png" x="179" y="183" w="4" h="4"/>
-    <sprite n="DialogBoxBorderRT.png" x="148" y="186" w="4" h="4"/>
-    <sprite n="DialogBoxBorderT.png" x="154" y="186" w="4" h="4"/>
-    <sprite n="DialogBoxFillB.png" x="160" y="186" w="4" h="4"/>
-    <sprite n="DialogBoxFillL.png" x="200" y="177" w="4" h="4"/>
-    <sprite n="DialogBoxFillLB.png" x="206" y="177" w="4" h="4"/>
-    <sprite n="DialogBoxFillLT.png" x="212" y="177" w="4" h="4"/>
-    <sprite n="DialogBoxFillR.png" x="218" y="177" w="4" h="4"/>
-    <sprite n="DialogBoxFillRB.png" x="224" y="177" w="4" h="4"/>
-    <sprite n="DialogBoxFillRT.png" x="230" y="177" w="4" h="4"/>
-    <sprite n="DialogBoxFillT.png" x="236" y="177" w="4" h="4"/>
-    <sprite n="DialogOptionBullet.png" x="166" y="177" w="5" h="5"/>
+    <sprite n="DialogBoxBorderL.png" x="205" y="177" w="4" h="4"/>
+    <sprite n="DialogBoxBorderLB.png" x="198" y="182" w="4" h="4"/>
+    <sprite n="DialogBoxBorderLT.png" x="184" y="183" w="4" h="4"/>
+    <sprite n="DialogBoxBorderR.png" x="177" y="184" w="4" h="4"/>
+    <sprite n="DialogBoxBorderRB.png" x="190" y="183" w="4" h="4"/>
+    <sprite n="DialogBoxBorderRT.png" x="166" y="185" w="4" h="4"/>
+    <sprite n="DialogBoxBorderT.png" x="148" y="186" w="4" h="4"/>
+    <sprite n="DialogBoxFillB.png" x="154" y="186" w="4" h="4"/>
+    <sprite n="DialogBoxFillL.png" x="160" y="186" w="4" h="4"/>
+    <sprite n="DialogBoxFillLB.png" x="211" y="177" w="4" h="4"/>
+    <sprite n="DialogBoxFillLT.png" x="217" y="177" w="4" h="4"/>
+    <sprite n="DialogBoxFillR.png" x="223" y="177" w="4" h="4"/>
+    <sprite n="DialogBoxFillRB.png" x="229" y="177" w="4" h="4"/>
+    <sprite n="DialogBoxFillRT.png" x="235" y="177" w="4" h="4"/>
+    <sprite n="DialogBoxFillT.png" x="254" y="170" w="4" h="4"/>
+    <sprite n="DialogOptionBullet.png" x="177" y="177" w="5" h="5"/>
     <sprite n="DialogOrnament.png" x="2" y="159" w="102" h="4"/>
     <sprite n="EchoBackground.png" x="244" y="74" w="240" h="49"/>
     <sprite n="EmptyBowl.png" x="106" y="159" w="14" h="14"/>
@@ -66,7 +66,7 @@ triangles  => sprite triangulation, 3 vertex indices per triangle
     <sprite n="HeartIcon.png" x="13" y="208" w="9" h="10"/>
     <sprite n="HeartMeterContainer.png" x="484" y="2" w="22" h="6"/>
     <sprite n="InspectItem.png" x="134" y="138" w="17" h="11"/>
-    <sprite n="InteractionTarget.png" x="173" y="177" w="5" h="4"/>
+    <sprite n="InteractionTarget.png" x="184" y="177" w="5" h="4"/>
     <sprite n="InventoryItemSlot1.png" x="172" y="126" w="17" h="17"/>
     <sprite n="InventoryItemSlot2.png" x="191" y="126" w="17" h="17"/>
     <sprite n="InventoryItemSlot3.png" x="210" y="126" w="17" h="17"/>
@@ -95,17 +95,18 @@ triangles  => sprite triangulation, 3 vertex indices per triangle
     <sprite n="MouseCursorArrowIcon.png" x="504" y="73" w="6" h="6"/>
     <sprite n="MouseCursorCrossIcon.png" x="13" y="195" w="9" h="11"/>
     <sprite n="MouseCursorDisabledIcon.png" x="96" y="184" w="7" h="7"/>
-    <sprite n="MouseCursorDownIcon.png" x="75" y="205" w="9" h="6"/>
+    <sprite n="MouseCursorDownIcon.png" x="243" y="170" w="9" h="6"/>
     <sprite n="MouseCursorEyeIcon.png" x="42" y="205" w="9" h="9"/>
     <sprite n="MouseCursorHandIcon.png" x="30" y="211" w="9" h="9"/>
     <sprite n="MouseCursorLeftIcon.png" x="504" y="51" w="6" h="9"/>
     <sprite n="MouseCursorLiftIcon.png" x="503" y="119" w="7" h="8"/>
     <sprite n="MouseCursorRightIcon.png" x="504" y="62" w="6" h="9"/>
     <sprite n="MouseCursorSackIcon.png" x="121" y="176" w="11" h="11"/>
-    <sprite n="MouseCursorTalkIcon.png" x="64" y="205" w="9" h="8"/>
-    <sprite n="MouseCursorTargetOffIcon.png" x="13" y="220" w="9" h="9"/>
-    <sprite n="MouseCursorTargetOnIcon.png" x="2" y="221" w="9" h="9"/>
-    <sprite n="MouseCursorUpIcon.png" x="243" y="170" w="9" h="6"/>
+    <sprite n="MouseCursorTalkIcon.png" x="75" y="205" w="9" h="8"/>
+    <sprite n="MouseCursorTargetDisabledIcon.png" x="13" y="220" w="9" h="9"/>
+    <sprite n="MouseCursorTargetOffIcon.png" x="2" y="221" w="9" h="9"/>
+    <sprite n="MouseCursorTargetOnIcon.png" x="53" y="205" w="9" h="9"/>
+    <sprite n="MouseCursorUpIcon.png" x="166" y="177" w="9" h="6"/>
     <sprite n="MouseCursorWaitIcon.png" x="503" y="107" w="7" h="10"/>
     <sprite n="MouseLeftButtonIcon.png" x="503" y="81" w="7" h="11"/>
     <sprite n="MouseRightButtonIcon.png" x="503" y="94" w="7" h="11"/>
@@ -123,15 +124,15 @@ triangles  => sprite triangulation, 3 vertex indices per triangle
     <sprite n="Sack.png" x="105" y="191" w="11" h="10"/>
     <sprite n="SavingIcon.png" x="502" y="160" w="8" h="8"/>
     <sprite n="Scroll.png" x="2" y="138" w="130" h="19"/>
-    <sprite n="SpeechTextArrow.png" x="180" y="177" w="5" h="4"/>
-    <sprite n="SpeechTextPipe.png" x="187" y="177" w="5" h="3"/>
+    <sprite n="SpeechTextArrow.png" x="191" y="177" w="5" h="4"/>
+    <sprite n="SpeechTextPipe.png" x="198" y="177" w="5" h="3"/>
     <sprite n="StatusLaceration1.png" x="122" y="159" w="10" h="15"/>
     <sprite n="StatusLaceration2.png" x="217" y="145" w="10" h="15"/>
     <sprite n="StatusLaceration3.png" x="30" y="194" w="10" h="15"/>
     <sprite n="StatusPutrefaction1.png" x="229" y="126" w="12" h="15"/>
     <sprite n="StatusPutrefaction2.png" x="229" y="143" w="12" h="15"/>
     <sprite n="StatusPutrefaction3.png" x="229" y="160" w="12" h="15"/>
-    <sprite n="StoneIcon.png" x="53" y="205" w="9" h="9"/>
+    <sprite n="StoneIcon.png" x="64" y="205" w="9" h="9"/>
     <sprite n="SulfurStone.png" x="105" y="175" w="14" h="14"/>
     <sprite n="TipBalloon.png" x="214" y="162" w="12" h="13"/>
     <sprite n="TraitLockpickingIcon.png" x="57" y="181" w="11" h="11"/>

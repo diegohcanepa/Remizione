@@ -28,7 +28,7 @@ namespace Remizione.Scripting
             var id = Parser.ParseInt32(this, 0);
             var text = GetDisplayText();
             var condition = Parser.ParseFlagConditionArgument(this, ConditionArg);
-            dialog.Insert(dialog.Count, id, text, condition);
+            dialog.Add(id, text, condition);
         }
 
         // TextClauseIndex

@@ -16,7 +16,6 @@ namespace Remizione
         {
             Atlas = Atlases.Props;
             DepthOffset = -2;
-            IsHittable = true;
             LabelKey = "Prop.FigTree";
             ShadowOffset = new(16, -2);
             StandPoint = new(35, 60);

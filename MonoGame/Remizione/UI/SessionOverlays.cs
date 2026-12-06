@@ -87,7 +87,6 @@ namespace Remizione
         // ShowInventory
         public void ShowInventory()
         {
-            session.Player?.StopMoving();
             PushScene<InventoryScene>(inventoryScene);
             Sound.Play(SoundNames.SackOpen);
         }

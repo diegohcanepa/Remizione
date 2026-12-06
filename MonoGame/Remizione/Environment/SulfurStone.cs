@@ -8,8 +8,8 @@ namespace Remizione
     /// </summary>
     public sealed class SulfurStone : Prop, ITransientLight
     {
-        private static readonly Vector2 maxLightScale = new(9, 6);
-        private static readonly Vector2 minLightScale = new(4, 3);
+        private static readonly Vector2 maxLightScale = new(16, 10);
+        private static readonly Vector2 minLightScale = new(8, 6);
 
         #region Constructor
 
@@ -20,7 +20,7 @@ namespace Remizione
             Atlas = Atlases.Environment;
             RenderLayer = RenderLayer.Default;
 
-            AttachedLight ??= new("Light", LightKind.CobaltPebble)
+            AttachedLight ??= new("Light", LightKind.Sulfur)
             {
                 PivotOrigin = RectanglePoint.Center,
             };

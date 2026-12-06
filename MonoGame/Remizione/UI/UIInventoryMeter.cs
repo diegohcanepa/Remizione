@@ -84,6 +84,8 @@ namespace Remizione
         // Animate
         public void Animate()
         {
+            flyingIcon.RenderImage = null;
+
             rotationTween.Start(TweenStyle.QuadraticInOut, 0, 15, 50, 6);
             scaleTween.Start(TweenStyle.QuadraticInOut, Vector2.One, Vector2.One * 1.3f, 150, 2);
 

@@ -85,8 +85,8 @@ namespace Remizione
         private void Layout()
         {
             menu.X = Screen.Area.Center.X;
-            menu.Y = Screen.HUDArea.Bottom - menu.BoundingBox.Height - 10;
-            bottomOrnament.Position = Screen.Area.GetPoint(RectanglePoint.Bottom, 0, -10);
+            menu.Y = Screen.HUDArea.Bottom - menu.BoundingBox.Height - 12;
+            bottomOrnament.Position = Screen.Area.GetPoint(RectanglePoint.Bottom, 0, -9);
             topOrnament.X = bottomOrnament.X;
             topOrnament.Y = menu.BoundingBox.Top - 3;
         }

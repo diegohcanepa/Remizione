@@ -45,7 +45,7 @@ namespace Remizione
             },
             MessageKind.OpenSack => new()
             {
-                DurationMs = 10000,
+                DurationMs = 12000,
                 BottomIcon = Atlases.UI.ArrowDownIcon
             },
             MessageKind.InventoryFull => new()
@@ -57,6 +57,11 @@ namespace Remizione
             {
                 Color = Colors.Palette.Orange,
                 DurationMs = 5000
+            },
+            MessageKind.GloomComing => new()
+            {
+                Color = Colors.Palette.Terra,
+                DurationMs = 8000
             },
             _ => UIMessageOptions.Default
         };

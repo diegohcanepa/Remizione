@@ -96,7 +96,7 @@
     { "name": "VesselCover" },
     { "name": "WoodDebris", "soundCount": 1 },
     { "name": "WhooshA", "pitchVariance": 0.4 },
-    { "name": "WhooshSmallA", "soundCount": 4 },
+    { "name": "WhooshSmallA", "soundCount": 4, "pitchVariance": 0.5 },
     { "name": "WreckingBallChain" },
     { "name": "WreckingBallImpact" }
   ]

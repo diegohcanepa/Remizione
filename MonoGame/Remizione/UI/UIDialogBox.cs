@@ -36,8 +36,8 @@ namespace Remizione
         // Refresh
         private void Refresh()
         {
-            window.Height = (int)message.BoundingBox.Height + 8;
-            window.Width = (int)message.BoundingBox.Width + 12;
+            window.Height = (int)message.BoundingBox.Height + 12;
+            window.Width = (int)message.BoundingBox.Width + 18;
             message.Position = window.InnerBounds.Center;
         }
 

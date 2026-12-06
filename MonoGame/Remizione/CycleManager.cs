@@ -51,9 +51,6 @@ namespace Remizione
         // ApplyCycle
         public void ApplyCycle()
         {
-            if (!IsEnabled)
-                return;
-
             float transitionDuration = GetTransitionDuration(CurrentCycle);
             float elapsedTime = GetElapsedTime();
 
@@ -91,23 +88,8 @@ namespace Remizione
                 ? GameData.WorldSettings.DarkCycleDuration
                 : GameData.WorldSettings.LightCycleDuration;
 
-        // IsEnabled
-        public bool IsEnabled
-        {
-            get;
-            set
-            {
-                if (value != field)
-                {
-                    field = value;
-                    if (field)
-                        ApplyCycle();
-                }
-            }
-        }
-
         // IsTransitioning
-        public bool IsTransitioning => IsEnabled && GetElapsedTime() < GetTransitionDuration(CurrentCycle);
+        public bool IsTransitioning => GetElapsedTime() < GetTransitionDuration(CurrentCycle);
 
         // LightMapColor
         public Color LightMapColor { get; private set; } = defaultLightMapColor;
@@ -138,9 +120,6 @@ namespace Remizione
         // Update
         public void Update(GameTime gameTime)
         {
-            if (!IsEnabled)
-                return;
-
             CycleRemainingTime -= (float)gameTime.ElapsedGameTime.TotalSeconds;
 
             if (CycleRemainingTime <= 0)

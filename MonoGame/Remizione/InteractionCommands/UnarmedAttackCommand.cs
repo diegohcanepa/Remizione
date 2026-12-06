@@ -17,7 +17,7 @@
         // Execute
         public override void Execute(InteractionData data, Actor player, GameThing target, Verb verb)
         {
-            player.ExecuteAction(PunchAction.Instance, target);
+            player.ExecuteAction(target.IsKickable ? KickAction.Instance : PunchAction.Instance, target);
         }
     }
 }

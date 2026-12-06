@@ -153,6 +153,8 @@ namespace Remizione
                     RenewSeed();
                     room.Spawn();
                 }
+
+                AwaitRoutine("DialogBox-Gloom");
             }
             else if (Room?.Children.Contains<Bonfire>() == true)
             {
@@ -405,10 +407,6 @@ namespace Remizione
             if (sessionNode.Attributes["SepiaIntensity"]?.Value is string sepiaIntensityValue)
                 SepiaEffect.Intensity = XmlConvert.ToSingle(sepiaIntensityValue);
 
-            // UnarmedAttackEnabled
-            if (sessionNode.Attributes[nameof(UnarmedAttackEnabled)]?.Value is string unarmedAttackEnabledValue)
-                UnarmedAttackEnabled = XmlConvert.ToBoolean(unarmedAttackEnabledValue);
-
             // UnlockedDefinitions
             if (sessionNode.Attributes["UnlockedDefinitions"]?.Value is string UnlockedDefinitionsValue)
                 UnlockManager.Deserialize(UnlockedDefinitionsValue);
@@ -448,7 +446,6 @@ namespace Remizione
             if (sessionNode.Attributes[nameof(CycleManager.CycleRemainingTime)]?.Value is string cycleRemainingTimeValue)
                 cycleRemainingTime = XmlConvert.ToSingle(cycleRemainingTimeValue);
 
-            CycleManager.IsEnabled = true;
             CycleManager.SetCycle(currentCycle, cycleRemainingTime);
         }
 
@@ -695,16 +692,12 @@ namespace Remizione
         // AshesEnabled
         public bool AshesEnabled { get; set; }
 
-        // BeginCycles
-        [ScriptMethod]
-        public void BeginCycles()
-        {
-            CycleManager.IsEnabled = true;
-            CycleManager.SetCycle(Cycle.Light, skipTransition: true);
-        }
-
         // CycleManager
         public CycleManager CycleManager { get; }
+
+        // DarkCycleCount
+        [ScriptProperty]
+        public int DarkCycleCount { get; set; }
 
         // DialogOptionId
         [ScriptProperty]
@@ -738,10 +731,6 @@ namespace Remizione
         {
             return proceduralCatalog == null ? throw new InvalidOperationException() : proceduralCatalog[name];
         }
-
-        // DarkCycleCount
-        public int DarkCycleCount { get; set; }
-
 
         // GoldenKeys
         [ScriptProperty]
@@ -987,10 +976,6 @@ namespace Remizione
 
             return table.GetItem()?.Context as ItemDefinition;
         }
-
-        // UnarmedAttackEnabled
-        [ScriptProperty]
-        public bool UnarmedAttackEnabled { get; set; }
 
         // UnlockManager
         public UnlockManager UnlockManager { get; }

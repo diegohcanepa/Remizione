@@ -210,7 +210,7 @@ namespace Remizione
                 // Use
                 if (actionButton.TestPressed())
                 {
-                    Game.SceneManager.Pop();
+                    Game.SceneManager.PopUntil(Session);
                     player.ExecuteAction(item, player);
                     return HandleInputResult.Handled;
                 }

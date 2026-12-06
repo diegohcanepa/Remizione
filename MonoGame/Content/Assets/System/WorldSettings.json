@@ -1,6 +1,6 @@
 {
   "$schema": "./WorldSettings.schema.json",
-  "bonfireDuration": 40,
+  "bonfireDuration": 80,
   "darkCycleTransitionDuration": 20,
   "darkCycleDuration": 140,
   "figCycleInterval": 3,
@@ -8,5 +8,5 @@
   "lightCycleDuration": 200,
   "lightCycleTransitionDuration": 3,
   "orbExpirationInterval": 15,
-  "sulfurStoneDuration": 40
+  "sulfurStoneDuration": 60
 }

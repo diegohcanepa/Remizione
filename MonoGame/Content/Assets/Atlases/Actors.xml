@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with TexturePacker https://www.codeandweb.com/texturepacker -->
-<!-- $TexturePacker:SmartUpdate:2d50a3b4188b4f3ea055de1e2138a2e4:a0e8794561ce873d60a1b121a36c3325:b23792595b5c0e9561078184f535bec7$ -->
+<!-- $TexturePacker:SmartUpdate:b0086535fd0d7fdb6b0b0bfb68b86823:cd5a32046e414a4a99aacd04e8fc70c0:b23792595b5c0e9561078184f535bec7$ -->
 <!--Format:
 n  => name of the sprite
 x  => sprite x pos in texture
@@ -30,25 +30,25 @@ triangles  => sprite triangulation, 3 vertex indices per triangle
     <sprite n="EnviousEye-assets/Stand02.png" x="120" y="496" w="16" h="7"/>
     <sprite n="EnviousEye-assets/Stand03.png" x="138" y="496" w="16" h="7"/>
     <sprite n="EnviousEye-assets/Stand04.png" x="102" y="496" w="16" h="7"/>
-    <sprite n="EnviousEye-assets/Stand05.png" x="289" y="19" w="16" h="7"/>
-    <sprite n="Hopeless-assets/Stand01.png" x="263" y="2" w="24" h="15"/>
-    <sprite n="Hopeless-assets/Vanish01.png" x="289" y="2" w="24" h="15"/>
-    <sprite n="Hopeless-assets/Vanish02.png" x="315" y="2" w="24" h="15"/>
-    <sprite n="Hopeless-assets/Vanish03.png" x="341" y="2" w="24" h="15"/>
-    <sprite n="Hopeless-assets/Vanish04.png" x="367" y="2" w="24" h="15"/>
-    <sprite n="Hopeless-assets/Vanish05.png" x="393" y="2" w="24" h="15"/>
-    <sprite n="Hopeless-assets/Vanish06.png" x="419" y="2" w="24" h="15"/>
-    <sprite n="Hopeless-assets/Vanish07.png" x="445" y="2" w="24" h="15"/>
-    <sprite n="Hopeless-assets/Vanish08.png" x="471" y="2" w="24" h="15"/>
-    <sprite n="Hopeless-assets/Vanish09.png" x="263" y="19" w="24" h="15"/>
-    <sprite n="InertShadow-assets/Move01.png" x="173" y="28" w="19" h="20"/>
-    <sprite n="InertShadow-assets/Move02.png" x="194" y="28" w="19" h="20"/>
-    <sprite n="InertShadow-assets/Move03.png" x="215" y="28" w="19" h="20"/>
-    <sprite n="InertShadow-assets/Move04.png" x="236" y="28" w="19" h="20"/>
-    <sprite n="InertShadow-assets/Stand01.png" x="173" y="28" w="19" h="20"/>
-    <sprite n="InertShadow-assets/Stand02.png" x="194" y="28" w="19" h="20"/>
-    <sprite n="InertShadow-assets/Stand03.png" x="215" y="28" w="19" h="20"/>
-    <sprite n="InertShadow-assets/Stand04.png" x="236" y="28" w="19" h="20"/>
+    <sprite n="EnviousEye-assets/Stand05.png" x="465" y="36" w="16" h="7"/>
+    <sprite n="Hopeless-assets/Stand01.png" x="473" y="2" w="24" h="15"/>
+    <sprite n="Hopeless-assets/Vanish01.png" x="473" y="19" w="24" h="15"/>
+    <sprite n="Hopeless-assets/Vanish02.png" x="173" y="28" w="24" h="15"/>
+    <sprite n="Hopeless-assets/Vanish03.png" x="199" y="28" w="24" h="15"/>
+    <sprite n="Hopeless-assets/Vanish04.png" x="225" y="28" w="24" h="15"/>
+    <sprite n="Hopeless-assets/Vanish05.png" x="251" y="28" w="24" h="15"/>
+    <sprite n="Hopeless-assets/Vanish06.png" x="277" y="28" w="24" h="15"/>
+    <sprite n="Hopeless-assets/Vanish07.png" x="303" y="28" w="24" h="15"/>
+    <sprite n="Hopeless-assets/Vanish08.png" x="329" y="28" w="24" h="15"/>
+    <sprite n="Hopeless-assets/Vanish09.png" x="355" y="28" w="24" h="15"/>
+    <sprite n="InertShadow-assets/Move01.png" x="381" y="28" w="19" h="20"/>
+    <sprite n="InertShadow-assets/Move02.png" x="402" y="28" w="19" h="20"/>
+    <sprite n="InertShadow-assets/Move03.png" x="423" y="28" w="19" h="20"/>
+    <sprite n="InertShadow-assets/Move04.png" x="444" y="28" w="19" h="20"/>
+    <sprite n="InertShadow-assets/Stand01.png" x="381" y="28" w="19" h="20"/>
+    <sprite n="InertShadow-assets/Stand02.png" x="402" y="28" w="19" h="20"/>
+    <sprite n="InertShadow-assets/Stand03.png" x="423" y="28" w="19" h="20"/>
+    <sprite n="InertShadow-assets/Stand04.png" x="444" y="28" w="19" h="20"/>
     <sprite n="Monk-assets/Stand01.png" x="2" y="2" w="19" h="30"/>
     <sprite n="Monk-assets/Stand02.png" x="2" y="34" w="19" h="30"/>
     <sprite n="Monk-assets/Talk01.png" x="2" y="66" w="19" h="30"/>
@@ -92,102 +92,111 @@ triangles  => sprite triangulation, 3 vertex indices per triangle
     <sprite n="Penitent-assets/Hurt02.png" x="32" y="288" w="28" h="24"/>
     <sprite n="Penitent-assets/Hurt03.png" x="32" y="314" w="28" h="24"/>
     <sprite n="Penitent-assets/Hurt04.png" x="32" y="340" w="28" h="24"/>
-    <sprite n="Penitent-assets/Move01.png" x="32" y="366" w="28" h="24"/>
-    <sprite n="Penitent-assets/Move02.png" x="32" y="392" w="28" h="24"/>
-    <sprite n="Penitent-assets/Move03.png" x="32" y="418" w="28" h="24"/>
-    <sprite n="Penitent-assets/Move04.png" x="32" y="444" w="28" h="24"/>
-    <sprite n="Penitent-assets/Move05.png" x="32" y="470" w="28" h="24"/>
-    <sprite n="Penitent-assets/Move06.png" x="62" y="158" w="28" h="24"/>
-    <sprite n="Penitent-assets/Move07.png" x="83" y="2" w="28" h="24"/>
-    <sprite n="Penitent-assets/Move08.png" x="83" y="28" w="28" h="24"/>
-    <sprite n="Penitent-assets/MoveCarry01.png" x="83" y="54" w="28" h="24"/>
-    <sprite n="Penitent-assets/MoveCarry02.png" x="83" y="80" w="28" h="24"/>
-    <sprite n="Penitent-assets/MoveCarry03.png" x="83" y="106" w="28" h="24"/>
-    <sprite n="Penitent-assets/MoveCarry04.png" x="83" y="132" w="28" h="24"/>
-    <sprite n="Penitent-assets/MoveCarry05.png" x="62" y="184" w="28" h="24"/>
-    <sprite n="Penitent-assets/MoveCarry06.png" x="62" y="210" w="28" h="24"/>
-    <sprite n="Penitent-assets/MoveCarry07.png" x="62" y="236" w="28" h="24"/>
-    <sprite n="Penitent-assets/MoveCarry08.png" x="62" y="262" w="28" h="24"/>
-    <sprite n="Penitent-assets/MoveFast01.png" x="62" y="288" w="28" h="24"/>
-    <sprite n="Penitent-assets/MoveFast02.png" x="62" y="314" w="28" h="24"/>
-    <sprite n="Penitent-assets/MoveFast03.png" x="62" y="340" w="28" h="24"/>
-    <sprite n="Penitent-assets/MoveFast04.png" x="62" y="366" w="28" h="24"/>
-    <sprite n="Penitent-assets/MoveFast05.png" x="62" y="392" w="28" h="24"/>
-    <sprite n="Penitent-assets/MoveFast06.png" x="62" y="418" w="28" h="24"/>
-    <sprite n="Penitent-assets/MoveFast07.png" x="62" y="444" w="28" h="24"/>
-    <sprite n="Penitent-assets/MoveFast08.png" x="62" y="470" w="28" h="24"/>
+    <sprite n="Penitent-assets/Kick01.png" x="32" y="236" w="28" h="24"/>
+    <sprite n="Penitent-assets/Kick02.png" x="32" y="366" w="28" h="24"/>
+    <sprite n="Penitent-assets/Kick03.png" x="32" y="392" w="28" h="24"/>
+    <sprite n="Penitent-assets/Kick04.png" x="32" y="418" w="28" h="24"/>
+    <sprite n="Penitent-assets/Kick05.png" x="32" y="444" w="28" h="24"/>
+    <sprite n="Penitent-assets/Kick06.png" x="32" y="470" w="28" h="24"/>
+    <sprite n="Penitent-assets/Kick07.png" x="62" y="158" w="28" h="24"/>
+    <sprite n="Penitent-assets/Kick08.png" x="83" y="2" w="28" h="24"/>
+    <sprite n="Penitent-assets/Kick09.png" x="83" y="28" w="28" h="24"/>
+    <sprite n="Penitent-assets/Move01.png" x="83" y="54" w="28" h="24"/>
+    <sprite n="Penitent-assets/Move02.png" x="83" y="80" w="28" h="24"/>
+    <sprite n="Penitent-assets/Move03.png" x="83" y="106" w="28" h="24"/>
+    <sprite n="Penitent-assets/Move04.png" x="83" y="132" w="28" h="24"/>
+    <sprite n="Penitent-assets/Move05.png" x="62" y="184" w="28" h="24"/>
+    <sprite n="Penitent-assets/Move06.png" x="62" y="210" w="28" h="24"/>
+    <sprite n="Penitent-assets/Move07.png" x="62" y="236" w="28" h="24"/>
+    <sprite n="Penitent-assets/Move08.png" x="62" y="262" w="28" h="24"/>
+    <sprite n="Penitent-assets/MoveCarry01.png" x="62" y="288" w="28" h="24"/>
+    <sprite n="Penitent-assets/MoveCarry02.png" x="62" y="314" w="28" h="24"/>
+    <sprite n="Penitent-assets/MoveCarry03.png" x="62" y="340" w="28" h="24"/>
+    <sprite n="Penitent-assets/MoveCarry04.png" x="62" y="366" w="28" h="24"/>
+    <sprite n="Penitent-assets/MoveCarry05.png" x="62" y="392" w="28" h="24"/>
+    <sprite n="Penitent-assets/MoveCarry06.png" x="62" y="418" w="28" h="24"/>
+    <sprite n="Penitent-assets/MoveCarry07.png" x="62" y="444" w="28" h="24"/>
+    <sprite n="Penitent-assets/MoveCarry08.png" x="62" y="470" w="28" h="24"/>
+    <sprite n="Penitent-assets/MoveFast01.png" x="92" y="158" w="28" h="24"/>
+    <sprite n="Penitent-assets/MoveFast02.png" x="113" y="2" w="28" h="24"/>
+    <sprite n="Penitent-assets/MoveFast03.png" x="113" y="28" w="28" h="24"/>
+    <sprite n="Penitent-assets/MoveFast04.png" x="113" y="54" w="28" h="24"/>
+    <sprite n="Penitent-assets/MoveFast05.png" x="113" y="80" w="28" h="24"/>
+    <sprite n="Penitent-assets/MoveFast06.png" x="113" y="106" w="28" h="24"/>
+    <sprite n="Penitent-assets/MoveFast07.png" x="113" y="132" w="28" h="24"/>
+    <sprite n="Penitent-assets/MoveFast08.png" x="92" y="184" w="28" h="24"/>
     <sprite n="Penitent-assets/PickUp01.png" x="32" y="236" w="28" h="24"/>
-    <sprite n="Penitent-assets/PickUp02.png" x="92" y="158" w="28" h="24"/>
-    <sprite n="Penitent-assets/PickUp03.png" x="113" y="2" w="28" h="24"/>
-    <sprite n="Penitent-assets/PickUp04.png" x="113" y="28" w="28" h="24"/>
-    <sprite n="Penitent-assets/PickUp05.png" x="113" y="54" w="28" h="24"/>
-    <sprite n="Penitent-assets/PickUp06.png" x="113" y="80" w="28" h="24"/>
-    <sprite n="Penitent-assets/PickUp07.png" x="113" y="106" w="28" h="24"/>
-    <sprite n="Penitent-assets/PickUp08.png" x="113" y="132" w="28" h="24"/>
-    <sprite n="Penitent-assets/Place01.png" x="113" y="28" w="28" h="24"/>
-    <sprite n="Penitent-assets/Place02.png" x="113" y="54" w="28" h="24"/>
-    <sprite n="Penitent-assets/Place03.png" x="113" y="80" w="28" h="24"/>
-    <sprite n="Penitent-assets/Place04.png" x="113" y="106" w="28" h="24"/>
-    <sprite n="Penitent-assets/Place05.png" x="113" y="132" w="28" h="24"/>
+    <sprite n="Penitent-assets/PickUp02.png" x="92" y="210" w="28" h="24"/>
+    <sprite n="Penitent-assets/PickUp03.png" x="92" y="236" w="28" h="24"/>
+    <sprite n="Penitent-assets/PickUp04.png" x="92" y="262" w="28" h="24"/>
+    <sprite n="Penitent-assets/PickUp05.png" x="92" y="288" w="28" h="24"/>
+    <sprite n="Penitent-assets/PickUp06.png" x="92" y="314" w="28" h="24"/>
+    <sprite n="Penitent-assets/PickUp07.png" x="92" y="340" w="28" h="24"/>
+    <sprite n="Penitent-assets/PickUp08.png" x="92" y="366" w="28" h="24"/>
+    <sprite n="Penitent-assets/Place01.png" x="92" y="262" w="28" h="24"/>
+    <sprite n="Penitent-assets/Place02.png" x="92" y="288" w="28" h="24"/>
+    <sprite n="Penitent-assets/Place03.png" x="92" y="314" w="28" h="24"/>
+    <sprite n="Penitent-assets/Place04.png" x="92" y="340" w="28" h="24"/>
+    <sprite n="Penitent-assets/Place05.png" x="92" y="366" w="28" h="24"/>
     <sprite n="Penitent-assets/Punch01.png" x="32" y="236" w="28" h="24"/>
-    <sprite n="Penitent-assets/Punch02.png" x="92" y="184" w="28" h="24"/>
-    <sprite n="Penitent-assets/Punch03.png" x="92" y="210" w="28" h="24"/>
-    <sprite n="Penitent-assets/Punch04.png" x="92" y="236" w="28" h="24"/>
-    <sprite n="Penitent-assets/Punch05.png" x="92" y="262" w="28" h="24"/>
-    <sprite n="Penitent-assets/Punch06.png" x="92" y="288" w="28" h="24"/>
-    <sprite n="Penitent-assets/Punch07.png" x="92" y="314" w="28" h="24"/>
-    <sprite n="Penitent-assets/Punch08.png" x="92" y="340" w="28" h="24"/>
-    <sprite n="Penitent-assets/RaiseArm01.png" x="92" y="366" w="28" h="24"/>
-    <sprite n="Penitent-assets/RaiseArm02.png" x="92" y="392" w="28" h="24"/>
-    <sprite n="Penitent-assets/RaiseArm03.png" x="92" y="418" w="28" h="24"/>
-    <sprite n="Penitent-assets/RaiseArmUp01.png" x="92" y="366" w="28" h="24"/>
-    <sprite n="Penitent-assets/RaiseArmUp02.png" x="92" y="392" w="28" h="24"/>
-    <sprite n="Penitent-assets/RaiseArmUp03.png" x="92" y="418" w="28" h="24"/>
-    <sprite n="Penitent-assets/RaiseArmUp04.png" x="92" y="444" w="28" h="24"/>
+    <sprite n="Penitent-assets/Punch02.png" x="92" y="392" w="28" h="24"/>
+    <sprite n="Penitent-assets/Punch03.png" x="92" y="418" w="28" h="24"/>
+    <sprite n="Penitent-assets/Punch04.png" x="92" y="444" w="28" h="24"/>
+    <sprite n="Penitent-assets/Punch05.png" x="92" y="470" w="28" h="24"/>
+    <sprite n="Penitent-assets/Punch06.png" x="122" y="158" w="28" h="24"/>
+    <sprite n="Penitent-assets/Punch07.png" x="143" y="2" w="28" h="24"/>
+    <sprite n="Penitent-assets/Punch08.png" x="83" y="28" w="28" h="24"/>
+    <sprite n="Penitent-assets/RaiseArm01.png" x="143" y="28" w="28" h="24"/>
+    <sprite n="Penitent-assets/RaiseArm02.png" x="143" y="54" w="28" h="24"/>
+    <sprite n="Penitent-assets/RaiseArm03.png" x="143" y="80" w="28" h="24"/>
+    <sprite n="Penitent-assets/RaiseArmUp01.png" x="143" y="28" w="28" h="24"/>
+    <sprite n="Penitent-assets/RaiseArmUp02.png" x="143" y="54" w="28" h="24"/>
+    <sprite n="Penitent-assets/RaiseArmUp03.png" x="143" y="80" w="28" h="24"/>
+    <sprite n="Penitent-assets/RaiseArmUp04.png" x="143" y="106" w="28" h="24"/>
     <sprite n="Penitent-assets/RestIn01.png" x="32" y="236" w="28" h="24"/>
-    <sprite n="Penitent-assets/RestIn02.png" x="92" y="470" w="28" h="24"/>
-    <sprite n="Penitent-assets/RestIn03.png" x="122" y="158" w="28" h="24"/>
-    <sprite n="Penitent-assets/RestIn04.png" x="143" y="2" w="28" h="24"/>
-    <sprite n="Penitent-assets/RestIn05.png" x="143" y="28" w="28" h="24"/>
-    <sprite n="Penitent-assets/RestOut01.png" x="143" y="54" w="28" h="24"/>
-    <sprite n="Penitent-assets/RestOut02.png" x="143" y="80" w="28" h="24"/>
-    <sprite n="Penitent-assets/RestOut03.png" x="143" y="106" w="28" h="24"/>
-    <sprite n="Penitent-assets/Stand01.png" x="143" y="132" w="28" h="24"/>
-    <sprite n="Penitent-assets/Stand02.png" x="122" y="184" w="28" h="24"/>
-    <sprite n="Penitent-assets/StandCarry01.png" x="122" y="210" w="28" h="24"/>
-    <sprite n="Penitent-assets/StandUp01.png" x="143" y="2" w="28" h="24"/>
-    <sprite n="Penitent-assets/StandUp02.png" x="143" y="28" w="28" h="24"/>
-    <sprite n="Penitent-assets/StandUp03.png" x="143" y="54" w="28" h="24"/>
-    <sprite n="Penitent-assets/StandUp04.png" x="143" y="80" w="28" h="24"/>
-    <sprite n="Penitent-assets/StandUp05.png" x="143" y="106" w="28" h="24"/>
+    <sprite n="Penitent-assets/RestIn02.png" x="143" y="132" w="28" h="24"/>
+    <sprite n="Penitent-assets/RestIn03.png" x="122" y="184" w="28" h="24"/>
+    <sprite n="Penitent-assets/RestIn04.png" x="122" y="210" w="28" h="24"/>
+    <sprite n="Penitent-assets/RestIn05.png" x="122" y="236" w="28" h="24"/>
+    <sprite n="Penitent-assets/RestOut01.png" x="122" y="262" w="28" h="24"/>
+    <sprite n="Penitent-assets/RestOut02.png" x="122" y="288" w="28" h="24"/>
+    <sprite n="Penitent-assets/RestOut03.png" x="122" y="314" w="28" h="24"/>
+    <sprite n="Penitent-assets/Stand01.png" x="122" y="340" w="28" h="24"/>
+    <sprite n="Penitent-assets/Stand02.png" x="122" y="366" w="28" h="24"/>
+    <sprite n="Penitent-assets/StandCarry01.png" x="122" y="392" w="28" h="24"/>
+    <sprite n="Penitent-assets/StandUp01.png" x="122" y="210" w="28" h="24"/>
+    <sprite n="Penitent-assets/StandUp02.png" x="122" y="236" w="28" h="24"/>
+    <sprite n="Penitent-assets/StandUp03.png" x="122" y="262" w="28" h="24"/>
+    <sprite n="Penitent-assets/StandUp04.png" x="122" y="288" w="28" h="24"/>
+    <sprite n="Penitent-assets/StandUp05.png" x="122" y="314" w="28" h="24"/>
     <sprite n="Penitent-assets/StandUp06.png" x="32" y="236" w="28" h="24"/>
-    <sprite n="Penitent-assets/Talk01.png" x="143" y="132" w="28" h="24"/>
-    <sprite n="Penitent-assets/ThrowObject01.png" x="92" y="236" w="28" h="24"/>
-    <sprite n="Penitent-assets/ThrowObject02.png" x="92" y="262" w="28" h="24"/>
-    <sprite n="Penitent-assets/ThrowObject03.png" x="92" y="288" w="28" h="24"/>
-    <sprite n="Penitent-assets/ThrowObject04.png" x="92" y="314" w="28" h="24"/>
-    <sprite n="Penitent-assets/ThrowObject05.png" x="92" y="340" w="28" h="24"/>
-    <sprite n="Penitent-assets/ThrowProjectile01.png" x="92" y="236" w="28" h="24"/>
-    <sprite n="Penitent-assets/ThrowProjectile02.png" x="92" y="262" w="28" h="24"/>
-    <sprite n="Penitent-assets/ThrowProjectile03.png" x="92" y="288" w="28" h="24"/>
-    <sprite n="Penitent-assets/ThrowProjectile04.png" x="92" y="314" w="28" h="24"/>
-    <sprite n="Penitent-assets/ThrowProjectile05.png" x="92" y="340" w="28" h="24"/>
+    <sprite n="Penitent-assets/Talk01.png" x="122" y="340" w="28" h="24"/>
+    <sprite n="Penitent-assets/ThrowObject01.png" x="92" y="444" w="28" h="24"/>
+    <sprite n="Penitent-assets/ThrowObject02.png" x="92" y="470" w="28" h="24"/>
+    <sprite n="Penitent-assets/ThrowObject03.png" x="122" y="158" w="28" h="24"/>
+    <sprite n="Penitent-assets/ThrowObject04.png" x="143" y="2" w="28" h="24"/>
+    <sprite n="Penitent-assets/ThrowObject05.png" x="83" y="28" w="28" h="24"/>
+    <sprite n="Penitent-assets/ThrowProjectile01.png" x="92" y="444" w="28" h="24"/>
+    <sprite n="Penitent-assets/ThrowProjectile02.png" x="92" y="470" w="28" h="24"/>
+    <sprite n="Penitent-assets/ThrowProjectile03.png" x="122" y="158" w="28" h="24"/>
+    <sprite n="Penitent-assets/ThrowProjectile04.png" x="143" y="2" w="28" h="24"/>
+    <sprite n="Penitent-assets/ThrowProjectile05.png" x="83" y="28" w="28" h="24"/>
     <sprite n="Penitent-assets/ThrowSpear01.png" x="32" y="236" w="28" h="24"/>
-    <sprite n="Penitent-assets/ThrowSpear02.png" x="122" y="236" w="28" h="24"/>
-    <sprite n="Penitent-assets/ThrowSpear03.png" x="122" y="262" w="28" h="24"/>
-    <sprite n="Penitent-assets/ThrowSpear04.png" x="122" y="288" w="28" h="24"/>
-    <sprite n="Penitent-assets/ThrowSpear05.png" x="122" y="314" w="28" h="24"/>
-    <sprite n="Penitent-assets/ThrowSpear06.png" x="122" y="340" w="28" h="24"/>
-    <sprite n="Penitent-assets/ThrowSpear07.png" x="122" y="366" w="28" h="24"/>
-    <sprite n="Penitent-assets/ThrowSpear08.png" x="122" y="392" w="28" h="24"/>
-    <sprite n="Penitent-assets/ThrowSpear09.png" x="122" y="418" w="28" h="24"/>
-    <sprite n="Penitent-assets/ThrowSpear10.png" x="122" y="444" w="28" h="24"/>
-    <sprite n="Penitent-assets/ThrowSpear11.png" x="122" y="470" w="28" h="24"/>
-    <sprite n="Penitent-assets/UseCross01.png" x="173" y="2" w="28" h="24"/>
-    <sprite n="Penitent-assets/UseCross02.png" x="203" y="2" w="28" h="24"/>
-    <sprite n="Penitent-assets/UseCross03.png" x="233" y="2" w="28" h="24"/>
-    <sprite n="Penitent-assets/UseCross04.png" x="203" y="2" w="28" h="24"/>
-    <sprite n="Penitent-assets/UseCross05.png" x="173" y="2" w="28" h="24"/>
+    <sprite n="Penitent-assets/ThrowSpear02.png" x="122" y="418" w="28" h="24"/>
+    <sprite n="Penitent-assets/ThrowSpear03.png" x="122" y="444" w="28" h="24"/>
+    <sprite n="Penitent-assets/ThrowSpear04.png" x="122" y="470" w="28" h="24"/>
+    <sprite n="Penitent-assets/ThrowSpear05.png" x="173" y="2" w="28" h="24"/>
+    <sprite n="Penitent-assets/ThrowSpear06.png" x="203" y="2" w="28" h="24"/>
+    <sprite n="Penitent-assets/ThrowSpear07.png" x="233" y="2" w="28" h="24"/>
+    <sprite n="Penitent-assets/ThrowSpear08.png" x="263" y="2" w="28" h="24"/>
+    <sprite n="Penitent-assets/ThrowSpear09.png" x="293" y="2" w="28" h="24"/>
+    <sprite n="Penitent-assets/ThrowSpear10.png" x="323" y="2" w="28" h="24"/>
+    <sprite n="Penitent-assets/ThrowSpear11.png" x="353" y="2" w="28" h="24"/>
+    <sprite n="Penitent-assets/UseCross01.png" x="383" y="2" w="28" h="24"/>
+    <sprite n="Penitent-assets/UseCross02.png" x="413" y="2" w="28" h="24"/>
+    <sprite n="Penitent-assets/UseCross03.png" x="443" y="2" w="28" h="24"/>
+    <sprite n="Penitent-assets/UseCross04.png" x="413" y="2" w="28" h="24"/>
+    <sprite n="Penitent-assets/UseCross05.png" x="383" y="2" w="28" h="24"/>
     <sprite n="Zabul-assets/Move01.png" x="2" y="500" w="12" h="8"/>
     <sprite n="Zabul-assets/Move02.png" x="16" y="500" w="12" h="8"/>
     <sprite n="Zabul-assets/Stand01.png" x="2" y="500" w="12" h="8"/>

@@ -45,7 +45,7 @@ namespace Remizione
         {
             return lightKind switch
             {
-                LightKind.CobaltPebble => new Color(163, 167, 194),
+                LightKind.Sulfur => new Color(163, 167, 194),
                 LightKind.Fire => new Color(255, 160, 160),
                 LightKind.KeyOrb => Colors.Palette.SkyBlue,
                 LightKind.CommonOrb => Colors.Palette.TerraLight,
@@ -91,8 +91,8 @@ namespace Remizione
 
             switch (LightKind)
             {
-                case LightKind.CobaltPebble:
-                    litTweenDuration = 1000;
+                case LightKind.Sulfur:
+                    litTweenDuration = 150;
                     unlitTweenDuration = 1300;
                     break;
 

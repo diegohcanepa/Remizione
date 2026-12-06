@@ -116,11 +116,11 @@ namespace Remizione
             {
                 if (value != field)
                 {
-                    if (value && Session.Player?.HeldProp != null)
+                    if (value && (Session.Player?.HeldProp != null || Session.SoulMode))
                         return;
 
                     field = value;
-                    
+
                     if (field)
                         HeldItem = null;
                 }

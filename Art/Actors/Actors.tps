@@ -244,8 +244,6 @@
             <key type="filename">InertShadow-assets/Stand02.png</key>
             <key type="filename">InertShadow-assets/Stand03.png</key>
             <key type="filename">InertShadow-assets/Stand04.png</key>
-            <key type="filename">Penitent-assets/ThrowSpear03.png</key>
-            <key type="filename">Penitent-assets/ThrowSpear06.png</key>
             <struct type="IndividualSpriteSettings">
                 <key>pivotPoint</key>
                 <point_f>0.5,0.5</point_f>
@@ -331,6 +329,15 @@
             <key type="filename">Penitent-assets/Hurt02.png</key>
             <key type="filename">Penitent-assets/Hurt03.png</key>
             <key type="filename">Penitent-assets/Hurt04.png</key>
+            <key type="filename">Penitent-assets/Kick01.png</key>
+            <key type="filename">Penitent-assets/Kick02.png</key>
+            <key type="filename">Penitent-assets/Kick03.png</key>
+            <key type="filename">Penitent-assets/Kick04.png</key>
+            <key type="filename">Penitent-assets/Kick05.png</key>
+            <key type="filename">Penitent-assets/Kick06.png</key>
+            <key type="filename">Penitent-assets/Kick07.png</key>
+            <key type="filename">Penitent-assets/Kick08.png</key>
+            <key type="filename">Penitent-assets/Kick09.png</key>
             <key type="filename">Penitent-assets/Move01.png</key>
             <key type="filename">Penitent-assets/Move02.png</key>
             <key type="filename">Penitent-assets/Move03.png</key>
@@ -411,6 +418,17 @@
             <key type="filename">Penitent-assets/ThrowProjectile03.png</key>
             <key type="filename">Penitent-assets/ThrowProjectile04.png</key>
             <key type="filename">Penitent-assets/ThrowProjectile05.png</key>
+            <key type="filename">Penitent-assets/ThrowSpear01.png</key>
+            <key type="filename">Penitent-assets/ThrowSpear02.png</key>
+            <key type="filename">Penitent-assets/ThrowSpear03.png</key>
+            <key type="filename">Penitent-assets/ThrowSpear04.png</key>
+            <key type="filename">Penitent-assets/ThrowSpear05.png</key>
+            <key type="filename">Penitent-assets/ThrowSpear06.png</key>
+            <key type="filename">Penitent-assets/ThrowSpear07.png</key>
+            <key type="filename">Penitent-assets/ThrowSpear08.png</key>
+            <key type="filename">Penitent-assets/ThrowSpear09.png</key>
+            <key type="filename">Penitent-assets/ThrowSpear10.png</key>
+            <key type="filename">Penitent-assets/ThrowSpear11.png</key>
             <key type="filename">Penitent-assets/UseCross01.png</key>
             <key type="filename">Penitent-assets/UseCross02.png</key>
             <key type="filename">Penitent-assets/UseCross03.png</key>
@@ -427,113 +445,6 @@
                 <rect>7,6,14,12</rect>
                 <key>scale9Paddings</key>
                 <rect>7,6,14,12</rect>
-                <key>scale9FromFile</key>
-                <false/>
-            </struct>
-            <key type="filename">Penitent-assets/ThrowSpear01.png</key>
-            <key type="filename">Penitent-assets/ThrowSpear11.png</key>
-            <struct type="IndividualSpriteSettings">
-                <key>pivotPoint</key>
-                <point_f>0.5,0.5</point_f>
-                <key>spriteScale</key>
-                <double>1</double>
-                <key>scale9Enabled</key>
-                <false/>
-                <key>scale9Borders</key>
-                <rect>2,5,3,10</rect>
-                <key>scale9Paddings</key>
-                <rect>2,5,3,10</rect>
-                <key>scale9FromFile</key>
-                <false/>
-            </struct>
-            <key type="filename">Penitent-assets/ThrowSpear02.png</key>
-            <struct type="IndividualSpriteSettings">
-                <key>pivotPoint</key>
-                <point_f>0.5,0.5</point_f>
-                <key>spriteScale</key>
-                <double>1</double>
-                <key>scale9Enabled</key>
-                <false/>
-                <key>scale9Borders</key>
-                <rect>2,5,5,10</rect>
-                <key>scale9Paddings</key>
-                <rect>2,5,5,10</rect>
-                <key>scale9FromFile</key>
-                <false/>
-            </struct>
-            <key type="filename">Penitent-assets/ThrowSpear04.png</key>
-            <key type="filename">Penitent-assets/ThrowSpear05.png</key>
-            <struct type="IndividualSpriteSettings">
-                <key>pivotPoint</key>
-                <point_f>0.5,0.5</point_f>
-                <key>spriteScale</key>
-                <double>1</double>
-                <key>scale9Enabled</key>
-                <false/>
-                <key>scale9Borders</key>
-                <rect>5,5,11,10</rect>
-                <key>scale9Paddings</key>
-                <rect>5,5,11,10</rect>
-                <key>scale9FromFile</key>
-                <false/>
-            </struct>
-            <key type="filename">Penitent-assets/ThrowSpear07.png</key>
-            <struct type="IndividualSpriteSettings">
-                <key>pivotPoint</key>
-                <point_f>0.5,0.5</point_f>
-                <key>spriteScale</key>
-                <double>1</double>
-                <key>scale9Enabled</key>
-                <false/>
-                <key>scale9Borders</key>
-                <rect>4,5,8,9</rect>
-                <key>scale9Paddings</key>
-                <rect>4,5,8,9</rect>
-                <key>scale9FromFile</key>
-                <false/>
-            </struct>
-            <key type="filename">Penitent-assets/ThrowSpear08.png</key>
-            <struct type="IndividualSpriteSettings">
-                <key>pivotPoint</key>
-                <point_f>0.5,0.5</point_f>
-                <key>spriteScale</key>
-                <double>1</double>
-                <key>scale9Enabled</key>
-                <false/>
-                <key>scale9Borders</key>
-                <rect>4,5,7,9</rect>
-                <key>scale9Paddings</key>
-                <rect>4,5,7,9</rect>
-                <key>scale9FromFile</key>
-                <false/>
-            </struct>
-            <key type="filename">Penitent-assets/ThrowSpear09.png</key>
-            <struct type="IndividualSpriteSettings">
-                <key>pivotPoint</key>
-                <point_f>0.5,0.5</point_f>
-                <key>spriteScale</key>
-                <double>1</double>
-                <key>scale9Enabled</key>
-                <false/>
-                <key>scale9Borders</key>
-                <rect>3,5,6,9</rect>
-                <key>scale9Paddings</key>
-                <rect>3,5,6,9</rect>
-                <key>scale9FromFile</key>
-                <false/>
-            </struct>
-            <key type="filename">Penitent-assets/ThrowSpear10.png</key>
-            <struct type="IndividualSpriteSettings">
-                <key>pivotPoint</key>
-                <point_f>0.5,0.5</point_f>
-                <key>spriteScale</key>
-                <double>1</double>
-                <key>scale9Enabled</key>
-                <false/>
-                <key>scale9Borders</key>
-                <rect>1,5,3,9</rect>
-                <key>scale9Paddings</key>
-                <rect>1,5,3,9</rect>
                 <key>scale9FromFile</key>
                 <false/>
             </struct>

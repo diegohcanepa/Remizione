@@ -11,7 +11,7 @@ namespace Remizione
     // ApproachBehavior
     public enum ApproachBehavior
     {
-        FaceToFace,    
+        FaceToFace,
         ClosestSide,
         OppositeToClosestSide,
         InFront,
@@ -126,7 +126,7 @@ namespace Remizione
     }
 
     // LightKind
-    public enum LightKind { Default, CobaltPebble, Lantern, Fire, KeyOrb, SulfurBonfire, MuzzleFlash, Player, CommonOrb, OrganicOrb }
+    public enum LightKind { Default, Sulfur, Lantern, Fire, KeyOrb, SulfurBonfire, MuzzleFlash, Player, CommonOrb, OrganicOrb }
 
     // LightState
     public enum LightState { Off, On, TurningOn, TurningOff }
@@ -154,13 +154,13 @@ namespace Remizione
     public enum Answer { Yes, No, Cancel, Accept }
 
     // MessageKind
-    public enum MessageKind { AreaNotSafe, CannotPlaceItem, GameSaved, OpenSack, InventoryFull, ItemBroken, ItemCrafted, OutOfReach, OutOfSight, StackFull, NotEnoughAshes }
+    public enum MessageKind { AreaNotSafe, CannotPlaceItem, GameSaved, GloomComing, OpenSack, InventoryFull, ItemBroken, ItemCrafted, OutOfReach, OutOfSight, StackFull, NotEnoughAshes }
 
     // MeterColor
     public enum MeterColor { Green, Orange, Purple, SkyBlue, White }
 
     // MouseCursorIcon
-    public enum MouseCursorIcon { Cross, Arrow, Down, Eye, Hand, Left, Lift, Disabled, Right, Sack, Talk, TargetOff, TargetOn, Up, Wait }
+    public enum MouseCursorIcon { Cross, Arrow, Down, Eye, Hand, Left, Lift, Disabled, Right, Sack, Talk, TargetOff, TargetOn, TargetDisabled, Up, Wait }
 
     // NameValidationRule
     public enum NameValidationRule
@@ -237,7 +237,7 @@ namespace Remizione
     public enum UserAction { Discard, Drop, Use }
 
     // Verb
-    public enum Verb { None, Use, LookAt, Talk, Attack, Lift, GoLeft, GoRight, GoUp, GoDown, PickUp, Disabled }
+    public enum Verb { None, Use, LookAt, Talk, Attack, Lift, GoLeft, GoRight, GoUp, GoDown, PickUp, NoInteraction }
 
     // VolumeCategory
     public enum VolumeCategory { Ambient, FX, Music, Voice, Master }

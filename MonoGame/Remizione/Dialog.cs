@@ -7,49 +7,19 @@ namespace Remizione
     /// <summary>
     /// Dialog
     /// </summary>
-    public sealed class Dialog : Collection<DialogOption>
+    public sealed class Dialog
     {
         private readonly List<DialogOption> availableOptions = [];
+        private readonly List<DialogOption> options = [];
 
         #region Constructor
 
         // Constructor
-        public Dialog(bool preventQuit)
+        public Dialog()
         {
-            this.PreventQuit = preventQuit;
             this.AvailableOptions = new(availableOptions);
-            Invalidate();
-        }
+            this.Options = new(options);
 
-        #endregion
-
-        #region Protected members
-
-        // ClearItems
-        protected override void ClearItems()
-        {
-            base.ClearItems();
-            Invalidate();
-        }
-
-        // InsertItem
-        protected override void InsertItem(int index, DialogOption item)
-        {
-            base.InsertItem(index, item);
-            Invalidate();
-        }
-
-        // RemoveItem
-        protected override void RemoveItem(int index)
-        {
-            base.RemoveItem(index);
-            Invalidate();
-        }
-
-        // SetItem
-        protected override void SetItem(int index, DialogOption item)
-        {
-            base.SetItem(index, item);
             Invalidate();
         }
 
@@ -59,31 +29,24 @@ namespace Remizione
         public DialogOption Add(int id, string text, FlagCondition? condition)
         {
             var result = new DialogOption(this, id, text, condition);
-            Add(result);
+            options.Add(result);
+            Invalidate();
             return result;
         }
 
         // AvailableOptions
-        public ReadOnlyCollection<DialogOption> AvailableOptions { get; private set; }
+        public ReadOnlyCollection<DialogOption> AvailableOptions { get; }
 
         // FindOption
         public DialogOption? FindOption(int id)
         {
-            for (int i = 0; i < Count; i++)
+            for (int i = 0; i < options.Count; i++)
             {
-                if (this[i].Id == id)
-                    return this[i];
+                if (options[i].Id == id)
+                    return options[i];
             }
 
             return null;
-        }
-
-        // Insert
-        public DialogOption Insert(int index, int id, string text, FlagCondition? condition)
-        {
-            var result = new DialogOption(this, id, text, condition);
-            Insert(index, result);
-            return result;
         }
 
         // Instance
@@ -92,34 +55,25 @@ namespace Remizione
         // Invalidate
         public void Invalidate()
         {
+            PreventQuit = false;
             availableOptions.Clear();
-            for (int i = 0; i < Count; i++)
+
+            for (int i = 0; i < options.Count; i++)
             {
-                if (this[i].IsAvailable)
-                    availableOptions.Add(this[i]);
-            }
-        }
-
-        // IsEmpty
-        public bool IsEmpty => AvailableOptions.Count == 0;
-
-        // PreventQuit
-        public bool PreventQuit { get; }
-
-        // Remove
-        public bool Remove(int id)
-        {
-            for (int i = 0; i < Count; i++)
-            {
-                if (this[i].Id == id)
+                if (options[i].IsAvailable)
                 {
-                    RemoveAt(i);
-                    return true;
+                    availableOptions.Add(options[i]);
+                    if (options[i].Id <= 0)
+                        PreventQuit = false;
                 }
             }
-
-            return false;
         }
+
+        // Options
+        public ReadOnlyCollection<DialogOption> Options { get; }
+
+        // PreventQuit
+        public bool PreventQuit { get; private set; }
 
         // Title
         public string Title { get; set; } = string.Empty;

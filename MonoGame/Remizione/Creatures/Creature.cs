@@ -10,7 +10,7 @@
             : base(session, name)
         {
             Faction = Faction.Creature;
-            Verb = Verb.Disabled;
+            Verb = Verb.NoInteraction;
         }
     }
 }

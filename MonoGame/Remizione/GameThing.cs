@@ -666,18 +666,9 @@ namespace Remizione
             set
             {
                 if (value != field)
-                {
                     field = Math.Max(0, value);
-                    if (field == 0)
-                        AshCostLabel = string.Empty;
-                    else
-                        AshCostLabel = $"{field} {TextRepository.GetValue("Misc.Ashes")}";
-                }
             }
         }
-
-        // AshCostLabel
-        public string AshCostLabel { get; private set; } = string.Empty;
 
         // AttachedLight
         public Light? AttachedLight { get; set; }
@@ -837,7 +828,7 @@ namespace Remizione
                 if (Definition?.AshReward > 0)
                 {
                     Session.PlayerData.Ashes += Definition.AshReward;
-                    var text = $"+{Definition.AshReward} {Localization.GetValue(PlayerStat.Ashes)}";
+                    var text = $"{Definition.AshReward} {Localization.GetValue(PlayerStat.Ashes)}";
                     Session.ObjectPools.FlyOffs.Get()?.ShowText(GetOverheadPosition(), text, Colors.Palette.Text, ScaleInfo.Text.Medium.X, 2000);
                 }
 
@@ -1305,6 +1296,10 @@ namespace Remizione
 
         // IsIlluminated
         public bool IsIlluminated => Room?.IsIlluminated(this) == true;
+
+        // IsKickable
+        [ScriptProperty]
+        public bool IsKickable { get; set; }
 
         // IsKnockbackInProgress
         public bool IsKnockbackInProgress => knockbackVelocity != Vector2.Zero;

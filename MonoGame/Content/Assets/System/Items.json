@@ -74,7 +74,6 @@
 			"category": "Access",
 			"actionKind": "Outcome",
 			"isDepletable": true,
-			"itemKind": "Key",
 			"isStackable": true,
 			"unlockMode": "None"
 		},
@@ -157,7 +156,7 @@
 			"category": "Weapon",
 			"actionKind": "Proximity",
 			"isDepletable": false,
-			"requiredCycles": 1,
+			"requiredDarkCycles": 1,
 			"spawnWeight": 1,
 			"unlockMode": "None",
 			"effects": [

@@ -56,7 +56,12 @@ namespace Remizione
 
                 case HandMode.Unarmed:
                     if (target is not Orb)
-                        return target == null ? MouseCursorIcon.TargetOff : MouseCursorIcon.TargetOn;
+                    {
+                        if (target == null)
+                            return MouseCursorIcon.TargetOff;
+                        else
+                            return target.CanBeHit() ? MouseCursorIcon.TargetOn : MouseCursorIcon.TargetDisabled;
+                    }
                     break;
 
                 case HandMode.None:
@@ -123,7 +128,7 @@ namespace Remizione
                 Verb.Talk => MouseCursorIcon.Talk,
                 Verb.Use => MouseCursorIcon.Hand,
                 Verb.None => MouseCursorIcon.Cross,
-                Verb.Disabled => MouseCursorIcon.Disabled,
+                Verb.NoInteraction => MouseCursorIcon.Disabled,
                 _ => MouseCursorIcon.Cross
             };
         }
@@ -168,7 +173,6 @@ namespace Remizione
                     if (target != null)
                     {
                         MouseCursor.Text = target.Label;
-                        MouseCursor.SubText = target.AshCostLabel;
 
                         if (target.ItemRewardAmount > 1)
                             MouseCursor.Text += $" (x{target.ItemRewardAmount})";

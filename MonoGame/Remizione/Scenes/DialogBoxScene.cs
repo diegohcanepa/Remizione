@@ -1,4 +1,5 @@
 ﻿using Engendro;
+using Engendro.Audio;
 using Engendro.Input;
 using Microsoft.Xna.Framework;
 
@@ -9,12 +10,8 @@ namespace Remizione
     /// </summary>
     public sealed class DialogBoxScene : Scene
     {
-        private readonly UIDialogBox box = new()
-        {
-            BorderColor = Colors.Palette.AmountTextDark,
-            FillColor = Color.Black,
-            TextColor = Colors.Palette.Text
-        };
+        private readonly UIImageButton backButton = UIImageButton.CreateBackButton();
+        private readonly TextSprite description;
 
         #region Constructor
 
@@ -23,7 +20,20 @@ namespace Remizione
             : base()
         {
             this.BackgroundColor = Color.Black;
+            this.IsOpaque = true;
             this.PausePreviousScenes = true;
+
+            backButton.Position = Screen.HUDArea.GetPoint(RectanglePoint.LeftTop);
+
+            // Text
+            this.description = new(Fonts.Common)
+            {
+                Color = Colors.Palette.TextDark,
+                MaximumWidth = 150,
+                PivotOrigin = RectanglePoint.Center,
+                Position = Screen.Center,
+                Scale = ScaleInfo.Text.VeryLarge
+            };
         }
 
         #endregion
@@ -63,20 +73,32 @@ namespace Remizione
         // OnDraw
         protected override void OnDraw(GameTime gameTime)
         {
-            base.OnDraw(gameTime);
-
             Game.SpriteBatch.Begin(Game.Camera);
-            box.Draw(gameTime);
+            backButton.Draw(gameTime);
+            description.Draw(gameTime);
             Game.SpriteBatch.End();
         }
 
         // OnHandleInput
         protected override HandleInputResult OnHandleInput(GameTime gameTime)
         {
-            if (HandleMouseInput())
+            if (backButton.TestPressed() ||
+                InputBindings.Back.IsPressed(PlayerIndex.One) ||
+                InputManager.DefaultPlayer.Mouse.IsRightButtonPressed())
+            {
+                Game.SceneManager.Pop();
+                Sound.Play(SoundNames.ButtonPress);
                 return HandleInputResult.Handled;
+            }
 
             return base.OnHandleInput(gameTime);
+        }
+
+        // OnUpdate
+        protected override void OnUpdate(GameTime gameTime)
+        {
+            description.Update(gameTime);
+            backButton.Update(gameTime);
         }
 
         #endregion
@@ -87,7 +109,7 @@ namespace Remizione
         // Show
         public void Show(string text)
         {
-            box.Text = text;
+            this.description.Text = text;
             CanClose = false;
         }
     }

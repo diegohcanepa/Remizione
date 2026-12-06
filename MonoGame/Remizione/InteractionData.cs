@@ -138,7 +138,7 @@ namespace Remizione
             switch (context.HandMode)
             {
                 case HandMode.Prop:
-                    verb = Verb.Disabled;
+                    verb = Verb.NoInteraction;
                     break;
 
                 case HandMode.Item:
@@ -276,11 +276,8 @@ namespace Remizione
                     break;
 
                 case HandMode.None:
-                    if (context.Session.UnarmedAttackEnabled)
-                    {
-                        context.UnarmedAttackMode = true;
-                        MouseCursor.Click();
-                    }
+                    context.UnarmedAttackMode = true;
+                    MouseCursor.Click();
                     break;
             }
         }

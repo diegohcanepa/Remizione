@@ -428,6 +428,7 @@
             </struct>
             <key type="filename">MouseCursors-assets/MouseCursorEyeIcon.png</key>
             <key type="filename">MouseCursors-assets/MouseCursorLeftIcon.png</key>
+            <key type="filename">MouseCursors-assets/MouseCursorTargetDisabledIcon.png</key>
             <key type="filename">MouseCursors-assets/MouseCursorTargetOffIcon.png</key>
             <key type="filename">MouseCursors-assets/MouseCursorTargetOnIcon.png</key>
             <key type="filename">UI-assets/ProhibitionIcon.png</key>

@@ -1,9 +1,7 @@
 ﻿using Adberration;
 using Engendro;
-using Engendro.Audio;
 using Engendro.Input;
 using Microsoft.Xna.Framework;
-using Remizione.UI;
 
 namespace Remizione
 {
@@ -45,9 +43,7 @@ namespace Remizione
             if (Session.DisplayHPMeter)
             {
                 PlayerHPMeter.Draw(gameTime);
-
-                if (Session.CycleManager.IsEnabled)
-                    CycleMeter.Draw(gameTime);
+                CycleMeter.Draw(gameTime);
             }
 
             AshMeter.Draw(gameTime);

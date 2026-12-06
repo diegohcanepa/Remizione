@@ -1,5 +1,4 @@
-﻿using Adberration.Scripting;
-using Engendro.Audio;
+﻿using Engendro.Audio;
 
 namespace Remizione
 {

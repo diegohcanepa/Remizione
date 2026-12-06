@@ -16,8 +16,8 @@ namespace Remizione
         private readonly AnimatedSprite flame;
         private const float flameOpacity = .8f;
         private const float flameScale = .6f;
-        private static readonly Vector2 maxLightScale = new(18, 12);
-        private static readonly Vector2 minLightScale = new(9, 6);
+        private static readonly Vector2 maxLightScale = new(22, 16);
+        private static readonly Vector2 minLightScale = new(12, 8);
         private readonly Sprite patch;
         private readonly FloatTween resetTween = new();
         private SoundInstance? soundInstance;
