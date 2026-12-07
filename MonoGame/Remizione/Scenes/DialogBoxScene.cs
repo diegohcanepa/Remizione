@@ -2,6 +2,7 @@
 using Engendro.Audio;
 using Engendro.Input;
 using Microsoft.Xna.Framework;
+using System;
 
 namespace Remizione
 {
@@ -11,7 +12,9 @@ namespace Remizione
     public sealed class DialogBoxScene : Scene
     {
         private readonly UIImageButton backButton = UIImageButton.CreateBackButton();
-        private readonly TextSprite description;
+        private readonly TextSprite descriptionText;
+        private readonly FloatTween opacityTween = new();
+        private readonly TextSprite titleText;
 
         #region Constructor
 
@@ -19,42 +22,29 @@ namespace Remizione
         public DialogBoxScene()
             : base()
         {
-            this.BackgroundColor = Color.Black;
-            this.IsOpaque = true;
             this.PausePreviousScenes = true;
 
             backButton.Position = Screen.HUDArea.GetPoint(RectanglePoint.LeftTop);
 
+            // Title text
+            this.titleText = new(Fonts.Common)
+            {
+                Color = Colors.Palette.Text,
+                PivotOrigin = RectanglePoint.Center,
+                Position = Screen.Area.GetPoint(RectanglePoint.Center, 0, -30),
+                Scale = ScaleInfo.Text.Giant,
+                Text = "Text"
+            };
+
             // Text
-            this.description = new(Fonts.Common)
+            this.descriptionText = new(Fonts.Common)
             {
                 Color = Colors.Palette.TextDark,
                 MaximumWidth = 150,
-                PivotOrigin = RectanglePoint.Center,
-                Position = Screen.Center,
+                PivotOrigin = RectanglePoint.Top,
+                Position = titleText.BoundingBox.GetPoint(RectanglePoint.Bottom, 0, 1),
                 Scale = ScaleInfo.Text.VeryLarge
             };
-        }
-
-        #endregion
-
-        #region Private members
-
-        // HandleMouseInput
-        private bool HandleMouseInput()
-        {
-            if (InputManager.DefaultPlayer.LastInputMethod != InputMethod.Mouse)
-                return false;
-
-            if (InputManager.DefaultPlayer.Mouse.IsLeftButtonPressed() ||
-                InputManager.DefaultPlayer.Mouse.IsRightButtonPressed())
-            {
-                CanClose = true;
-                Game.SceneManager.Pop();
-                return true;
-            }
-
-            return false;
         }
 
         #endregion
@@ -74,43 +64,74 @@ namespace Remizione
         protected override void OnDraw(GameTime gameTime)
         {
             Game.SpriteBatch.Begin(Game.Camera);
-            backButton.Draw(gameTime);
-            description.Draw(gameTime);
+            Game.Shapes.DrawRectangle(Screen.Area, Color.Black * opacityTween.CurrentValue);
+            if (!opacityTween.IsRunning)
+                backButton.Draw(gameTime);
+            titleText.Draw(gameTime);
+            descriptionText.Draw(gameTime);
             Game.SpriteBatch.End();
         }
 
         // OnHandleInput
         protected override HandleInputResult OnHandleInput(GameTime gameTime)
         {
-            if (backButton.TestPressed() ||
-                InputBindings.Back.IsPressed(PlayerIndex.One) ||
-                InputManager.DefaultPlayer.Mouse.IsRightButtonPressed())
+            if (!descriptionText.Tweens.IsTweening)
             {
-                Game.SceneManager.Pop();
-                Sound.Play(SoundNames.ButtonPress);
-                return HandleInputResult.Handled;
+                if (backButton.TestPressed() || InputBindings.Back.IsPressed(PlayerIndex.One))
+                {
+                    Game.SceneManager.Pop();
+                    Sound.Play(SoundNames.ButtonPress);
+                    return HandleInputResult.Handled;
+                }
             }
 
             return base.OnHandleInput(gameTime);
         }
 
+        // OnLoadContent
+        protected override void OnLoadContent()
+        {
+            base.OnLoadContent();
+            titleText.Opacity = 0;
+            descriptionText.Opacity = 0;
+            opacityTween.Start(TweenStyle.CubicIn, 0, 1, 1000);
+        }
+
         // OnUpdate
         protected override void OnUpdate(GameTime gameTime)
         {
-            description.Update(gameTime);
+            opacityTween.Update(gameTime);
+            descriptionText.Update(gameTime);
             backButton.Update(gameTime);
+            descriptionText.Opacity = opacityTween.CurrentValue;
+            titleText.Opacity = opacityTween.CurrentValue;
         }
 
         #endregion
 
-        // CanClose
-        public bool CanClose { get; private set; }
-
         // Show
         public void Show(string text)
         {
-            this.description.Text = text;
-            CanClose = false;
+            var values = text.Split('|');
+
+            titleText.Text = string.Empty;
+            descriptionText.Text = string.Empty;
+
+            // Empty
+            if (values.Length == 0)
+                return;
+
+            // Decription only
+            if (values.Length == 1)
+            {
+                titleText.Text = string.Empty;
+                descriptionText.Text = text;
+                return;
+            }
+
+            var doubleNewLine = Environment.NewLine + Environment.NewLine;
+            titleText.Text = values[0];
+            descriptionText.Text = string.Join(doubleNewLine, values[1..]);
         }
     }
 }

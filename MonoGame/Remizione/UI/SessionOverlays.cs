@@ -71,6 +71,7 @@ namespace Remizione
         {
             if (session.Game.SceneManager.CurrentScene is not DialogBoxScene)
             {
+                session.Player?.StopMoving();
                 var scene = new DialogBoxScene();
                 session.Game.SceneManager.Push(scene);
                 scene.Show(text);

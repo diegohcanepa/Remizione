@@ -37,7 +37,7 @@ namespace Remizione.Scripting
         // IsAwaiting
         public override bool IsAwaiting()
         {
-            return Game.SceneManager.CurrentScene is DialogBoxScene scene && !scene.CanClose;
+            return Game.SceneManager.CurrentScene is DialogBoxScene;
         }
     }
 }
