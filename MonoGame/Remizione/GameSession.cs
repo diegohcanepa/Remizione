@@ -154,7 +154,10 @@ namespace Remizione
                     room.Spawn();
                 }
 
-                AwaitRoutine("DialogBox-Gloom");
+                if (DarkCycleCount == 1)
+                    AwaitRoutine(RoutineNames.InfoSceneForGloom);
+                else
+                    HUD.Message.Show(MessageKind.GloomComing);
             }
             else if (Room?.Children.Contains<Bonfire>() == true)
             {
@@ -195,7 +198,7 @@ namespace Remizione
             AotTypeRegistry.Register("await-approach", typeof(AwaitApproachCommand));
             AotTypeRegistry.Register("await-credits", typeof(AwaitCreditsCommand));
             AotTypeRegistry.Register("await-dialog-block", typeof(AwaitDialogBlockCommand));
-            AotTypeRegistry.Register("await-dialog-box", typeof(AwaitDialogBoxCommand));
+            AotTypeRegistry.Register("await-info-scene", typeof(AwaitInfoSceneCommand));
             AotTypeRegistry.Register("await-input", typeof(AwaitInputCommand));
             AotTypeRegistry.Register("craft-item", typeof(CraftItemCommand));
             AotTypeRegistry.Register("create-dialog", typeof(CreateDialogCommand));
@@ -706,7 +709,7 @@ namespace Remizione
         // DisplayHPMeter
         [ScriptProperty]
         public bool DisplayHPMeter { get; set; }
-
+        
         // EnoughMaterials
         [ScriptProperty]
         public bool EnoughMaterials => PlayerData.Inventory.Find(ItemNames.Material) is Item item && item.Amount >= 5;

@@ -57,6 +57,7 @@ namespace Content.Builder
             content.IncludeCopy<WildcardRule>("*.json");
             content.Exclude<WildcardRule>("*.schema.json");
             content.Exclude<WildcardRule>("*.textrepository");
+            content.Exclude<WildcardRule>("*.ini");
             content.Exclude<WildcardRule>("*.txt");
             content.IncludeCopy<WildcardRule>("*.xml");
             content.Exclude<WildcardRule>("Text/*.xml");

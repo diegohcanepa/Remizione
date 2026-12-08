@@ -103,6 +103,9 @@ namespace Remizione
     // ImpactEffectType
     public enum ImpactEffectType { None, Lightning }
 
+    // InteractionMode
+    public enum InteractionMode { Explore, Strike }
+
     // ItemCategory
     public enum ItemCategory { Access, Food, Luck, Medicine, Misc, Sacred, Weapon }
 

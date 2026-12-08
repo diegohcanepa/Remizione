@@ -181,6 +181,7 @@ namespace Remizione
         {
             base.OnActivate();
 
+            Session.InteractionContext.InteractionMode = InteractionMode.Explore;
             Session.HUD.BottomMessage.Hide();
             Session.InteractionContext.HeldItem = null;
             Session.InteractionContext.Refresh();
@@ -191,6 +192,8 @@ namespace Remizione
                 lastSeenContainerVersion = itemContainer.Version;
                 Refresh();
             }
+
+            Sound.Play(SoundNames.SackOpen);
         }
 
         // OnDeactivate

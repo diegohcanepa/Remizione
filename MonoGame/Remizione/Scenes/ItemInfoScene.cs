@@ -151,6 +151,14 @@ namespace Remizione
 
         #region Protected members
 
+        // OnActivate
+        protected override void OnActivate()
+        {
+            base.OnActivate();
+            MouseCursor.Reset();
+            MouseCursor.Icon = MouseCursorIcon.Arrow;
+        }
+
         // OnDraw
         protected override void OnDraw(GameTime gameTime)
         {

@@ -276,7 +276,7 @@ namespace Remizione
                     break;
 
                 case HandMode.None:
-                    context.UnarmedAttackMode = true;
+                    context.InteractionMode = InteractionMode.Strike;
                     MouseCursor.Click();
                     break;
             }

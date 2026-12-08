@@ -269,6 +269,7 @@
             <key type="filename">UI-assets/BackButton.png</key>
             <key type="filename">UI-assets/BackButtonHot.png</key>
             <key type="filename">UI-assets/CloseButtonHot.png</key>
+            <key type="filename">UIIcons-assets/HeartMeter.png</key>
             <struct type="IndividualSpriteSettings">
                 <key>pivotPoint</key>
                 <point_f>0.5,0.5</point_f>
@@ -731,6 +732,21 @@
                 <key>scale9FromFile</key>
                 <false/>
             </struct>
+            <key type="filename">UI-assets/TransitionBackground.png</key>
+            <struct type="IndividualSpriteSettings">
+                <key>pivotPoint</key>
+                <point_f>0.5,0.5</point_f>
+                <key>spriteScale</key>
+                <double>1</double>
+                <key>scale9Enabled</key>
+                <false/>
+                <key>scale9Borders</key>
+                <rect>60,50,120,100</rect>
+                <key>scale9Paddings</key>
+                <rect>60,50,120,100</rect>
+                <key>scale9FromFile</key>
+                <false/>
+            </struct>
             <key type="filename">UI-assets/UIButtonContainerEdge.png</key>
             <key type="filename">UI-assets/UIControlContainerEdgeLeftLarge.png</key>
             <key type="filename">UI-assets/UIControlContainerEdgeLeftSmall.png</key>
@@ -792,21 +808,6 @@
                 <rect>0,1,1,1</rect>
                 <key>scale9Paddings</key>
                 <rect>0,1,1,1</rect>
-                <key>scale9FromFile</key>
-                <false/>
-            </struct>
-            <key type="filename">UIIcons-assets/HeartMeterContainer.png</key>
-            <struct type="IndividualSpriteSettings">
-                <key>pivotPoint</key>
-                <point_f>0.5,0.5</point_f>
-                <key>spriteScale</key>
-                <double>1</double>
-                <key>scale9Enabled</key>
-                <false/>
-                <key>scale9Borders</key>
-                <rect>6,2,11,3</rect>
-                <key>scale9Paddings</key>
-                <rect>6,2,11,3</rect>
                 <key>scale9FromFile</key>
                 <false/>
             </struct>

@@ -1,25 +1,26 @@
 ﻿using Engendro;
 using Engendro.Audio;
-using Engendro.Input;
 using Microsoft.Xna.Framework;
 using System;
 
 namespace Remizione
 {
     /// <summary>
-    /// DialogBoxScene
+    /// InfoScene
     /// </summary>
-    public sealed class DialogBoxScene : Scene
+    public sealed class InfoScene : Scene
     {
         private readonly UIImageButton backButton = UIImageButton.CreateBackButton();
         private readonly TextSprite descriptionText;
         private readonly FloatTween opacityTween = new();
         private readonly TextSprite titleText;
+        private readonly Sprite transition = new(Atlases.UI.TransitionBackground) { PivotOrigin = RectanglePoint.LeftBottom };
+        private bool transitionDone;
 
         #region Constructor
 
         // Constructor
-        public DialogBoxScene()
+        public InfoScene()
             : base()
         {
             this.PausePreviousScenes = true;
@@ -30,9 +31,9 @@ namespace Remizione
             this.titleText = new(Fonts.Common)
             {
                 Color = Colors.Palette.Text,
-                PivotOrigin = RectanglePoint.Center,
-                Position = Screen.Area.GetPoint(RectanglePoint.Center, 0, -30),
-                Scale = ScaleInfo.Text.Giant,
+                PivotOrigin = RectanglePoint.Top,
+                Position = Screen.Area.GetPoint(RectanglePoint.Top, 0, 30),
+                Scale = ScaleInfo.Text.ExtraGiant,
                 Text = "Text"
             };
 
@@ -49,23 +50,38 @@ namespace Remizione
 
         #endregion
 
+        #region Private members
+
+        // ShowCore
+        private void ShowCore()
+        {
+            opacityTween.Start(TweenStyle.CubicIn, 0, 1, 1000, () => transitionDone = true);
+        }
+
+        #endregion
+
         #region Protected members
 
         // OnActivate
         protected override void OnActivate()
         {
             base.OnActivate();
-            MouseCursor.Icon = MouseCursorIcon.Cross;
+            transitionDone = false;
+            titleText.Opacity = 0;
+            descriptionText.Opacity = 0;
+            transition.Tweens.YTween = FloatTween.Create(TweenStyle.CubicIn, 0, 200, 1000, ShowCore);
+            MouseCursor.Icon = MouseCursorIcon.Arrow;
             MouseCursor.Text = null;
             MouseCursor.CustomImage = null;
+            Sound.Play(SoundNames.UIDialogBox);
         }
 
         // OnDraw
         protected override void OnDraw(GameTime gameTime)
         {
             Game.SpriteBatch.Begin(Game.Camera);
-            Game.Shapes.DrawRectangle(Screen.Area, Color.Black * opacityTween.CurrentValue);
-            if (!opacityTween.IsRunning)
+            transition.Draw(gameTime);
+            if (transitionDone)
                 backButton.Draw(gameTime);
             titleText.Draw(gameTime);
             descriptionText.Draw(gameTime);
@@ -75,7 +91,7 @@ namespace Remizione
         // OnHandleInput
         protected override HandleInputResult OnHandleInput(GameTime gameTime)
         {
-            if (!descriptionText.Tweens.IsTweening)
+            if (transitionDone)
             {
                 if (backButton.TestPressed() || InputBindings.Back.IsPressed(PlayerIndex.One))
                 {
@@ -88,15 +104,6 @@ namespace Remizione
             return base.OnHandleInput(gameTime);
         }
 
-        // OnLoadContent
-        protected override void OnLoadContent()
-        {
-            base.OnLoadContent();
-            titleText.Opacity = 0;
-            descriptionText.Opacity = 0;
-            opacityTween.Start(TweenStyle.CubicIn, 0, 1, 1000);
-        }
-
         // OnUpdate
         protected override void OnUpdate(GameTime gameTime)
         {
@@ -105,6 +112,7 @@ namespace Remizione
             backButton.Update(gameTime);
             descriptionText.Opacity = opacityTween.CurrentValue;
             titleText.Opacity = opacityTween.CurrentValue;
+            transition.Update(gameTime);
         }
 
         #endregion

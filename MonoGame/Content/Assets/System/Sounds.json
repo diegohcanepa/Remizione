@@ -89,6 +89,7 @@
     { "name": "TrapdoorOpen" },
     { "name": "TrunkLocked" },
     { "name": "TrunkOpen" },
+    { "name": "UIDialogBox" },
     { "name": "UIEcho", "maxInstances": 4 },
     { "name": "UIHeartActivation" },
     { "name": "UIMessageAlert", "scope": "Global" },

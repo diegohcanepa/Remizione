@@ -17,7 +17,8 @@ namespace Remizione
             // Window
             this.window = new()
             {
-                FillColor = Color.RosyBrown
+                BorderColor = Colors.Palette.AmountTextDark,
+                FillColor = Colors.Palette.TerraDarkest
             };
 
             // MessageText

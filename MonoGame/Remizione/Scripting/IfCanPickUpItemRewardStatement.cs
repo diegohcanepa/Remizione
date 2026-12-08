@@ -28,7 +28,7 @@ namespace Remizione.Scripting
                 {
                     if (item.IsStackFull)
                     {
-                        session.HUD?.Message.StackFull();
+                        session.HUD?.Message.Show(MessageKind.StackFull);
                         return false;
                     }
                 }
@@ -36,7 +36,7 @@ namespace Remizione.Scripting
                 // Check for free inventory slot
                 else if (session.PlayerData.Inventory.IsFull)
                 {
-                    session.HUD?.Message.InventoryFull();
+                    session.HUD?.Message.Show(MessageKind.InventoryFull);
                     return false;
                 }
             }

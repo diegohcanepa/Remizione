@@ -320,7 +320,9 @@ namespace Engendro
 
         public void FocusTarget()
         {
-            if (Target == null) return;
+            if (Target == null)
+                return;
+
             flightTween.Stop();
             SetPosition(Target.Position);
         }

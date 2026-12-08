@@ -15,7 +15,7 @@ namespace Remizione.InteractionCommands
             if (verb == Verb.NoInteraction)
                 return false;
 
-            if (player.Session.InteractionContext.UnarmedAttackMode && target is not Orb)
+            if (player.Session.InteractionContext.InteractionMode == InteractionMode.Strike && target is not Orb)
                 return false;
 
             var heldItem = player.Session.InteractionContext.HeldItem;

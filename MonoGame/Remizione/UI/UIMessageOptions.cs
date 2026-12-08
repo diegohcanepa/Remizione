@@ -3,6 +3,9 @@ using Microsoft.Xna.Framework;
 
 namespace Remizione
 {
+    /// <summary>
+    /// UIMessageOptions
+    /// </summary>
     public readonly record struct UIMessageOptions()
     {
         // BottomIcon
@@ -14,8 +17,8 @@ namespace Remizione
         // Default
         public static UIMessageOptions Default => new();
 
-        // DurationMs
-        public int DurationMs { get; init; } = 4000;
+        // Duration
+        public int Duration { get; init; } = 4000;
 
         // LeftIcon
         public AtlasImage? LeftIcon { get; init; }

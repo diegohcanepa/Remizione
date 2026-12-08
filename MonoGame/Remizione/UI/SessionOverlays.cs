@@ -37,14 +37,8 @@ namespace Remizione
         #region Private members
 
         // PushScene
-        private void PushScene<T>(Scene scene, bool stopPlayer = false) where T : Scene
+        private void PushScene<T>(Scene scene) where T : Scene
         {
-            if (stopPlayer && session.Player != null)
-            {
-                session.Player.StopMoving();
-                session.Camera.FocusTarget();
-            }
-
             if (session.Game.SceneManager.CurrentScene is not T)
                 session.Game.SceneManager.Push(scene);
         }
@@ -66,18 +60,6 @@ namespace Remizione
             session.Game.SceneManager.Push(scene);
         }
 
-        // ShowDialogBox
-        public void ShowDialogBox(string text)
-        {
-            if (session.Game.SceneManager.CurrentScene is not DialogBoxScene)
-            {
-                session.Player?.StopMoving();
-                var scene = new DialogBoxScene();
-                session.Game.SceneManager.Push(scene);
-                scene.Show(text);
-            }
-        }
-
         // ShowEcho
         public void ShowEcho(string displayText)
         {
@@ -85,11 +67,22 @@ namespace Remizione
             echoScene.Show(displayText);
         }
 
+        // ShowInfo
+        public void ShowInfo(string text)
+        {
+            if (session.Game.SceneManager.CurrentScene is not InfoScene)
+            {
+                session.Game.SceneManager.PopUntil(session);
+                var scene = new InfoScene();
+                session.Game.SceneManager.Push(scene);
+                scene.Show(text);
+            }
+        }
+
         // ShowInventory
         public void ShowInventory()
         {
-            PushScene<InventoryScene>(inventoryScene);
-            Sound.Play(SoundNames.SackOpen);
+            session.Game.SceneManager.Push(inventoryScene);
         }
 
         // ShowItemInfo
@@ -97,14 +90,12 @@ namespace Remizione
         {
             itemInfoScene.Show(item);
             PushScene<ItemInfoScene>(itemInfoScene);
-            StopPlayer();
         }
 
         // ShowMiniMap
         public void ShowMiniMap()
         {
-            PushScene<MiniMapScene>(miniMapScene, true);
-            StopPlayer();
+            PushScene<MiniMapScene>(miniMapScene);
         }
 
         // ShowNarration

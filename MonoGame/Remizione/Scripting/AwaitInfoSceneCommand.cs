@@ -2,13 +2,13 @@
 
 namespace Remizione.Scripting
 {
-    // AwaitDialogBoxCommand
+    // AwaitInfoSceneCommand
     // Arguments: {"Text"} [#lid:Integer] [#literal]
     [ForceAwait]
-    internal sealed class AwaitDialogBoxCommand : LocalizableCommand
+    internal sealed class AwaitInfoSceneCommand : LocalizableCommand
     {
         // Constructor
-        public AwaitDialogBoxCommand(Script script, string source, StatementBody body)
+        public AwaitInfoSceneCommand(Script script, string source, StatementBody body)
             : base(script, source, body, 1, LiteralArg, LocalizationIdArg)
         {
             Parser.ParseQuotedString(this, 0);
@@ -20,7 +20,7 @@ namespace Remizione.Scripting
         protected override void OnExecute()
         {
             if (Session is GameSession session)
-                session.Overlays.ShowDialogBox(GetDisplayText());
+                session.Overlays.ShowInfo(GetDisplayText());
         }
 
         // TextClauseIndex
@@ -31,13 +31,13 @@ namespace Remizione.Scripting
         // GetTextEmitterName
         protected override string GetTextEmitterName()
         {
-            return "(DialogBox)";
+            return "(InfoScene)";
         }
 
         // IsAwaiting
         public override bool IsAwaiting()
         {
-            return Game.SceneManager.CurrentScene is DialogBoxScene;
+            return Game.SceneManager.CurrentScene is InfoScene;
         }
     }
 }

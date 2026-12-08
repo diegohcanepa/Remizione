@@ -45,7 +45,7 @@ namespace Remizione
             },
             MessageKind.OpenSack => new()
             {
-                DurationMs = 12000,
+                Duration = 12000,
                 BottomIcon = Atlases.UI.ArrowDownIcon
             },
             MessageKind.InventoryFull => new()
@@ -56,12 +56,12 @@ namespace Remizione
             MessageKind.StackFull => new()
             {
                 Color = Colors.Palette.Orange,
-                DurationMs = 5000
+                Duration = 5000
             },
             MessageKind.GloomComing => new()
             {
                 Color = Colors.Palette.Terra,
-                DurationMs = 8000
+                Duration = 8000
             },
             _ => UIMessageOptions.Default
         };
@@ -134,12 +134,6 @@ namespace Remizione
             IsVisible = false;
         }
 
-        // InventoryFull
-        public void InventoryFull()
-        {
-            Show(MessageKind.InventoryFull);
-        }
-
         // IsVisible
         public bool IsVisible { get; private set; }
 
@@ -166,7 +160,7 @@ namespace Remizione
             bottomIcon.RenderImage = options.BottomIcon;
             leftIcon.RenderImage = options.LeftIcon;
             topIcon.RenderImage = options.TopIcon;
-            fadeTween.StartDelay = options.DurationMs;
+            fadeTween.StartDelay = options.Duration;
             fadeTween.Start(TweenStyle.CubicIn, 1f, 0f, 200);
             scaleTween.Start(TweenStyle.CubicIn, scale * .8f, scale, 50);
             messageText.Tweens.ScaleTween = scaleTween;
@@ -181,14 +175,8 @@ namespace Remizione
             {
                 Color = color,
                 LeftIcon = item.Definition.Image,
-                DurationMs = 5000
+                Duration = 5000
             });
-        }
-
-        // StackFull
-        public void StackFull()
-        {
-            Show(MessageKind.StackFull);
         }
     }
 }

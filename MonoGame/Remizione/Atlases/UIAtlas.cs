@@ -28,7 +28,7 @@ namespace Remizione
             EchoBackground = this[nameof(EchoBackground)];
             FakeItem = this[nameof(FakeItem)];
             HeartIcon = this[nameof(HeartIcon)];
-            HeartMeterContainer = this[nameof(HeartMeterContainer)];
+            HeartMeter = this[nameof(HeartMeter)];
             InspectItem = this[nameof(InspectItem)];
             InteractionTarget = this[nameof(InteractionTarget)];
             InventoryItemSlots = CreateReadOnlyCollection("InventoryItemSlot", 1, 3);
@@ -46,6 +46,7 @@ namespace Remizione
             StatusLaceration = CreateReadOnlyCollection(nameof(StatusLaceration), 1, 3);
             StatusPutrefaction = CreateReadOnlyCollection(nameof(StatusPutrefaction), 1, 3);
             StoneIcon = this[nameof(StoneIcon)];
+            TransitionBackground = this[nameof(TransitionBackground)];
             UIButtonContainerEdge = this[nameof(UIButtonContainerEdge)];
             UIButtonContainerPattern = this[nameof(UIButtonContainerPattern)];
             WarningIcon = this[nameof(WarningIcon)];
@@ -101,8 +102,8 @@ namespace Remizione
         // HeartIcon
         public AtlasImage HeartIcon { get; }
 
-        // HeartMeterContainer
-        public AtlasImage HeartMeterContainer { get; }
+        // HeartMeter
+        public AtlasImage HeartMeter { get; }
 
         // InspectItem
         public AtlasImage InspectItem { get; }
@@ -154,6 +155,9 @@ namespace Remizione
 
         // StoneIcon
         public AtlasImage StoneIcon { get; }
+
+        // TransitionBackground
+        public AtlasImage TransitionBackground { get; }
 
         // UIButtonContainerEdge
         public AtlasImage UIButtonContainerEdge { get; }

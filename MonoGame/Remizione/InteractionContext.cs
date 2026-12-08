@@ -53,7 +53,7 @@ namespace Remizione
         public void ClearHandMode()
         {
             HeldItem = null;
-            UnarmedAttackMode = false;
+            InteractionMode = InteractionMode.Explore;
         }
 
         // HandMode
@@ -67,7 +67,7 @@ namespace Remizione
                 if (HeldItem != null)
                     return HandMode.Item;
 
-                if (UnarmedAttackMode)
+                if (InteractionMode == InteractionMode.Strike)
                     return HandMode.Unarmed;
 
                 return HandMode.None;
@@ -84,7 +84,26 @@ namespace Remizione
                 {
                     field = value;
                     if (field != null)
-                        UnarmedAttackMode = false;
+                        InteractionMode = InteractionMode.Explore;
+                }
+            }
+        }
+
+        // InteractionMode
+        public InteractionMode InteractionMode
+        {
+            get;
+            set
+            {
+                if (value != field)
+                {
+                    if (value == InteractionMode.Strike && (Session.Player?.HeldProp != null || Session.SoulMode))
+                        return;
+
+                    field = value;
+
+                    if (field == InteractionMode.Strike)
+                        HeldItem = null;
                 }
             }
         }
@@ -107,24 +126,5 @@ namespace Remizione
 
         // Target
         public GameThing? Target { get; private set; }
-
-        // UnarmedAttackMode
-        public bool UnarmedAttackMode
-        {
-            get;
-            set
-            {
-                if (value != field)
-                {
-                    if (value && (Session.Player?.HeldProp != null || Session.SoulMode))
-                        return;
-
-                    field = value;
-
-                    if (field)
-                        HeldItem = null;
-                }
-            }
-        }
     }
 }
