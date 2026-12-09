@@ -26,6 +26,10 @@ namespace Remizione
             persistentType.Track(nameof(Bonfire.RemainingTime));
             persistentType.Track(nameof(Bonfire.IsLit));
 
+            // CinearyUrn
+            persistentType = Track(typeof(CineraryUrn));
+            persistentType.Track(nameof(CineraryUrn.Ashes));
+
             // FigTree
             persistentType = Track(typeof(FigTree));
             persistentType.Track(nameof(FigTree.CustomState));

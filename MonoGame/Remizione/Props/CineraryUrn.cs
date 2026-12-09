@@ -2,6 +2,7 @@
 using Engendro;
 using Engendro.Audio;
 using Microsoft.Xna.Framework;
+using System;
 
 namespace Remizione
 {
@@ -10,7 +11,9 @@ namespace Remizione
     /// </summary>
     public class CineraryUrn : Prop
     {
+        private readonly TextSprite amountText;
         private Cycle lastKnownCycle = Cycle.Light;
+        private readonly FloatTween amountTextTween = new();
 
         // Constructor
         public CineraryUrn(GameSession session, string name)
@@ -24,17 +27,38 @@ namespace Remizione
             Hotspot = new("12,0;12,15;3,15;3,0");
             IsHittable = true;
             LabelKey = "Prop.CineraryUrn";
+            OverheadOrigin = new(7, -4);
             ShadowOffset = new(2, -3);
             ShadowSpotSize = 6;
+            Verb = Verb.Use;
 
             var anim = AddAnimation(nameof(Cycle.Light));
             anim.AddFrame(nameof(CineraryUrn) + anim.Name, 10000);
 
             anim = AddAnimation(nameof(Cycle.Dark));
             anim.AddFrame(nameof(CineraryUrn) + anim.Name, 10000);
+
+            this.amountText = new(Fonts.CommonOutline)
+            {
+                Color = Colors.Palette.Text,
+                PivotOrigin = RectanglePoint.Bottom,
+                Scale = ScaleInfo.Text.Small
+            };
         }
 
         #region Private members
+
+        // InvalidateAmount
+        private void InvalidateAmount()
+        {
+            amountText.Text = $"{Ashes} / {AshCost}";
+        }
+
+        // IsAmountVisible
+        private bool IsAmountVisible()
+        {
+            return !IsDead && (Session.InteractionContext.Target == this || amountText.Tweens.IsTweening || Session.OutcomeTarget == this || Session.InteractionData.Target == this);
+        }
 
         // Refresh
         private void Refresh()
@@ -52,18 +76,46 @@ namespace Remizione
                     PlaySound(SoundNames.VesselCover);
                 }
             }
-            IsEnabled = lastKnownCycle == Cycle.Dark;
+            IsOpen = lastKnownCycle == Cycle.Dark;
+        }
+
+        // TestFilled
+        private void TestFilled()
+        {
+            if (Ashes >= AshCost)
+            {
+                Die();
+                Target?.Reload();
+            }
         }
 
         #endregion
 
         #region Protected members
 
+        // OnDraw
+        protected override void OnDraw(GameTime gameTime)
+        {
+            base.OnDraw(gameTime);
+            if (IsAmountVisible())
+                amountText.Draw(gameTime);
+        }
+
         // OnLoad
         protected override void OnLoad()
         {
             base.OnLoad();
+            InvalidateAmount();
             Refresh();
+        }
+
+        // OnTransform
+        protected override void OnTransform(TransformChange change)
+        {
+            base.OnTransform(change);
+
+            if (change == TransformChange.Position)
+                amountText.Position = GetOverheadPosition(new(0, 3));
         }
 
         // OnUpdate
@@ -73,21 +125,47 @@ namespace Remizione
 
             if (lastKnownCycle != Session.CycleManager.CurrentCycle)
                 Refresh();
+
+            if (amountTextTween.IsRunning)
+            {
+                amountTextTween.Update(gameTime);
+                Ashes = (int)amountTextTween.CurrentValue;
+            }
+            else
+                TestFilled();
         }
 
         #endregion
 
-        // IsEnabled
+        // Ashes
         [ScriptProperty]
-        public bool IsEnabled { get; private set; }
-
-        // OfferAndShatter
-        [ScriptMethod]
-        public void OfferAndShatter()
+        public int Ashes
         {
-            Session.PlayerData.Ashes -= AshCost;
-            Die();
-            Target?.Reload();
+            get;
+            set
+            {
+                if (value != field)
+                {
+                    field = value;
+                    InvalidateAmount();
+                }
+            }
+        }
+
+        // IsOpen
+        [ScriptProperty]
+        public bool IsOpen { get; private set; }
+
+        // OfferAshes
+        [ScriptMethod]
+        public void OfferAshes()
+        {
+            if (Session.PlayerData.Ashes == 0)
+                return;
+
+            var amount = Math.Min(AshCost, Session.PlayerData.Ashes);
+            Session.PlayerData.Ashes -= amount;
+            amountTextTween.Start(TweenStyle.Linear, Ashes, Ashes + amount, 1500);
         }
 
         // Target
@@ -95,3 +173,4 @@ namespace Remizione
         public GameThing? Target { get; set; }
     }
 }
+

@@ -22,7 +22,7 @@ namespace Remizione
         private FloatTween? floatingTween;
         private readonly Polygon holePoly = new();
         private Vector2[] hotspotVerticesBuffer = [];
-        private static readonly Vector2 hurtShakeForce = new(1.5f, 0);
+        private static readonly Vector2 hurtShakeForce = new(1, 0);
         private Vector2Tween? hurtShakeTween;
         private FloatTween? hurtTween;
         private bool isCollisionDirty;
@@ -1284,8 +1284,7 @@ namespace Remizione
         // IsHPMeterVisible
         public virtual bool IsHPMeterVisible()
         {
-            if (IsPlayer || hpMeter == null || IsDead
-                )
+            if (IsPlayer || hpMeter == null || IsDead)
                 return false;
 
             if (HPMeterDisplayMode == HPMeterDisplayMode.DamageOnly)

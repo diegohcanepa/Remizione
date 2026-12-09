@@ -38,10 +38,10 @@ namespace Remizione
             // Value text
             this.valueText = new(Fonts.CommonOutline)
             {
-                Color = Colors.Palette.Terra,
+                Color = Colors.Palette.AmountText,
                 PivotOrigin = RectanglePoint.RightBottom,
                 Scale = ScaleInfo.Text.VeryLarge,
-                Position = icon.BoundingBox.GetPoint(RectanglePoint.LeftBottom, -1, 1)
+                Position = icon.BoundingBox.GetPoint(RectanglePoint.LeftBottom, -1, 0)
             };
 
             isInitializing = true;
@@ -79,16 +79,21 @@ namespace Remizione
 
             if (Session.PlayerData.Ashes != lastKnownValue || isInitializing)
             {
-                if (!isInitializing)
+                if (isInitializing)
+                {
+                    deltaScore = Session.PlayerData.Ashes;
+                    valueText.Text = deltaScore == 0 ? string.Empty : deltaScore.ToString(CultureInfo.InvariantCulture);
+                    isInitializing = false;
+                }
+                else
                 {
                     Animate();
-                    tween.Start(TweenStyle.Linear, lastKnownValue, Session.PlayerData.Ashes, duration);
+                    int startValue = tween.IsRunning ? deltaScore : lastKnownValue;
+                    tween.Start(TweenStyle.Linear, startValue, Session.PlayerData.Ashes, duration);
                     Sound.Play(SoundNames.AshGain);
                 }
 
                 lastKnownValue = Session.PlayerData.Ashes;
-                valueText.Text = lastKnownValue == 0 ? string.Empty : lastKnownValue.ToString(CultureInfo.InvariantCulture);
-                isInitializing = false;
             }
 
             icon.Update(gameTime);
@@ -104,8 +109,6 @@ namespace Remizione
 
             icon.Tweens.RotationTween = rotationTween;
             icon.Tweens.ScaleTween = scaleTween;
-
-            //Sound.Play(SoundNames.ItemAdd);
         }
     }
 }

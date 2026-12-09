@@ -3,6 +3,10 @@
   "data": [
     {
       "name": "CrossA",
+      "baseDropChance": 0.85,
+      "unlockMode": "DarkCycles",
+      "requiredDarkCycles": 1,
+      "requiresPlaceholder": false,
       "hp": 1,
       "lootPool": [
         {
@@ -31,7 +35,11 @@
       "lootPool": [
         {
           "item": "SulfurStone",
-          "weight": 10
+          "weight": 50
+        },
+        {
+          "item": "<Nothing>",
+          "weight": 200
         }
       ]    
     },
@@ -40,6 +48,7 @@
       "baseDropChance": 0.8,
       "unlockMode": "DarkCycles",
       "requiredDarkCycles": 1,
+      "layer": "Structure",
       "effects": [
         {
           "context": "Contact",
@@ -55,7 +64,15 @@
       "lootPool": [
         {
           "item": "Material",
-          "weight": 10
+          "weight": 30
+        },
+        {
+          "item": "SulfurStone",
+          "weight": 80
+        },
+        {
+          "item": "<Nothing>",
+          "weight": 200
         }
       ]    
     },

@@ -15,7 +15,7 @@ namespace Remizione
         private const float SelectionHysteresisDuration = 0.08f;
         private bool autoHide;
         private readonly Sprite background = new(Atlases.UI.QuickInventoryBackground) { Opacity = .6f, PivotOrigin = RectanglePoint.LeftBottom, Position = Screen.Area.GetPoint(RectanglePoint.LeftBottom) };
-        private readonly Sprite inspectItem = new(Atlases.UI.InspectItem) { PivotOrigin = RectanglePoint.Bottom, Position = Screen.HUDArea.GetPoint(RectanglePoint.LeftBottom, 2, -14), Scale = ScaleInfo.UIElement.Small };
+        private readonly Sprite inspectItem = new(Atlases.UI.InspectItem) { PivotOrigin = RectanglePoint.Bottom, Position = Screen.HUDArea.GetPoint(RectanglePoint.LeftBottom, 2, -14), Scale = ScaleInfo.UIElement.Medium };
         private readonly ItemContainer itemContainer;
         private readonly TextSprite itemEffect;
         private readonly TextSprite itemLabel;

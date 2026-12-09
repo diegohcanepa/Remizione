@@ -87,7 +87,7 @@
   <String Key="ItemPerishState.Stale">Stale</String>
   <String Key="ItemSelfUseAction.Consume">Consume</String>
   <String Key="ItemSelfUseAction.Light">Light</String>
-  <String Key="ItemSelfUseAction.RubAgainstGround">Rub against ground</String>
+  <String Key="ItemSelfUseAction.Rub">Rub</String>
   <String Key="ItemSelfUseAction.Use">Use</String>
   <String Key="ItemUsageState.New">New</String>
   <String Key="ItemUsageState.Used">Used</String>

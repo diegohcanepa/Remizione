@@ -30,8 +30,8 @@
     {
       "name": "Zabul",
       "baseDropChance": 0.3,
-      "ashReward": 2,
-      "maxPerRoom": 2,
+      "ashReward": 50,
+      "maxPerRoom": 4,
       "hp": 1,
       "unlockMode": "DarkCycles",
       "requiredDarkCycles": 1,

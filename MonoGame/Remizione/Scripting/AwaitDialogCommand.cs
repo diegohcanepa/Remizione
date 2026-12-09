@@ -4,13 +4,13 @@ using Engendro.Audio;
 namespace Remizione.Scripting
 {
     /// <summary>
-    /// AwaitDialogBlockCommand
+    /// AwaitDialogCommand
     /// </summary>
     [ForceAwait]
-    public sealed class AwaitDialogBlockCommand : AwaitableCommand
+    public sealed class AwaitDialogCommand : AwaitableCommand
     {
         // Constructor
-        internal AwaitDialogBlockCommand(Script script, string source, StatementBody body)
+        internal AwaitDialogCommand(Script script, string source, StatementBody body)
             : base(script, source, body, 0)
         {
         }

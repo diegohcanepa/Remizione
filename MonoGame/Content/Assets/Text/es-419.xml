@@ -76,7 +76,7 @@
   <String Key="Item.RusticAxe.Effect"></String>
   <String Key="Item.RusticAxe.Name">Hacha rústica</String>
   <String Key="Item.ServantCross.Name">Cruz del Siervo</String>
-  <String Key="Item.SulfurStone.Description">Un fragmento de piedra cristalizada que al entrar en contacto con el azufre desata una llama fría y cenicienta. También puede encederse por si sola al frotarla contra el suelo.</String>
+  <String Key="Item.SulfurStone.Description">Un fragmento de piedra cristalizada que al entrar en contacto con el azufre desata una llama fría y cenicienta. También puede brillar por si sola al frotarla contra el suelo.</String>
   <String Key="Item.SulfurStone.Effect">Enciende el azufre</String>
   <String Key="Item.SulfurStone.Name">Sulfurita</String>
   <String Key="Item.TrapdoorKey.Name">Llave de trampilla</String>
@@ -87,7 +87,7 @@
   <String Key="ItemPerishState.Stale">Pasado</String>
   <String Key="ItemSelfUseAction.Consume">Consumir</String>
   <String Key="ItemSelfUseAction.Light">Encender</String>
-  <String Key="ItemSelfUseAction.RubAgainstGround">Frotar contra el suelo</String>
+  <String Key="ItemSelfUseAction.Rub">Frotar</String>
   <String Key="ItemSelfUseAction.Use">Usar</String>
   <String Key="ItemUsageState.New">Nuevo</String>
   <String Key="ItemUsageState.Used">Usado</String>

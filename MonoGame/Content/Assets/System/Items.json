@@ -169,7 +169,7 @@
 		},
 		{
 			"name": "SulfurStone",
-			"selfUseAction": "RubAgainstGround",
+			"selfUseAction": "Rub",
 			"animationName": "PickUp",
 			"category": "Misc",
 			"actionKind": "Outcome",

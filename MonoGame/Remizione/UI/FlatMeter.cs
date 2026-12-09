@@ -87,7 +87,11 @@ namespace Remizione
             fore.X -= xOffset;
             diff.X -= xOffset;
 
-            amountText.Text = Value.ToString(CultureInfo.InvariantCulture);
+            if (ShowMaximumAmount)
+                amountText.Text = $"{Value}/{MaximumValue}";
+            else
+                amountText.Text = Value.ToString(CultureInfo.InvariantCulture);
+            
             amountText.Position = container.BoundingBox.GetPoint(RectanglePoint.Top, 0, .5f);
         }
 
@@ -191,7 +195,32 @@ namespace Remizione
         public float Ratio => Value / MaximumValue;
 
         // ShowAmount
-        public bool ShowAmount { get; set; }
+        public bool ShowAmount
+        {
+            get;
+            set
+            {
+                if (value != field)
+                {
+                    field = value;
+                    Invalidate();
+                }   
+            }
+        }
+
+        // ShowMaximumAmount
+        public bool ShowMaximumAmount
+        {
+            get;
+            set
+            {
+                if (value != field)
+                {
+                    field = value;
+                    Invalidate();
+                }
+            }
+        }
 
         // Value
         public float Value

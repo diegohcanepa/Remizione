@@ -18,6 +18,7 @@ namespace Remizione
             ApproachBehavior = ApproachBehavior.ClosestSide;
             Atlas = Atlases.Props;
             AttachedLightPosition = new(6, 9);
+            IsHittable = true;
 
             // Loot image
             this.lootImage = new(Atlas.FindImage($"{DeclaredName}Loot"))

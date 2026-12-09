@@ -116,7 +116,7 @@ namespace Remizione
     public enum ItemKind { Common, Key, Organic }
 
     // ItemSelfUseAction
-    public enum ItemSelfUseAction { None, Consume, Light, RubAgainstGround, Use }
+    public enum ItemSelfUseAction { None, Consume, Light, Rub, Use }
 
     // KnockbackIntensity
     public enum KnockbackIntensity { None, Low, Medium, High }

@@ -3,20 +3,22 @@
   "data": [
     {
       "name": "Threshold",
-      "minEnemies": 3,
-      "maxEnemies": 9,
-      "minGroundProps": 1,
+      "minActors": 3,
+      "maxActors": 9,
+      "minStructureProps": 2,
+      "maxStructureProps": 8,
+      "minGroundProps": 2,
       "maxGroundProps": 4,
       "placeholders": [
         {
           "allowTags": ["Pottery"],
           "position": "100,24",
-          "fillChance": 0.25
+          "fillChance": 0.75
         },
         {
           "allowTags": ["Pottery"],
           "position": "112,30",
-          "fillChance": 0.25
+          "fillChance": 0.75
         },
         {
           "allowTags": ["Pottery"],
@@ -31,7 +33,7 @@
         {
           "allowTags": ["Pottery"],
           "position": "260,85",
-          "fillChance": 0.5
+          "fillChance": 0.75
         }
       ]
     }

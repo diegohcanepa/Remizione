@@ -197,9 +197,10 @@ namespace Remizione
             AotTypeRegistry.Register("attach-light", typeof(AttachLightCommand), CodingContext.EntityDeclaration);
             AotTypeRegistry.Register("await-approach", typeof(AwaitApproachCommand));
             AotTypeRegistry.Register("await-credits", typeof(AwaitCreditsCommand));
-            AotTypeRegistry.Register("await-dialog-block", typeof(AwaitDialogBlockCommand));
+            AotTypeRegistry.Register("await-dialog", typeof(AwaitDialogCommand));
             AotTypeRegistry.Register("await-info-scene", typeof(AwaitInfoSceneCommand));
             AotTypeRegistry.Register("await-input", typeof(AwaitInputCommand));
+            AotTypeRegistry.Register("await-gloom", typeof(AwaitGloomCommand));
             AotTypeRegistry.Register("craft-item", typeof(CraftItemCommand));
             AotTypeRegistry.Register("create-dialog", typeof(CreateDialogCommand));
             AotTypeRegistry.Register("echo", typeof(EchoCommand));
@@ -697,6 +698,10 @@ namespace Remizione
 
         // CycleManager
         public CycleManager CycleManager { get; }
+
+        // CurrentCycle
+        [ScriptProperty]
+        public Cycle CurrentCycle => CycleManager.CurrentCycle;
 
         // DarkCycleCount
         [ScriptProperty]

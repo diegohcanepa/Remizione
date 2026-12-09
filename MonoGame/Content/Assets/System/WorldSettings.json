@@ -6,7 +6,7 @@
   "figCycleInterval": 3,
   "figTreeRewardInterval": 10,
   "lightCycleDuration": 200,
-  "lightCycleTransitionDuration": 3,
+  "lightCycleTransitionDuration": 10,
   "orbExpirationInterval": 15,
   "sulfurStoneDuration": 60
 }

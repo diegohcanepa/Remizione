@@ -87,6 +87,7 @@
     { "name": "StatusPoison" },
     { "name": "Thunder", "soundCount": 4 },
     { "name": "TrapdoorOpen" },
+    { "name": "TrunkImpact", "maxInstances": 4, "pitchVariance": 0.5 },
     { "name": "TrunkLocked" },
     { "name": "TrunkOpen" },
     { "name": "UIDialogBox" },

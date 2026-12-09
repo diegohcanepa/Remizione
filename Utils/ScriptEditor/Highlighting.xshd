@@ -96,6 +96,7 @@
 			<Word>await-dialog</Word>
 			<Word>await-enter-room</Word>
 			<Word>await-examine-item</Word>
+			<Word>await-gloom</Word>
 			<Word>await-info-scene</Word>
 			<Word>await-input</Word>
 			<Word>await-message</Word>
