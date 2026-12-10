@@ -1,9 +1,11 @@
-﻿namespace Remizione
+﻿using Engendro;
+
+namespace Remizione
 {
     /// <summary>
     /// BodyAnimatedState
     /// </summary>
-    public class BodyAnimatedState : BodyState
+    public class BodyAnimatedState : State<Actor>
     {
         private readonly string defaultAnimationName;
         private readonly bool autoPlayAnimation;

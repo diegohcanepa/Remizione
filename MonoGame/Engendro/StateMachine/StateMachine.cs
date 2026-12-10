@@ -44,6 +44,23 @@ namespace Engendro
             }
         }
 
+        // TransitionTo
+        private void TransitionTo(Type nextStateType)
+        {
+            // Verificamos si existe, si no, explotamos (fail fast)
+            if (states.TryGetValue(nextStateType, out var nextState))
+            {
+                CurrentState.Exit();
+                CurrentState = nextState;
+                CurrentState.Enter();
+                OnStateChanged();
+            }
+            else
+            {
+                throw new InvalidOperationException($"State {nextStateType.Name} not registered.");
+            }
+        }
+
         #endregion
 
         #region Protected members
@@ -62,32 +79,24 @@ namespace Engendro
         }
 
         // ChangeState
-        public void ChangeState<TNextState>(bool enforce = false)
+        public void ChangeState<TNextState>()
             where TNextState : State<TOwner>
         {
-            ChangeState(typeof(TNextState), enforce);
+            ChangeState(typeof(TNextState));
         }
 
         // ChangeState
-        public void ChangeState(Type nextStateType, bool enforce = false)
+        public void ChangeState(Type nextStateType)
         {
             EnsureStarted();
 
-            if (CurrentState.GetType() == nextStateType && !enforce)
+            if (CurrentState.GetType() == nextStateType)
                 return;
 
-            // Verificamos si existe, si no, explotamos (fail fast)
-            if (states.TryGetValue(nextStateType, out var nextState))
-            {
-                CurrentState.Exit();
-                CurrentState = nextState;
-                CurrentState.Enter();
-                OnStateChanged();
-            }
-            else
-            {
-                throw new InvalidOperationException($"State {nextStateType.Name} not registered.");
-            }
+            if (!CurrentState.CanExit(nextStateType))
+                return;
+
+            TransitionTo(nextStateType);
         }
 
         // CurrentState
@@ -118,6 +127,20 @@ namespace Engendro
         public State<TOwner>? FindState(Type stateType)
         {
             return states.TryGetValue(stateType, out var state) ? state : null;
+        }
+
+        // ForceState
+        public void ForceState<TNextState>()
+            where TNextState : State<TOwner>
+        {
+            ForceState(typeof(TNextState));
+        }
+
+        // ForceState
+        public void ForceState(Type nextStateType)
+        {
+            EnsureStarted();
+            TransitionTo(nextStateType);
         }
 
         // Owner

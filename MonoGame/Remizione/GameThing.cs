@@ -148,8 +148,8 @@ namespace Remizione
         // ApplySoftSeparation
         private void ApplySoftSeparation()
         {
-            // Si YO tengo Collider rígido o estoy en knockback, no aplico separación suave
-            if (IsDead || !Collider.IsEmpty || knockbackVelocity != Vector2.Zero || Room == null || CollisionSize == Vector2.Zero)
+            // Si YO tengo Collider rígido, ignoro separación suave o estoy en knockback, salgo
+            if (IgnoreSoftSeparation || IsDead || !Collider.IsEmpty || knockbackVelocity != Vector2.Zero || Room == null || CollisionSize == Vector2.Zero)
                 return;
 
             // Leemos la masa de esta entidad
@@ -160,8 +160,8 @@ namespace Remizione
                 if (Room.CulledThings[i] is not GameThing other || other == this)
                     continue;
 
-                // Solo nos separamos de cosas dinámicas sin Collider rígido
-                if (other.IsDead || !other.Collider.IsEmpty || other.knockbackVelocity != Vector2.Zero)
+                // Solo nos separamos de cosas dinámicas con cuerpo físico que participen en separación suave
+                if (other.IgnoreSoftSeparation || other.IsDead || !other.Collider.IsEmpty || other.knockbackVelocity != Vector2.Zero || other.CollisionSize == Vector2.Zero)
                     continue;
 
                 // Leemos la masa de la otra entidad
@@ -306,6 +306,9 @@ namespace Remizione
         private void ResolveStaticCollisions()
         {
             if (Room == null || !CollisionDetection)
+                return;
+
+            if (CollisionSize.X <= 0 || CollisionSize.Y <= 0)
                 return;
 
             float radiusX = CollisionSize.X * .5f;
@@ -473,12 +476,6 @@ namespace Remizione
         // OnCollision
         protected virtual void OnCollision(GameThing thing)
         {
-        }
-
-        // OnCollisioning
-        protected virtual void OnCollisioning(GameThing thing, out bool handled)
-        {
-            handled = false;
         }
 
         // OnCustomStateChanged
@@ -1237,6 +1234,10 @@ namespace Remizione
         // IgnoreKnockback
         [ScriptProperty]
         public bool IgnoreKnockback { get; set; }
+
+        // IgnoreSoftSeparation
+        [ScriptProperty]
+        public bool IgnoreSoftSeparation { get; set; }
 
         // IgnoreWalkArea
         [ScriptProperty]

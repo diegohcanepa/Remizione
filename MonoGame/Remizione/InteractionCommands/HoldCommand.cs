@@ -8,8 +8,7 @@
         // CanExecute
         public override bool CanExecute(InteractionData data, Actor player, GameThing target, Verb verb)
         {
-            var handMode = player.Session.InteractionContext.HandMode;
-            return handMode is HandMode.None or HandMode.Unarmed && verb == Verb.Lift;
+            return player.Session.InteractionContext.HandMode == HandMode.None;
         }
 
         // Execute

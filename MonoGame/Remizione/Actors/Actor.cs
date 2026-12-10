@@ -25,7 +25,7 @@ namespace Remizione
         private SpriteFrame? footstepLastUsedFrame;
         private Sprite? heldPropSprite;
         private const float InitialSpeedMultiplier = .15f;
-        private Vector2? lastKnownLiftPosition;
+        private Vector2? lastKnownHoldPosition;
         private readonly FloatTween moveVerticalTween = new();
         private readonly List<Vector2> pendingPathNodes = [];
         private List<AtlasImage>? remainsPieces;
@@ -377,12 +377,6 @@ namespace Remizione
             }
         }
 
-        // OnCollisioning
-        protected override void OnCollisioning(GameThing thing, out bool handled)
-        {
-            handled = thing.IsMoving;
-        }
-
         // OnDeath
         protected override void OnDeath()
         {
@@ -492,7 +486,7 @@ namespace Remizione
         // OnStartMoving
         protected override void OnStartMoving()
         {
-            lastKnownLiftPosition = null;
+            lastKnownHoldPosition = null;
 
             BodyMachine.ChangeState<BodyMoveState>();
 
@@ -756,7 +750,7 @@ namespace Remizione
                 var thrownObject = new FallingProp(this, HeldProp);
                 thrownObject.Fall();
                 HeldProp = null;
-                lastKnownLiftPosition = null;
+                lastKnownHoldPosition = null;
             }
             else
             {
@@ -775,15 +769,15 @@ namespace Remizione
 
             Room.Children.Add(HeldProp);
 
-            if (lastKnownLiftPosition == null)
+            if (lastKnownHoldPosition == null)
             {
                 HeldProp.Position = Position;
                 HeldProp.Y += HeldProp.RuntimeCollider.BoundingRectangleF.Height;
             }
             else
             {
-                HeldProp.Position = lastKnownLiftPosition.Value;
-                lastKnownLiftPosition = null;
+                HeldProp.Position = lastKnownHoldPosition.Value;
+                lastKnownHoldPosition = null;
             }
 
             HeldProp = null;
@@ -929,7 +923,7 @@ namespace Remizione
                     else
                     {
                         heldPropSprite?.RenderImage = null;
-                        Stand(true);
+                        Stand();
                     }
                 }
             }
@@ -947,7 +941,7 @@ namespace Remizione
 
             var state = BodyMachine.FindOrCreateState<BodyHoldState>();
             state.Target = prop;
-            lastKnownLiftPosition = prop.Position;
+            lastKnownHoldPosition = prop.Position;
             BodyMachine.ChangeState(state.GetType());
 
             if (IsPlayer)
@@ -1267,17 +1261,18 @@ namespace Remizione
         public Sound? SpeechSound { get; set; }
 
         // Stand
-        [ScriptMethod()]
         public void Stand()
         {
-            Stand(true);
+            BodyMachine.ChangeState<BodyStandState>();
         }
 
+        /*
         // Stand
         public void Stand(bool enforce = false)
         {
             BodyMachine.ChangeState<BodyStandState>(enforce);
         }
+        */
 
         // StartTalking
         public void StartTalking()

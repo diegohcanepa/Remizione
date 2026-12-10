@@ -1,4 +1,5 @@
 ﻿using Microsoft.Xna.Framework;
+using System;
 
 namespace Engendro
 {
@@ -12,6 +13,12 @@ namespace Engendro
 
         // Owner
         public TOwner Owner => Machine.Owner;
+
+        // CanExit
+        public virtual bool CanExit(Type nextStateType)
+        {
+            return true;
+        }
 
         // Enter
         public virtual void Enter()

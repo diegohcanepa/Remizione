@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with TexturePacker https://www.codeandweb.com/texturepacker -->
-<!-- $TexturePacker:SmartUpdate:ea0b9b26c96650a2015b041f3869f0fe:ed2b9b8bc4546914e96b1baad97582a2:8a2bcf6183f5f6907875966dbe68a151$ -->
+<!-- $TexturePacker:SmartUpdate:22b8a8266c61a2416e728d51e91c2cf1:dfe4fe9c51f4b78b1a0eb8e4d9ca6473:8a2bcf6183f5f6907875966dbe68a151$ -->
 <!--Format:
 n  => name of the sprite
 x  => sprite x pos in texture
@@ -20,81 +20,81 @@ verticesUV => points in sheet coordinate system (x0,y0,x1,y1,x2,y2, ...)
 triangles  => sprite triangulation, 3 vertex indices per triangle
 -->
 <TextureAtlas imagePath="UI.png" width="512" height="512">
-    <sprite n="AmberSap.png" x="486" y="225" w="14" h="14"/>
-    <sprite n="AppleOn.png" x="486" y="208" w="14" h="15"/>
+    <sprite n="AmberSap.png" x="486" y="215" w="14" h="14"/>
+    <sprite n="AppleOn.png" x="486" y="198" w="14" h="15"/>
     <sprite n="ArrowDownIcon.png" x="50" y="85" w="7" h="7"/>
-    <sprite n="BackButton.png" x="299" y="83" w="15" h="15"/>
-    <sprite n="BackButtonHot.png" x="316" y="83" w="15" h="15"/>
+    <sprite n="BackButton.png" x="288" y="83" w="15" h="15"/>
+    <sprite n="BackButtonHot.png" x="305" y="83" w="15" h="15"/>
     <sprite n="BonfireIcon.png" x="59" y="84" w="9" h="9"/>
     <sprite n="CheckMark.png" x="504" y="62" w="6" h="5"/>
     <sprite n="CineraryUrn.png" x="44" y="71" w="9" h="12"/>
-    <sprite n="CloseButton.png" x="486" y="174" w="15" h="15"/>
-    <sprite n="CloseButtonHot.png" x="486" y="191" w="15" h="15"/>
-    <sprite n="CobaltPebble.png" x="486" y="241" w="14" h="14"/>
+    <sprite n="CloseButton.png" x="322" y="83" w="15" h="15"/>
+    <sprite n="CloseButtonHot.png" x="486" y="181" w="15" h="15"/>
+    <sprite n="CobaltPebble.png" x="486" y="231" w="14" h="14"/>
     <sprite n="ConditionMeterUnit.png" x="479" y="82" w="1" h="2"/>
     <sprite n="CraftIcon.png" x="70" y="84" w="9" h="9"/>
     <sprite n="CreditsBar.png" x="2" y="2" w="480" h="67"/>
-    <sprite n="CrudeKey.png" x="2" y="297" w="14" h="14"/>
-    <sprite n="CycleDark.png" x="261" y="92" w="5" h="9"/>
+    <sprite n="CrudeKey.png" x="486" y="247" w="14" h="14"/>
+    <sprite n="CycleDark.png" x="250" y="92" w="5" h="9"/>
     <sprite n="CycleMeterMarker.png" x="479" y="86" w="1" h="1"/>
-    <sprite n="DialogArrowLarge.png" x="269" y="83" w="7" h="5"/>
+    <sprite n="DialogArrowLarge.png" x="500" y="162" w="7" h="5"/>
     <sprite n="DialogBlockContainer.png" x="244" y="104" w="240" h="53"/>
-    <sprite n="DialogBoxBorderB.png" x="333" y="98" w="4" h="4"/>
-    <sprite n="DialogBoxBorderL.png" x="339" y="98" w="4" h="4"/>
-    <sprite n="DialogBoxBorderLB.png" x="345" y="98" w="4" h="4"/>
-    <sprite n="DialogBoxBorderLT.png" x="351" y="98" w="4" h="4"/>
-    <sprite n="DialogBoxBorderR.png" x="357" y="98" w="4" h="4"/>
-    <sprite n="DialogBoxBorderRB.png" x="363" y="98" w="4" h="4"/>
-    <sprite n="DialogBoxBorderRT.png" x="369" y="98" w="4" h="4"/>
-    <sprite n="DialogBoxBorderT.png" x="375" y="98" w="4" h="4"/>
-    <sprite n="DialogBoxFillB.png" x="381" y="98" w="4" h="4"/>
-    <sprite n="DialogBoxFillL.png" x="387" y="98" w="4" h="4"/>
-    <sprite n="DialogBoxFillLB.png" x="393" y="98" w="4" h="4"/>
-    <sprite n="DialogBoxFillLT.png" x="399" y="98" w="4" h="4"/>
-    <sprite n="DialogBoxFillR.png" x="405" y="98" w="4" h="4"/>
-    <sprite n="DialogBoxFillRB.png" x="411" y="98" w="4" h="4"/>
-    <sprite n="DialogBoxFillRT.png" x="417" y="98" w="4" h="4"/>
-    <sprite n="DialogBoxFillT.png" x="423" y="98" w="4" h="4"/>
-    <sprite n="DialogOptionBullet.png" x="244" y="94" w="5" h="5"/>
-    <sprite n="DialogOrnament.png" x="333" y="92" w="102" h="4"/>
+    <sprite n="DialogBoxBorderB.png" x="244" y="94" w="4" h="4"/>
+    <sprite n="DialogBoxBorderL.png" x="443" y="92" w="4" h="4"/>
+    <sprite n="DialogBoxBorderLB.png" x="443" y="98" w="4" h="4"/>
+    <sprite n="DialogBoxBorderLT.png" x="449" y="92" w="4" h="4"/>
+    <sprite n="DialogBoxBorderR.png" x="449" y="98" w="4" h="4"/>
+    <sprite n="DialogBoxBorderRB.png" x="455" y="92" w="4" h="4"/>
+    <sprite n="DialogBoxBorderRT.png" x="455" y="98" w="4" h="4"/>
+    <sprite n="DialogBoxBorderT.png" x="461" y="92" w="4" h="4"/>
+    <sprite n="DialogBoxFillB.png" x="461" y="98" w="4" h="4"/>
+    <sprite n="DialogBoxFillL.png" x="467" y="92" w="4" h="4"/>
+    <sprite n="DialogBoxFillLB.png" x="467" y="98" w="4" h="4"/>
+    <sprite n="DialogBoxFillLT.png" x="473" y="97" w="4" h="4"/>
+    <sprite n="DialogBoxFillR.png" x="486" y="170" w="4" h="4"/>
+    <sprite n="DialogBoxFillRB.png" x="492" y="170" w="4" h="4"/>
+    <sprite n="DialogBoxFillRT.png" x="498" y="175" w="4" h="4"/>
+    <sprite n="DialogBoxFillT.png" x="504" y="175" w="4" h="4"/>
+    <sprite n="DialogOptionBullet.png" x="339" y="83" w="5" h="5"/>
+    <sprite n="DialogOrnament.png" x="339" y="96" w="102" h="4"/>
     <sprite n="EchoBackground.png" x="244" y="159" w="240" h="49"/>
-    <sprite n="EmptyBowl.png" x="2" y="313" w="14" h="14"/>
-    <sprite n="FakeItem.png" x="2" y="329" w="14" h="14"/>
-    <sprite n="Fig.png" x="2" y="345" w="14" h="14"/>
-    <sprite n="FulguriteCrystal.png" x="2" y="361" w="14" h="14"/>
-    <sprite n="GadlingKnuckle.png" x="2" y="377" w="14" h="14"/>
+    <sprite n="EmptyBowl.png" x="2" y="297" w="14" h="14"/>
+    <sprite n="FakeItem.png" x="2" y="313" w="14" h="14"/>
+    <sprite n="Fig.png" x="2" y="329" w="14" h="14"/>
+    <sprite n="FulguriteCrystal.png" x="2" y="345" w="14" h="14"/>
+    <sprite n="GadlingKnuckle.png" x="2" y="361" w="14" h="14"/>
     <sprite n="HeartIcon.png" x="191" y="83" w="9" h="10"/>
-    <sprite n="HeartMeter.png" x="202" y="83" w="9" h="10"/>
+    <sprite n="HeartMeter.png" x="191" y="83" w="9" h="10"/>
     <sprite n="InspectItem.png" x="55" y="71" w="17" h="11"/>
-    <sprite n="InteractionTarget.png" x="500" y="162" w="5" h="4"/>
+    <sprite n="InteractionTarget.png" x="339" y="90" w="5" h="4"/>
     <sprite n="InventoryItemSlot1.png" x="484" y="66" w="17" h="17"/>
     <sprite n="InventoryItemSlot2.png" x="482" y="85" w="17" h="17"/>
-    <sprite n="InventoryItemSlot3.png" x="280" y="83" w="17" h="17"/>
-    <sprite n="IronKey.png" x="2" y="393" w="14" h="14"/>
+    <sprite n="InventoryItemSlot3.png" x="269" y="83" w="17" h="17"/>
+    <sprite n="IronKey.png" x="2" y="377" w="14" h="14"/>
     <sprite n="ItemPerishState1.png" x="81" y="84" w="9" h="9"/>
     <sprite n="ItemPerishState2.png" x="92" y="84" w="9" h="9"/>
     <sprite n="ItemPerishState3.png" x="103" y="84" w="9" h="9"/>
-    <sprite n="KeyboardD.png" x="2" y="409" w="14" h="14"/>
+    <sprite n="KeyboardD.png" x="2" y="393" w="14" h="14"/>
     <sprite n="KeyboardDelete.png" x="484" y="2" w="19" h="14"/>
-    <sprite n="KeyboardE.png" x="2" y="425" w="14" h="14"/>
+    <sprite n="KeyboardE.png" x="2" y="409" w="14" h="14"/>
     <sprite n="KeyboardEscape.png" x="484" y="18" w="19" h="14"/>
     <sprite n="KeyboardGadgetsSlot.png" x="2" y="71" w="12" h="12"/>
-    <sprite n="KeyboardI.png" x="2" y="441" w="14" h="14"/>
+    <sprite n="KeyboardI.png" x="2" y="425" w="14" h="14"/>
     <sprite n="KeyboardJunkSlot.png" x="16" y="71" w="12" h="12"/>
     <sprite n="KeyboardNextTab.png" x="484" y="34" w="18" h="14"/>
     <sprite n="KeyboardPreviousTab.png" x="484" y="50" w="18" h="14"/>
-    <sprite n="KeyboardS.png" x="2" y="457" w="14" h="14"/>
+    <sprite n="KeyboardS.png" x="2" y="441" w="14" h="14"/>
     <sprite n="KeyboardSackSlot.png" x="30" y="71" w="12" h="12"/>
-    <sprite n="KeyboardX.png" x="2" y="473" w="14" h="14"/>
-    <sprite n="KeyboardZ.png" x="2" y="489" w="14" h="14"/>
-    <sprite n="LacerationIcon.png" x="213" y="83" w="9" h="10"/>
-    <sprite n="Loquat.png" x="18" y="297" w="14" h="14"/>
-    <sprite n="Material.png" x="18" y="313" w="14" h="14"/>
+    <sprite n="KeyboardX.png" x="2" y="457" w="14" h="14"/>
+    <sprite n="KeyboardZ.png" x="2" y="473" w="14" h="14"/>
+    <sprite n="LacerationIcon.png" x="202" y="83" w="9" h="10"/>
+    <sprite n="Loquat.png" x="2" y="489" w="14" h="14"/>
+    <sprite n="Material.png" x="18" y="297" w="14" h="14"/>
     <sprite n="MessageContainer.png" x="177" y="71" w="168" h="10"/>
     <sprite n="MiniMapMarker.png" x="479" y="89" w="1" h="1"/>
     <sprite n="MouseCursorArrowIcon.png" x="114" y="85" w="7" h="7"/>
     <sprite n="MouseCursorCrossIcon.png" x="166" y="71" w="9" h="11"/>
-    <sprite n="MouseCursorDisabledIcon.png" x="251" y="83" w="7" h="7"/>
+    <sprite n="MouseCursorDisabledIcon.png" x="250" y="83" w="7" h="7"/>
     <sprite n="MouseCursorDownIcon.png" x="501" y="95" w="9" h="6"/>
     <sprite n="MouseCursorEyeIcon.png" x="123" y="84" w="9" h="9"/>
     <sprite n="MouseCursorHandIcon.png" x="134" y="84" w="9" h="9"/>
@@ -107,44 +107,44 @@ triangles  => sprite triangulation, 3 vertex indices per triangle
     <sprite n="MouseCursorTargetOffIcon.png" x="156" y="84" w="9" h="9"/>
     <sprite n="MouseCursorTargetOnIcon.png" x="167" y="84" w="9" h="9"/>
     <sprite n="MouseCursorUpIcon.png" x="501" y="103" w="9" h="6"/>
-    <sprite n="MouseCursorWaitIcon.png" x="224" y="83" w="7" h="10"/>
+    <sprite n="MouseCursorWaitIcon.png" x="213" y="83" w="7" h="10"/>
     <sprite n="MouseLeftButtonIcon.png" x="503" y="69" w="7" h="11"/>
     <sprite n="MouseRightButtonIcon.png" x="503" y="82" w="7" h="11"/>
     <sprite n="Pixel.png" x="479" y="89" w="1" h="1"/>
-    <sprite n="PointingHand.png" x="260" y="83" w="7" h="6"/>
+    <sprite n="PointingHand.png" x="259" y="83" w="7" h="6"/>
     <sprite n="ProhibitionIcon.png" x="32" y="85" w="7" h="8"/>
-    <sprite n="Punch.png" x="2" y="377" w="14" h="14"/>
+    <sprite n="Punch.png" x="2" y="361" w="14" h="14"/>
     <sprite n="PutrefactionIcon.png" x="74" y="71" w="12" h="11"/>
-    <sprite n="PyritePebble.png" x="18" y="329" w="14" h="14"/>
+    <sprite n="PyritePebble.png" x="18" y="313" w="14" h="14"/>
     <sprite n="QuickInventoryBackground.png" x="244" y="210" w="240" h="43"/>
     <sprite n="RemoveIcon.png" x="41" y="85" w="7" h="8"/>
     <sprite n="RunModifierDarknessIcon.png" x="101" y="71" w="11" h="11"/>
     <sprite n="RunModifierToxicIcon.png" x="114" y="71" w="11" h="11"/>
-    <sprite n="RusticAxe.png" x="18" y="345" w="14" h="14"/>
+    <sprite n="RusticAxe.png" x="18" y="329" w="14" h="14"/>
     <sprite n="Sack.png" x="178" y="83" w="11" h="10"/>
     <sprite n="SavingIcon.png" x="13" y="85" w="8" h="8"/>
     <sprite n="Scroll.png" x="347" y="71" w="130" h="19"/>
-    <sprite n="SpeechTextArrow.png" x="500" y="168" w="5" h="4"/>
-    <sprite n="SpeechTextPipe.png" x="429" y="98" w="5" h="3"/>
+    <sprite n="SpeechTextArrow.png" x="500" y="169" w="5" h="4"/>
+    <sprite n="SpeechTextPipe.png" x="473" y="92" w="5" h="3"/>
     <sprite n="StatusLaceration1.png" x="500" y="111" w="10" h="15"/>
     <sprite n="StatusLaceration2.png" x="500" y="128" w="10" h="15"/>
     <sprite n="StatusLaceration3.png" x="500" y="145" w="10" h="15"/>
     <sprite n="StatusPutrefaction1.png" x="486" y="104" w="12" h="15"/>
     <sprite n="StatusPutrefaction2.png" x="486" y="121" w="12" h="15"/>
     <sprite n="StatusPutrefaction3.png" x="486" y="138" w="12" h="15"/>
-    <sprite n="StoneIcon.png" x="240" y="83" w="9" h="9"/>
-    <sprite n="SulfurStone.png" x="18" y="361" w="14" h="14"/>
+    <sprite n="StoneIcon.png" x="229" y="83" w="9" h="9"/>
+    <sprite n="SulfurStone.png" x="18" y="345" w="14" h="14"/>
     <sprite n="TipBalloon.png" x="486" y="155" w="12" h="13"/>
     <sprite n="TraitLockpickingIcon.png" x="127" y="71" w="11" h="11"/>
     <sprite n="TraitLuckIcon.png" x="140" y="71" w="11" h="11"/>
     <sprite n="TransitionBackground.png" x="2" y="95" w="240" h="200"/>
-    <sprite n="UIButtonContainerEdge.png" x="268" y="92" w="4" h="9"/>
+    <sprite n="UIButtonContainerEdge.png" x="257" y="92" w="4" h="9"/>
     <sprite n="UIButtonContainerPattern.png" x="479" y="71" w="2" h="9"/>
     <sprite n="UIControlContainerEdgeLeftLarge.png" x="505" y="2" w="5" h="11"/>
     <sprite n="UIControlContainerEdgeLeftSmall.png" x="505" y="28" w="5" h="10"/>
     <sprite n="UIControlContainerEdgeRightLarge.png" x="505" y="15" w="5" h="11"/>
-    <sprite n="UIControlContainerEdgeRightSmall.png" x="233" y="83" w="5" h="10"/>
-    <sprite n="WarningIcon.png" x="274" y="92" w="4" h="9"/>
-    <sprite n="WoodIcon.png" x="251" y="92" w="8" h="9"/>
+    <sprite n="UIControlContainerEdgeRightSmall.png" x="222" y="83" w="5" h="10"/>
+    <sprite n="WarningIcon.png" x="263" y="92" w="4" h="9"/>
+    <sprite n="WoodIcon.png" x="240" y="83" w="8" h="9"/>
     <sprite n="WorldIcon.png" x="153" y="71" w="11" h="11"/>
 </TextureAtlas>

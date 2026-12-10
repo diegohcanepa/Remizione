@@ -1,4 +1,6 @@
-﻿namespace Remizione
+﻿using System;
+
+namespace Remizione
 {
     /// <summary>
     /// BodyDeathState
@@ -9,6 +11,12 @@
         public BodyDeathState()
             : base(AnimationNames.Death, false)
         {
+        }
+
+        // CanExit
+        public override bool CanExit(Type nextStateType)
+        {
+            return false;
         }
 
         /*

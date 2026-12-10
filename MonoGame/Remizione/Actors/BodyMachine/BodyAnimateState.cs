@@ -1,11 +1,12 @@
-﻿using Microsoft.Xna.Framework;
+﻿using Engendro;
+using Microsoft.Xna.Framework;
 
 namespace Remizione
 {
     /// <summary>
     /// BodyAnimateState
     /// </summary>
-    public sealed class BodyAnimateState : BodyState
+    public sealed class BodyAnimateState : State<Actor>
     {
         // Constructor
         public BodyAnimateState()
