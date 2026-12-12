@@ -133,7 +133,7 @@ namespace Remizione
 
             if (Sprite.Animations.Contains(ActorStateNames.Hurt))
             {
-                Stand();
+                //?Stand();
                 var state = BodyMachine.FindOrCreateState<BodyHurtState>();
                 BodyMachine.ChangeState(state.GetType());
             }
@@ -918,13 +918,13 @@ namespace Remizione
                         heldPropSprite ??= new Sprite() { PivotOrigin = RectanglePoint.Bottom };
                         heldPropSprite.RenderImage = Atlases.Environment.FindImage(field.GetHeldPropImageName());
                         field.Unparent();
-                        Stand();
                     }
                     else
                     {
                         heldPropSprite?.RenderImage = null;
-                        Stand();
                     }
+
+                    Stand();
                 }
             }
         }

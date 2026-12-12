@@ -20,14 +20,6 @@
       "baseDropChance": 0.5,
       "unlockMode": "DarkCycles",
       "requiredDarkCycles": 1,
-      "effects": [
-        {
-          "context": "Contact",
-          "effectType": "Damage",
-          "amount": "6",
-          "knockbackIntensity": "None"
-        }
-      ],
       "hp": 1,
       "tags": [
         "Pottery"
@@ -49,14 +41,6 @@
       "unlockMode": "DarkCycles",
       "requiredDarkCycles": 1,
       "layer": "Structure",
-      "effects": [
-        {
-          "context": "Contact",
-          "effectType": "Damage",
-          "amount": "6",
-          "knockbackIntensity": "None"
-        }
-      ],
       "hp": 2,
       "tags": [
         "Pottery"

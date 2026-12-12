@@ -55,7 +55,7 @@ namespace Remizione
             this.Game = game;
             this.Environment = new RoomEnvironment(this);
             this.InteractionContext = new(this);
-            this.InteractionData = new();
+            this.InteractionData = new(this);
             this.PlayerData = new(this);
             this.HUD = new(this);
             this.Overlays = new(this);
@@ -564,7 +564,7 @@ namespace Remizione
                 {
                     if (Player.HeldProp == null)
                     {
-                        if (InventoryEnabled && InputManager.DefaultPlayer.Mouse.VirtualPosition.Y > 130)
+                        if (InventoryEnabled && InputManager.DefaultPlayer.Mouse.VirtualPosition.Y > 133)
                         {
                             InteractionContext.HeldItem = null;
                             Overlays.ShowInventory();

@@ -130,7 +130,7 @@ namespace Remizione
 
             float screenWidth = Screen.NativeWidth;
             int slotCount = itemContainer.Count;
-            float spacing = 2;
+            float spacing = 1;
             float slotSize = slots[0].BoundingBox.Width;
 
             float rowWidth = (slotCount * slotSize) + ((slotCount - 1) * spacing);

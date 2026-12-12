@@ -4,8 +4,8 @@
     {
       "name": "EnviousEye",
       "baseDropChance": 0.3,
-      "ashReward": 5,
-      "hp": 2,
+      "ashReward": 20,
+      "hp": 4,
       "unlockMode": "DarkCycles",
       "requiredDarkCycles": 1,
       "effects": [
@@ -30,7 +30,7 @@
     {
       "name": "Zabul",
       "baseDropChance": 0.3,
-      "ashReward": 50,
+      "ashReward": 8,
       "maxPerRoom": 4,
       "hp": 1,
       "unlockMode": "DarkCycles",
