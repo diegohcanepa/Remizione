@@ -32,7 +32,7 @@ namespace Remizione
             this.Definition = GameData.Rooms.Get(name);
             this.LightingSystem = true;
             this.UnloadMode = UnloadMode.Manual;
-            this.Zoom = 1.2f;
+            //this.Zoom = 1.2f;
         }
 
         #endregion

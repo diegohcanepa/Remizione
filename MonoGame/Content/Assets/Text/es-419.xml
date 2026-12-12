@@ -61,6 +61,8 @@
   <String Key="Item.IronKey.Name">Llave de hierro</String>
   <String Key="Item.Lift.Description">Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</String>
   <String Key="Item.Lift.Name">Alzar</String>
+  <String Key="Item.Loquat.Description">Níspero silvestre de cáscara rugosa y semillas grandes. Un sustento amargo que remienda levemente la carnadura.</String>
+  <String Key="Item.Loquat.Effect" />
   <String Key="Item.Loquat.Name">Níspero</String>
   <String Key="Item.Material.Description">Acumulación de restos inertes de piedra, vegetal y hueso. Debe llevarse al descanso de la fogata para labrarse en herramientas y útiles de supervivencia.</String>
   <String Key="Item.Material.Effect">Construye un item</String>
@@ -275,7 +277,7 @@ Bla bla bla</String>
   <String Key="Prop.CrucifiedMan">Hombre crucificado</String>
   <String Key="Prop.Door">Puerta</String>
   <String Key="Prop.FigTree">Higuera</String>
-  <String Key="Prop.Fleshiness">Carnadura</String>
+  <String Key="Prop.Flesh">Carnadura</String>
   <String Key="Prop.Gravestone">Lápida</String>
   <String Key="Prop.Lever">Palanca</String>
   <String Key="Prop.PetrifiedTree">Árbol petrificado</String>

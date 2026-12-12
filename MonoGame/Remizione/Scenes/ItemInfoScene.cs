@@ -244,6 +244,7 @@ namespace Remizione
         {
             this.item = item;
 
+            item.Definition.Discovered = true;
             nameText.Color = item.Definition.LabelColor;
             nameText.Text = item.Definition.Label;
             effectText.Text = item.Definition.EffectDescription;

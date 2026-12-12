@@ -1,4 +1,5 @@
 ﻿using Adberration.Scripting;
+using Engendro.Audio;
 using Microsoft.Xna.Framework;
 using System;
 
@@ -48,7 +49,14 @@ namespace Remizione.Scripting
             if (session.PlayerData.Inventory.Add(target.ItemReward, collectAmount) is Item item)
             {
                 var startPos = ((target.Position - Session.Camera.Position) * Session.Camera.Zoom) + (new Vector2(240, 135) * 0.5f);
-                session.HUD.InventoryMeter.AnimateAddItem(item, startPos);
+
+                if (item.Definition.Discovered)
+                    session.HUD.InventoryMeter.AnimateAddItem(item, startPos);
+                else
+                {
+                    session.Overlays.ShowItemInfo(item);
+                    Sound.Play(SoundNames.UIDiscovery);
+                }
             }
 
             if (session.Player != null)

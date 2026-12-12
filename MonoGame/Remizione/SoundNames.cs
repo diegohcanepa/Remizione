@@ -51,6 +51,7 @@
         internal const string TrunkLocked = nameof(TrunkLocked);
         internal const string TrunkOpen = nameof(TrunkOpen);
         internal const string UIDialogBox = nameof(UIDialogBox);
+        internal const string UIDiscovery = nameof(UIDiscovery);
         internal const string UIEcho = nameof(UIEcho);
         internal const string UIMessageAlert = nameof(UIMessageAlert);
         internal const string UISelect = nameof(UISelect);

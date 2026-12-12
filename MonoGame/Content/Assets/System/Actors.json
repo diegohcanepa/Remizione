@@ -5,7 +5,7 @@
       "name": "EnviousEye",
       "baseDropChance": 0.3,
       "ashReward": 20,
-      "hp": 4,
+      "hp": 3,
       "unlockMode": "DarkCycles",
       "requiredDarkCycles": 1,
       "effects": [

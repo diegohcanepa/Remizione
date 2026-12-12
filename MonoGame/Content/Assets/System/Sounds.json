@@ -4,7 +4,8 @@
     { "name": "Purgatory" }
   ],
   "Music": [
-    { "name": "Main", "volume": 0.7 },
+    { "name": "Gloom1", "volume": 0.7, "tags": "Gloom" },
+    { "name": "Main", "volume": 0.7, "tags": "Light" },
     { "name": "Shadow", "volume": 0.7 }
   ],
   "FX": [
@@ -40,7 +41,7 @@
     { "name": "Error", "pitchVariance": 0.5 },
     { "name": "FenceOpen" },
     { "name": "FleshImpact", "soundCount": 2 },
-    { "name": "Fleshiness" },
+    { "name": "Flesh" },
     { "name": "FootstepGrass", "soundCount": 2, "volume": 0.7, "maxInstances": 10, "pitchVariance": 0.5 },
     { "name": "FootstepWater", "soundCount": 6, "volume": 0.9 },
     { "name": "GateOpen" },
@@ -90,9 +91,10 @@
     { "name": "TrunkImpact", "maxInstances": 4, "pitchVariance": 0.5 },
     { "name": "TrunkLocked" },
     { "name": "TrunkOpen" },
-    { "name": "UIDialogBox" },
-    { "name": "UIEcho", "maxInstances": 4 },
-    { "name": "UIHeartActivation" },
+    { "name": "UIDialogBox", "scope": "Global" },
+    { "name": "UIDiscovery", "scope": "Global" },
+    { "name": "UIEcho", "maxInstances": 4, "scope": "Global" },
+    { "name": "UIHeartActivation", "scope": "Global" },
     { "name": "UIMessageAlert", "scope": "Global" },
     { "name": "UISelect", "scope": "Global" },
     { "name": "VesselCover" },

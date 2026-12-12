@@ -158,10 +158,12 @@ namespace Remizione
                     AwaitRoutine(RoutineNames.InfoSceneForGloom);
                 else
                     HUD.Message.Show(MessageKind.GloomComing);
+
+                AudioManager.Music.PlayTag("Gloom", 5000);
             }
             else if (Room?.Children.Contains<Bonfire>() == true)
             {
-                Save();
+                AudioManager.Music.PlayTag("Light", 5000);
             }
         }
 
@@ -174,7 +176,7 @@ namespace Remizione
             AotTypeRegistry.Register(typeof(Creature));
             AotTypeRegistry.Register(typeof(CreditsRoom));
             AotTypeRegistry.Register(typeof(FigTree));
-            AotTypeRegistry.Register(typeof(Fleshiness));
+            AotTypeRegistry.Register(typeof(Flesh));
             AotTypeRegistry.Register(typeof(GameRoom));
             AotTypeRegistry.Register(typeof(GroundTorch));
             AotTypeRegistry.Register(typeof(Orb));
@@ -378,6 +380,17 @@ namespace Remizione
             // AshesEnabled
             if (sessionNode.Attributes[nameof(AshesEnabled)]?.Value is string ashesEnabledValue)
                 AshesEnabled = XmlConvert.ToBoolean(ashesEnabledValue);
+
+            // DiscoveredItems
+            if (sessionNode.Attributes["DiscoveredItems"]?.Value is string discoveredItemsValue)
+            {
+                var names = discoveredItemsValue.Split(',', StringSplitOptions.RemoveEmptyEntries);
+                foreach (var name in names)
+                {
+                    if (GameData.Items.Find(name) is { } itemDefinition)
+                        itemDefinition.Discovered = true;
+                }
+            }
 
             // Inventory
             if (sessionNode.Attributes[nameof(PlayerData.Inventory)]?.Value is string inventoryValue)
@@ -604,6 +617,15 @@ namespace Remizione
 
             // DarkCycleCount
             output.WriteAttributeString(nameof(DarkCycleCount), XmlConvert.ToString(DarkCycleCount));
+
+            // DiscoveredItems
+            var discoveredItems = new List<string>();
+            foreach (var itemDefinition in GameData.Items)
+            {
+                if (itemDefinition.Discovered)
+                    discoveredItems.Add(itemDefinition.Name);
+            }
+            output.WriteAttributeString("DiscoveredItems", string.Join(",", discoveredItems));
 
             // Inventory
             output.WriteAttributeString(nameof(PlayerData.Inventory), PlayerData.Inventory.Serialize());

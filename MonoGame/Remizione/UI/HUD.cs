@@ -44,7 +44,7 @@ namespace Remizione
         {
             Game.SpriteBatch.Begin(Game.Camera);
 
-            if (!Session.AshesEnabled)
+            if (!Session.AshesEnabled && Session.IsCurrentScene)
                 modeTip.Draw(gameTime);
 
             if (Session.DisplayHPMeter)

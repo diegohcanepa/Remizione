@@ -1,14 +1,11 @@
 // =========================================================================
 // BlackAndWhiteWithExclusions.fx
-// Shader de B&W con exclusión de sangre y verdes amarillentos
 // =========================================================================
 
 sampler TextureSampler : register(s0);
 
-// 1.0 = B&W completo | 0.0 = Color original de la escena
 float intensity = 1.0;
 
-// Convierte un color a escala de grises
 float4 BlackAndWhite(float4 color, float bwIntensity)
 {
     float grey = dot(color.rgb, float3(0.299, 0.587, 0.114));
@@ -25,22 +22,17 @@ float4 PixelShaderFunction(float4 pos : SV_POSITION, float4 color : COLOR0, floa
                    (texColor.r > texColor.b * 2.5) &&
                    (texColor.r >= 0.10 && texColor.r <= 0.45);
 
-    // 2. Detección de verde amarillento (Yellow-Green)
-    // - El canal G es el más alto (o muy cercano al R).
-    // - El canal R tiene al menos el 50% de la fuerza de G (aporta la componente amarilla).
-    // - El canal B es significativamente más bajo que G (evita cianes o blancos).
-    bool isYellowGreen = (texColor.g > 0.15) &&
-                         (texColor.g >= texColor.r * 0.8) &&
-                         (texColor.r >= texColor.g * 0.4) &&
-                         (texColor.g > texColor.b * 1.8);
+    // 2. Detección de orbe celeste (RGB base ~ 0.31, 0.64, 0.72)
+    bool isOrbCyan = (texColor.b > 0.15) &&
+                     (texColor.b > texColor.r * 1.45) &&
+                     (texColor.g > texColor.r * 1.30) &&
+                     (texColor.b >= texColor.g * 0.90);
 
-    // Si es un pixel de sangre o verde amarillento, se preserva su color
-    if (isBlood || isYellowGreen)
+    if (isBlood || isOrbCyan)
     {
         return texColor;
     }
 
-    // Aplica el efecto Blanco y Negro
     float bwIntensity = saturate(intensity);
     return BlackAndWhite(texColor, bwIntensity);
 }

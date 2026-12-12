@@ -198,11 +198,12 @@ namespace Remizione
             var imageName = string.Empty;
 
             // Guts
-            if (RemainsKind is RemainsKind.Guts or RemainsKind.ToxicGuts)
+            if (RemainsKind is RemainsKind.Guts or RemainsKind.ToxicGuts or RemainsKind.Tar)
             {
                 var stains = RemainsKind switch
                 {
                     RemainsKind.Guts => Atlases.Environment.GutStains,
+                    RemainsKind.Tar => Atlases.Environment.TarStains,
                     RemainsKind.ToxicGuts => Atlases.Environment.ToxicGutStains,
                     _ => throw new NotImplementedException(),
                 };
@@ -210,6 +211,7 @@ namespace Remizione
                 var guts = RemainsKind switch
                 {
                     RemainsKind.Guts => Atlases.Environment.Guts,
+                    RemainsKind.Tar => Atlases.Environment.Tar,
                     RemainsKind.ToxicGuts => Atlases.Environment.ToxicGuts,
                     _ => throw new NotImplementedException(),
                 };

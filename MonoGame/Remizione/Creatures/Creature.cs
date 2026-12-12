@@ -10,6 +10,7 @@
             : base(session, name)
         {
             Faction = Faction.Creature;
+            RemainsKind = RemainsKind.Tar;
             Verb = Verb.NoInteraction;
         }
     }

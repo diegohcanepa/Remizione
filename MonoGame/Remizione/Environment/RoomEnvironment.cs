@@ -23,7 +23,7 @@ namespace Remizione
         public RoomEnvironment(GameSession session)
         {
             this.session = session;
-            this.ashEmitter = new DustEmitter(session.Camera, 6, 1000, 35);
+            this.ashEmitter = new DustEmitter(session.Camera, 16, 500, 50);
             ashEmitter.Activate();
 
             lightMask = new()
@@ -31,7 +31,7 @@ namespace Remizione
                 Color = new Color(235, 170, 170),
                 RenderImage = Atlases.Environment.DefaultLight,
                 PivotOrigin = RectanglePoint.Center,
-                Scale = new(20, 10)
+                Scale = new(23, 12)
             };
         }
 

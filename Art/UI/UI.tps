@@ -260,9 +260,9 @@
             <key type="filename">Items-assets/Fig.png</key>
             <key type="filename">Items-assets/FulguriteCrystal.png</key>
             <key type="filename">Items-assets/GadlingKnuckle.png</key>
-            <key type="filename">Items-assets/IronKey.png</key>
             <key type="filename">Items-assets/Loquat.png</key>
             <key type="filename">Items-assets/Material.png</key>
+            <key type="filename">Items-assets/Punch.png</key>
             <key type="filename">Items-assets/PyritePebble.png</key>
             <key type="filename">Items-assets/RusticAxe.png</key>
             <key type="filename">Items-assets/SulfurStone.png</key>
@@ -284,7 +284,7 @@
                 <key>scale9FromFile</key>
                 <false/>
             </struct>
-            <key type="filename">Items-assets/Punch.png</key>
+            <key type="filename">Items-assets/IronKey.png</key>
             <struct type="IndividualSpriteSettings">
                 <key>pivotPoint</key>
                 <point_f>0.5,0.5</point_f>
@@ -293,9 +293,9 @@
                 <key>scale9Enabled</key>
                 <false/>
                 <key>scale9Borders</key>
-                <rect>2,3,4,5</rect>
+                <rect>7,7,14,14</rect>
                 <key>scale9Paddings</key>
-                <rect>2,3,4,5</rect>
+                <rect>7,7,14,14</rect>
                 <key>scale9FromFile</key>
                 <false/>
             </struct>

@@ -23,7 +23,7 @@ namespace Remizione
             this.CollisionDetection = false;
             this.DefaultImageName = defaultImageName;
             this.PivotOrigin = RectanglePoint.Center;
-            this.Opacity = .4f;
+            this.Opacity = .8f;
             this.effects = effects;
 
             if (amount > 0 && pieces.Count > 0)
@@ -33,7 +33,7 @@ namespace Remizione
                     var piece = Session.ObjectPools.RemainsPieces.Get();
                     piece.Image = pieces.GetRandomItem();
                     if (allowOpacity)
-                        piece.Opacity = Random.Shared.Next(.2f, .7f);
+                        piece.Opacity = Random.Shared.Next(.7f, .9f);
                     piece.Scale = scale;
                     piece.Shadow = shadow;
                     this.pieces.Add(piece);

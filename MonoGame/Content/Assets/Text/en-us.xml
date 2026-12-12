@@ -17,8 +17,8 @@
   <String Key="EffectTemplate.AotHeart" />
   <String Key="EffectTemplate.Damage" />
   <String Key="EffectTemplate.EnergyRestore" />
-  <String Key="EffectTemplate.HPGain">+{amount} Fleshiness</String>
-  <String Key="EffectTemplate.HPLoss">-{amount} Fleshiness</String>
+  <String Key="EffectTemplate.HPGain">+{amount} Flesh</String>
+  <String Key="EffectTemplate.HPLoss">-{amount} Flesh</String>
   <String Key="EffectTemplate.ShieldHeart" />
   <String Key="FloatingMessage.Failed">Failed!</String>
   <String Key="FloatingMessage.Success">Success!</String>
@@ -61,6 +61,8 @@
   <String Key="Item.IronKey.Name">Iron key</String>
   <String Key="Item.Lift.Description">Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</String>
   <String Key="Item.Lift.Name">Lift</String>
+  <String Key="Item.Loquat.Description">A rough-skinned fruit of dull orange hue. Its scarce, astringent pulp barely suffices to sustain the flesh.</String>
+  <String Key="Item.Loquat.Effect" />
   <String Key="Item.Loquat.Name">Loquat</String>
   <String Key="Item.Material.Description" />
   <String Key="Item.Material.Effect">Craft an item</String>
@@ -275,7 +277,7 @@ Bla bla bla</String>
   <String Key="Prop.CrucifiedMan">Crucified man</String>
   <String Key="Prop.Door">Door</String>
   <String Key="Prop.FigTree">Fig tree</String>
-  <String Key="Prop.Fleshiness">Fleshiness</String>
+  <String Key="Prop.Flesh">Flesh</String>
   <String Key="Prop.Gravestone">Gravestone</String>
   <String Key="Prop.Lever">Lever</String>
   <String Key="Prop.PetrifiedTree">Petrified tree</String>

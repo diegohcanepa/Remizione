@@ -207,7 +207,7 @@ namespace Remizione
     }
 
     // RemainsKind
-    public enum RemainsKind { None, Custom, Bones, Guts, ToxicGuts }
+    public enum RemainsKind { None, Custom, Bones, Guts, Tar, ToxicGuts }
 
     // RenderLayer
     public enum RenderLayer { BehindBackground, Background, OverBackground, Default, Foreground, ForegroundNoLight }

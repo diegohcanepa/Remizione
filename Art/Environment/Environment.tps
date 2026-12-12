@@ -238,6 +238,10 @@
             <key type="filename">Remains-assets/Gut5.png</key>
             <key type="filename">Remains-assets/Gut6.png</key>
             <key type="filename">Remains-assets/Gut8.png</key>
+            <key type="filename">Remains-assets/Tar2.png</key>
+            <key type="filename">Remains-assets/Tar5.png</key>
+            <key type="filename">Remains-assets/Tar6.png</key>
+            <key type="filename">Remains-assets/Tar8.png</key>
             <key type="filename">Remains-assets/ToxicGut2.png</key>
             <key type="filename">Remains-assets/ToxicGut5.png</key>
             <key type="filename">Remains-assets/ToxicGut6.png</key>
@@ -259,6 +263,8 @@
             <key type="filename">Bible-assets/BiblePiece9.png</key>
             <key type="filename">Remains-assets/Gut11.png</key>
             <key type="filename">Remains-assets/Gut3.png</key>
+            <key type="filename">Remains-assets/Tar11.png</key>
+            <key type="filename">Remains-assets/Tar3.png</key>
             <key type="filename">Remains-assets/ToxicGut11.png</key>
             <key type="filename">Remains-assets/ToxicGut3.png</key>
             <struct type="IndividualSpriteSettings">
@@ -411,6 +417,10 @@
             <key type="filename">Remains-assets/Gut12.png</key>
             <key type="filename">Remains-assets/Gut4.png</key>
             <key type="filename">Remains-assets/Gut9.png</key>
+            <key type="filename">Remains-assets/Tar10.png</key>
+            <key type="filename">Remains-assets/Tar12.png</key>
+            <key type="filename">Remains-assets/Tar4.png</key>
+            <key type="filename">Remains-assets/Tar9.png</key>
             <key type="filename">Remains-assets/ToxicGut10.png</key>
             <key type="filename">Remains-assets/ToxicGut12.png</key>
             <key type="filename">Remains-assets/ToxicGut4.png</key>
@@ -554,7 +564,7 @@
                 <key>scale9FromFile</key>
                 <false/>
             </struct>
-            <key type="filename">Fleshiness-assets/Fleshiness.png</key>
+            <key type="filename">Flesh-assets/Flesh.png</key>
             <struct type="IndividualSpriteSettings">
                 <key>pivotPoint</key>
                 <point_f>0.5,0.5</point_f>
@@ -645,6 +655,7 @@
                 <false/>
             </struct>
             <key type="filename">Remains-assets/Gut1.png</key>
+            <key type="filename">Remains-assets/Tar1.png</key>
             <key type="filename">Remains-assets/ToxicGut1.png</key>
             <struct type="IndividualSpriteSettings">
                 <key>pivotPoint</key>
@@ -661,6 +672,7 @@
                 <false/>
             </struct>
             <key type="filename">Remains-assets/Gut7.png</key>
+            <key type="filename">Remains-assets/Tar7.png</key>
             <key type="filename">Remains-assets/ToxicGut7.png</key>
             <struct type="IndividualSpriteSettings">
                 <key>pivotPoint</key>
@@ -677,6 +689,7 @@
                 <false/>
             </struct>
             <key type="filename">Remains-assets/GutStain1.png</key>
+            <key type="filename">Remains-assets/TarStain1.png</key>
             <key type="filename">Remains-assets/ToxicGutStain1.png</key>
             <struct type="IndividualSpriteSettings">
                 <key>pivotPoint</key>
@@ -693,6 +706,7 @@
                 <false/>
             </struct>
             <key type="filename">Remains-assets/GutStain2.png</key>
+            <key type="filename">Remains-assets/TarStain2.png</key>
             <key type="filename">Remains-assets/ToxicGutStain2.png</key>
             <struct type="IndividualSpriteSettings">
                 <key>pivotPoint</key>
@@ -771,8 +785,8 @@
                     <filename>Remains-assets</filename>
                     <filename>BloodSplashHigh-assets</filename>
                     <filename>BloodSplashLow-assets</filename>
-                    <filename>Fleshiness-assets</filename>
                     <filename>Orb-assets</filename>
+                    <filename>Flesh-assets</filename>
                 </array>
             </struct>
         </map>

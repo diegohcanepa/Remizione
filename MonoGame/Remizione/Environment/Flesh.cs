@@ -3,16 +3,16 @@
 namespace Remizione
 {
     /// <summary>
-    /// Fleshiness
+    /// Flesh
     /// </summary>
-    public sealed class Fleshiness : Prop
+    public sealed class Flesh : Prop
     {
         // Constructor
-        public Fleshiness(GameSession session, string name)
+        public Flesh(GameSession session, string name)
             : base(session, name)
         {
             Atlas = Atlases.Environment;
-            LabelKey = "Prop.Fleshiness";
+            LabelKey = "Prop.Flesh";
             Hotspot = new Polygon("8,1;22,4;22,7;0,7;0,1");
             Opacity = .5f;
             RenderLayer = RenderLayer.Background;

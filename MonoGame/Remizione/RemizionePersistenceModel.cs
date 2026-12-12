@@ -35,9 +35,9 @@ namespace Remizione
             persistentType.Track(nameof(FigTree.CustomState));
             persistentType.Track(nameof(FigTree.CycleThreshold));
 
-            // Fleshines
-            persistentType = Track(typeof(Fleshiness));
-            persistentType.Track(nameof(Fleshiness.Position));
+            // Flesh
+            persistentType = Track(typeof(Flesh));
+            persistentType.Track(nameof(Flesh.Position));
 
             // Trunk
             persistentType = Track(typeof(Trunk));

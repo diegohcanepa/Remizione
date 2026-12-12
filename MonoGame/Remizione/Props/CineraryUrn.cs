@@ -76,6 +76,7 @@ namespace Remizione
                     PlaySound(SoundNames.VesselCover);
                 }
             }
+            
             IsOpen = lastKnownCycle == Cycle.Dark;
         }
 

@@ -21,6 +21,8 @@ namespace Remizione
             GutStains = CreateReadOnlyCollection("GutStain", 1, 2);
             LightningLight = this[nameof(LightningLight)];
             Sparkle = this[nameof(Sparkle)];
+            Tar = CreateReadOnlyCollection("Tar", 1, 12);
+            TarStains = CreateReadOnlyCollection("TarStain", 1, 2);
             ToxicGuts = CreateReadOnlyCollection("ToxicGut", 1, 12);
             ToxicGutStains = CreateReadOnlyCollection("ToxicGutStain", 1, 2);
         }
@@ -51,6 +53,12 @@ namespace Remizione
 
         // Saprkle
         public AtlasImage Sparkle { get; }
+
+        // Tar
+        public ReadOnlyCollection<AtlasImage> Tar { get; }
+
+        // TarStains
+        public ReadOnlyCollection<AtlasImage> TarStains { get; }
 
         // ToxicGuts
         public ReadOnlyCollection<AtlasImage> ToxicGuts { get; }

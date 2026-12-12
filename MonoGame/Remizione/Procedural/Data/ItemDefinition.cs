@@ -218,6 +218,9 @@ namespace Remizione
         // Description
         public string Description { get; private set; } = string.Empty;
 
+        // Discovered
+        public bool Discovered { get; set; }
+
         // EffectDescription
         public string EffectDescription { get; private set; } = string.Empty;
 

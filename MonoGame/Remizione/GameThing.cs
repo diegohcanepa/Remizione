@@ -208,7 +208,7 @@ namespace Remizione
             var fore = Colors.HPMeter.Fore;
             var diff = Colors.HPMeter.Diff;
 
-            return new(border, back, fore, diff, new(10, 2.5f), .75f);
+            return new(border, back, fore, diff, new(12, 3.5f), .75f);
         }
 
         // GetPivotBasedPolyOffset
@@ -581,10 +581,11 @@ namespace Remizione
             hurtShakeTween?.Update(gameTime);
             shadowSpot.Update(gameTime);
 
-            if (hpMeter != null && IsHPMeterVisible())
+            if (hpMeter != null)
             {
                 hpMeter.Update(gameTime);
-                hpMeter.Position = GetOverheadPosition(new(0, -3));
+                if (IsHPMeterVisible())
+                    hpMeter.Position = GetOverheadPosition(new(0, -3));
             }
 
             // 1. Físicas de knockback y estados de muerte (fuerzas mayores)
