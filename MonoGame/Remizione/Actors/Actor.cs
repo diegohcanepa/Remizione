@@ -248,9 +248,8 @@ namespace Remizione
             {
                 remains.Position = Position;
                 Room.Children.Add(remains);
+                Unparent();
             }
-
-            Unparent();
         }
 
         // UpdateDirection
@@ -895,6 +894,12 @@ namespace Remizione
         [ScriptProperty]
         public Sound? FootstepSound { get; set; }
 
+        // ForceStand
+        public void ForceStand()
+        {
+            BodyMachine.ForceState<BodyStandState>();
+        }
+
         // GetHeldPropPosition
         public Vector2? GetHeldPropPosition()
         {
@@ -1263,18 +1268,10 @@ namespace Remizione
         public Sound? SpeechSound { get; set; }
 
         // Stand
-        public void Stand()
+        public void Stand(bool enforce = false)
         {
             BodyMachine.ChangeState<BodyStandState>();
         }
-
-        /*
-        // Stand
-        public void Stand(bool enforce = false)
-        {
-            BodyMachine.ChangeState<BodyStandState>(enforce);
-        }
-        */
 
         // StartTalking
         public void StartTalking()

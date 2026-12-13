@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.Xna.Framework;
+using System;
 
 namespace Remizione
 {
@@ -19,7 +20,6 @@ namespace Remizione
             return false;
         }
 
-        /*
         // Update
         public override void Update(GameTime gameTime)
         {
@@ -33,6 +33,5 @@ namespace Remizione
                     Machine.ChangeState<BodyStandState>();
             }
         }
-        */
     }
 }

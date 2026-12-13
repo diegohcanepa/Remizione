@@ -14,6 +14,9 @@
         // ContentRootDirectory
         public const string ContentRootDirectory = "Content";
 
+        // DefaultBonfire
+        public const string DefaultBonfire = "Bonfire*Threshold";
+
         // DefaultInventoryCapacity
         public const int DefaultInventoryCapacity = 5;
 

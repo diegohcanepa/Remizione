@@ -221,5 +221,12 @@ namespace Remizione
         {
             resetTween.Start(TweenStyle.Linear, RemainingTime, GameData.WorldSettings.BonfireDuration, 2000);
         }
+
+        // SetAsDefault
+        [ScriptMethod]
+        public void SetAsDefault()
+        {
+            Session.LastBonfire = this;
+        }
     }
 }

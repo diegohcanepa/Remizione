@@ -20,7 +20,7 @@ float4 PixelShaderFunction(float4 pos : SV_POSITION, float4 color : COLOR0, floa
     // 1. Detección de paleta de sangre
     bool isBlood = (texColor.r > texColor.g * 2.5) &&
                    (texColor.r > texColor.b * 2.5) &&
-                   (texColor.r >= 0.10 && texColor.r <= 0.45);
+                   (texColor.r >= 0.10 && texColor.r <= 0.75);
 
     // 2. Detección de orbe celeste (RGB base ~ 0.31, 0.64, 0.72)
     bool isOrbCyan = (texColor.b > 0.15) &&

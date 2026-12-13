@@ -33,7 +33,7 @@ namespace Remizione
                     var piece = Session.ObjectPools.RemainsPieces.Get();
                     piece.Image = pieces.GetRandomItem();
                     if (allowOpacity)
-                        piece.Opacity = Random.Shared.Next(.7f, .9f);
+                        piece.Opacity = Random.Shared.Next(.2f, .7f);
                     piece.Scale = scale;
                     piece.Shadow = shadow;
                     this.pieces.Add(piece);

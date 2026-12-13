@@ -140,7 +140,9 @@ namespace Remizione
         protected override void OnLoadContent()
         {
             base.OnLoadContent();
-            MouseCursor.Icon = MouseCursorIcon.Cross;
+            MouseCursor.Icon = MouseCursorIcon.Arrow;
+            MouseCursor.Text = null;
+            MouseCursor.CustomImage = null;
             InvalidateOptions();
         }
 

@@ -55,9 +55,9 @@ namespace Remizione
             float transitionDuration = GetTransitionDuration(CurrentCycle);
             float elapsedTime = GetElapsedTime();
 
-            float linearProgress = transitionDuration > 0f
-                ? Math.Clamp(elapsedTime / transitionDuration, 0f, 1f)
-                : 1f;
+            float linearProgress = transitionDuration > 0
+                ? Math.Clamp(elapsedTime / transitionDuration, 0, 1)
+                : 1;
 
             // Curva CubicIn
             float easedProgress = linearProgress * linearProgress * linearProgress;

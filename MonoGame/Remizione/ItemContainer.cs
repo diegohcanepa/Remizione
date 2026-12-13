@@ -162,6 +162,20 @@ namespace Remizione
         // MinimumCapacity
         public const int MinimumCapacity = 3;
 
+        // RemoveNonKeyItems
+        public void RemoveNonKeyItems()
+        {
+            for (var i = Count - 1; i >= 0; i--)
+            {
+                var item = this[i];
+
+                if (item.Definition.ItemKind != ItemKind.Key)
+                    item.Remove();
+
+                continue;
+            }
+        }
+
         // Session
         public GameSession Session { get; }
 

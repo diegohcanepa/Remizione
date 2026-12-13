@@ -155,7 +155,7 @@ namespace Remizione
                 }
 
                 if (DarkCycleCount == 1)
-                    AwaitRoutine(RoutineNames.InfoSceneForGloom);
+                    AwaitRoutine(RoutineNames.InfoSceneGloom);
                 else
                     HUD.Message.Show(MessageKind.GloomComing);
 
@@ -293,9 +293,6 @@ namespace Remizione
         // OnEnterRoom
         protected override void OnEnterRoom(Room room)
         {
-            if (room.Children.Contains<Bonfire>())
-                RestartRoom = room;
-
             Game.SceneManager.PopUntil(this);
             MouseCursor.Reset();
 
@@ -400,6 +397,10 @@ namespace Remizione
             if (sessionNode.Attributes[nameof(InventoryEnabled)]?.Value is string inventoryEnabledValue)
                 InventoryEnabled = XmlConvert.ToBoolean(inventoryEnabledValue);
 
+            // LastBonfire
+            if (sessionNode.Attributes[nameof(LastBonfire)]?.Value is string lastBonfire)
+                LastBonfire = GetEntity<Bonfire>(lastBonfire);
+
             // Player
             if (sessionNode.Attributes[nameof(Player)]?.Value is string player)
                 Player = FindEntity<Actor>(player);
@@ -407,10 +408,6 @@ namespace Remizione
             // Player position
             if (sessionNode.Attributes[nameof(playerPosition)]?.Value is string playerPositionValue)
                 playerPosition = XmlConvert.ToVector2(playerPositionValue);
-
-            // RestartRoom
-            if (sessionNode.Attributes[nameof(RestartRoom)]?.Value is string restartRoom)
-                RestartRoom = FindEntity<GameRoom>(restartRoom);
 
             // RunCount
             if (sessionNode.Attributes[nameof(RunIndex)]?.Value is string runCountValue)
@@ -499,7 +496,10 @@ namespace Remizione
         protected override void OnStarted()
         {
             if (IsNewSession)
+            {
                 CycleManager.SetCycle(Cycle.Light, GameData.WorldSettings.LightCycleDuration);
+                LastBonfire = GetEntity<Bonfire>(GameSettings.DefaultBonfire);
+            }
 
             UnlockManager.Refresh();
 
@@ -633,6 +633,9 @@ namespace Remizione
             // InventoryEnabled
             output.WriteAttributeString(nameof(InventoryEnabled), XmlConvert.ToString(InventoryEnabled));
 
+            // LastBonfire
+            output.WriteAttributeString(nameof(LastBonfire), LastBonfire.Name);
+
             // Player
             if (Player != null)
                 output.WriteAttributeString(nameof(Player), Player.Name);
@@ -640,10 +643,6 @@ namespace Remizione
             // PlayerPosition
             if (playerPosition.HasValue)
                 output.WriteAttributeString(nameof(playerPosition), XmlConvert.ToString(playerPosition.Value));
-
-            // RestartRoom
-            if (RestartRoom != null)
-                output.WriteAttributeString(nameof(RestartRoom), RestartRoom.Name);
 
             // RunCount
             output.WriteAttributeString(nameof(RunIndex), XmlConvert.ToString(RunIndex));
@@ -662,50 +661,6 @@ namespace Remizione
         }
 
         #endregion
-
-        // ApplyAshCost
-        [ScriptMethod]
-        public void ApplyAshCost()
-        {
-            if (OutcomeTarget?.AshCost > 0)
-                PlayerData.Ashes -= OutcomeTarget.AshCost;
-        }
-
-        // ApplyDeathPenalty
-        [ScriptMethod]
-        public void ApplyDeathPenalty()
-        {
-            PlayerData.Ashes = 0;
-            Player?.HP = Player.MaxHP;
-
-            for (var i = PlayerData.Inventory.Count - 1; i >= 0; i--)
-            {
-                var item = PlayerData.Inventory[i];
-
-                if (item.Definition.ItemKind != ItemKind.Key)
-                    item.Remove();
-
-                continue;
-            }
-
-            if (CanSave())
-                Save();
-        }
-
-        // ApplyTimePenalty
-        [ScriptMethod]
-        public void ApplyTimePenalty()
-        {
-            for (var i = PlayerData.Inventory.Count - 1; i >= 0; i--)
-            {
-                var item = PlayerData.Inventory[i];
-
-                if (item.Definition.ItemKind == ItemKind.Organic)
-                    item.Perish();
-            }
-
-            Save();
-        }
 
         // Ashes
         [ScriptProperty]
@@ -825,10 +780,13 @@ namespace Remizione
 
             for (int i = Room.Children.Count - 1; i >= 0; i--)
             {
-                if (Room.Children[i] is Actor actor && !actor.IsDead && actor.Faction == Faction.Creature)
+                if (Room.Children[i] is Actor actor && !actor.IsDead)
                     actor.Die();
             }
         }
+
+        // LastBonfire
+        public Bonfire LastBonfire { get; set; } = null!;
 
         // LightingSystem
         [ScriptProperty]
@@ -894,47 +852,35 @@ namespace Remizione
             Seed = RandomNumberGenerator.GetInt32(int.MaxValue);
         }
 
-        // Respawn
+        // RespawnPlayer
         [ScriptMethod]
-        public void Respawn() => (Room as ProceduralRoom)?.Spawn();
-
-        // Restart
-        [ScriptMethod]
-        public void Restart()
+        public void RespawnPlayer()
         {
-            if (RestartRoom == null || Player == null)
+            if (Player == null || LastBonfire?.Room == null)
                 return;
 
-            float distance = float.MaxValue;
-            Bonfire? targetBonfire = null;
-            foreach (var item in RestartRoom.Children)
-            {
-                if (item is Bonfire bonfire)
-                {
-                    var newDist = Player.DistanceTo(bonfire);
-                    if (newDist < distance)
-                    {
-                        distance = newDist;
-                        targetBonfire = bonfire;
-                    }
-                }
-            }
+            PlayerData.Ashes = 0;
+            Player.HP = Player.MaxHP;
+            PlayerData.Inventory.RemoveNonKeyItems();
+            Player.ForceStand();
 
-            CycleManager.SetCycle(Cycle.Light);
-            RestartRoom.Children.Add(Player);
-
-            foreach (var thing in RestartRoom.Children.OfType<ITransientLight>())
+            CycleManager.SetCycle(Cycle.Light, skipTransition: true);
+            LastBonfire.Room.Children.Add(Player);
+            foreach (var thing in LastBonfire.Room.Children.OfType<ITransientLight>())
             {
                 thing.Reset();
             }
 
-            if (targetBonfire != null)
-                Player.Position = targetBonfire.GetApproachPosition(Player);
-            EnterRoom(RestartRoom);
+            Player.Position = LastBonfire.GetApproachPosition(Player);
+            Camera.Follow(Player, true);
+
+            if (LastBonfire.Room != Room)
+                EnterRoom(LastBonfire.Room);
         }
 
-        // RestartRoom
-        public Room? RestartRoom { get; private set; }
+        // RespawnRoom
+        [ScriptMethod]
+        public void RespawnRoom() => (Room as ProceduralRoom)?.Spawn();
 
         // Room
         [ScriptProperty]

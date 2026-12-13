@@ -1292,7 +1292,7 @@ namespace Remizione
             if (HPMeterDisplayMode == HPMeterDisplayMode.DamageOnly)
                 return hpMeter.IsAnimating;
             else
-                return Session.InteractionContext.Target == this;
+                return Session.InteractionContext.Target == this || hpMeter.IsAnimating;
         }
 
         // IsIlluminated
