@@ -14,7 +14,7 @@ namespace Remizione
             Atlas = Atlases.Environment;
             LabelKey = "Prop.Flesh";
             Hotspot = new Polygon("8,1;22,4;22,7;0,7;0,1");
-            Opacity = .5f;
+            Opacity = .4f;
             RenderLayer = RenderLayer.Background;
         }
 

@@ -117,10 +117,7 @@ namespace Adberration
             child.Parent = this;
 
             if (LoadState is LoadState.Loaded or LoadState.Loading)
-            {
                 child.Load();
-                Invalidate();
-            }
 
             OnChildAdded(child);
 
@@ -202,11 +199,6 @@ namespace Adberration
 
         // OnInitialize
         protected virtual void OnInitialize()
-        {
-        }
-
-        // OnInvalidate
-        protected virtual void OnInvalidate()
         {
         }
 
@@ -459,26 +451,6 @@ namespace Adberration
 
         // InstanceKind
         public EntityInstanceKind InstanceKind { get; }
-
-        // Invalidate
-        public void Invalidate()
-        {
-            Invalidate(false);
-        }
-
-        // Invalidate
-        public void Invalidate(bool recurseChildren)
-        {
-            OnInvalidate();
-
-            if (recurseChildren)
-            {
-                for (var i = 0; i < Children.Count; i++)
-                {
-                    Children[i].Invalidate(recurseChildren);
-                }
-            }
-        }
 
         // IsFlippedHorizontally
         public bool IsFlippedHorizontally => Sprite.IsFlippedHorizontally;

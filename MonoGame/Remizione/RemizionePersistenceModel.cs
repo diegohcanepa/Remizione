@@ -30,6 +30,10 @@ namespace Remizione
             persistentType = Track(typeof(CineraryUrn));
             persistentType.Track(nameof(CineraryUrn.Ashes));
 
+            // ConstructibleProp
+            persistentType = Track(typeof(ConstructibleProp));
+            persistentType.Track(nameof(ConstructibleProp.CurrentPieces));
+
             // FigTree
             persistentType = Track(typeof(FigTree));
             persistentType.Track(nameof(FigTree.CustomState));

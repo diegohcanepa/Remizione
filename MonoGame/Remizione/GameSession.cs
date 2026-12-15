@@ -173,6 +173,7 @@ namespace Remizione
             AotTypeRegistry.Register(typeof(Actor));
             AotTypeRegistry.Register(typeof(Bonfire));
             AotTypeRegistry.Register(typeof(CineraryUrn));
+            AotTypeRegistry.Register(typeof(ConstructibleProp));
             AotTypeRegistry.Register(typeof(Creature));
             AotTypeRegistry.Register(typeof(CreditsRoom));
             AotTypeRegistry.Register(typeof(FigTree));
@@ -545,7 +546,8 @@ namespace Remizione
             if (IsGameplayActive)
                 PlayerData.Inventory.Update(gameTime);
 
-            CycleManager.Update(gameTime);
+            if (IsCurrentScene)
+                CycleManager.Update(gameTime);
 
             SepiaEffect.Update(gameTime);
 

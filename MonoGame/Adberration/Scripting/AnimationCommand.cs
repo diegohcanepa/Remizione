@@ -14,7 +14,7 @@ namespace Adberration.Scripting
             var animationName = RemoveQuotes(0);
 
             ActiveAnimation = entity.AddAnimation(animationName);
-            ActiveAnimationFramePrefix = entity.Atlas?.HasFolderNamesPrepended == true ? null : entity.DeclaredName;
+            ActiveAnimationFramePrefix = entity.Atlas?.HasFolderNamesPrepended == true ? null : entity.DefaultImageName;
 
             ZeroPaddingLength = Parser.ParseInt32Argument(this, ZeroPaddingArg, 2);
         }
@@ -23,7 +23,7 @@ namespace Adberration.Scripting
         internal static SpriteAnimation? ActiveAnimation { get; private set; }
 
         // ActiveAnimationFramePrefix
-        internal static string? ActiveAnimationFramePrefix { get; private set; } = string.Empty;
+        internal static string? ActiveAnimationFramePrefix { get; private set; }
 
         // ZeroPaddingLength
         internal static int ZeroPaddingLength { get; private set; }

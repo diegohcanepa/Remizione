@@ -1,7 +1,7 @@
 ﻿using Engendro;
 using Engendro.Audio;
+using Engendro.Input;
 using Microsoft.Xna.Framework;
-using System;
 
 namespace Remizione
 {
@@ -10,12 +10,18 @@ namespace Remizione
     /// </summary>
     public sealed class InfoScene : Scene
     {
-        private readonly UIImageButton backButton = UIImageButton.CreateBackButton();
-        private readonly TextSprite descriptionText;
+        #region Private members
+
         private readonly FloatTween opacityTween = new();
-        private readonly TextSprite titleText;
-        private readonly Sprite transition = new(Atlases.UI.TransitionBackground) { PivotOrigin = RectanglePoint.LeftBottom };
+        private float safeTimeWindow;
+        private readonly TextSprite text;
         private bool transitionDone;
+        private readonly Sprite transitionImage = new(Atlases.UI.TransitionBackground)
+        {
+            PivotOrigin = RectanglePoint.LeftBottom
+        };
+
+        #endregion
 
         #region Constructor
 
@@ -23,28 +29,14 @@ namespace Remizione
         public InfoScene()
             : base()
         {
-            this.PausePreviousScenes = true;
-
-            backButton.Position = Screen.HUDArea.GetPoint(RectanglePoint.LeftTop);
-
-            // Title text
-            this.titleText = new(Fonts.Common)
-            {
-                Color = Colors.Palette.Text,
-                PivotOrigin = RectanglePoint.Top,
-                Position = Screen.Area.GetPoint(RectanglePoint.Top, 0, 30),
-                Scale = ScaleInfo.Text.ExtraGiant,
-                Text = "Text"
-            };
-
             // Text
-            this.descriptionText = new(Fonts.Common)
+            this.text = new(Fonts.Common)
             {
                 Color = Colors.Palette.TextDark,
                 MaximumWidth = 150,
                 PivotOrigin = RectanglePoint.Top,
-                Position = titleText.BoundingBox.GetPoint(RectanglePoint.Bottom, 0, 1),
-                Scale = ScaleInfo.Text.VeryLarge
+                Position = Screen.Area.GetPoint(RectanglePoint.Center, 0, -20),
+                Scale = ScaleInfo.Text.ExtraLarge,
             };
         }
 
@@ -55,7 +47,9 @@ namespace Remizione
         // ShowCore
         private void ShowCore()
         {
-            opacityTween.Start(TweenStyle.CubicIn, 0, 1, 1000, () => transitionDone = true);
+            transitionDone = true;
+            safeTimeWindow = 2;
+            opacityTween.Start(TweenStyle.CubicIn, 0, 1, 1000);
         }
 
         #endregion
@@ -67,10 +61,9 @@ namespace Remizione
         {
             base.OnActivate();
             transitionDone = false;
-            titleText.Opacity = 0;
-            descriptionText.Opacity = 0;
-            transition.Tweens.YTween = FloatTween.Create(TweenStyle.CubicIn, 0, 200, 1000, ShowCore);
-            MouseCursor.Icon = MouseCursorIcon.Arrow;
+            text.Opacity = 0;
+            transitionImage.Tweens.YTween = FloatTween.Create(TweenStyle.CubicIn, 0, 200, 1000, ShowCore);
+            MouseCursor.Icon = MouseCursorIcon.Wait;
             MouseCursor.Text = null;
             MouseCursor.CustomImage = null;
             Sound.Play(SoundNames.UIDialogBox);
@@ -80,20 +73,17 @@ namespace Remizione
         protected override void OnDraw(GameTime gameTime)
         {
             Game.SpriteBatch.Begin(Game.Camera);
-            transition.Draw(gameTime);
-            if (transitionDone)
-                backButton.Draw(gameTime);
-            titleText.Draw(gameTime);
-            descriptionText.Draw(gameTime);
+            transitionImage.Draw(gameTime);
+            text.Draw(gameTime);
             Game.SpriteBatch.End();
         }
 
         // OnHandleInput
         protected override HandleInputResult OnHandleInput(GameTime gameTime)
         {
-            if (transitionDone)
+            if (safeTimeWindow <= 0)
             {
-                if (backButton.TestPressed() || InputBindings.Back.IsPressed(PlayerIndex.One))
+                if (InputManager.DefaultPlayer.Mouse.IsLeftButtonPressed())
                 {
                     Game.SceneManager.Pop();
                     Sound.Play(SoundNames.ButtonPress);
@@ -107,12 +97,17 @@ namespace Remizione
         // OnUpdate
         protected override void OnUpdate(GameTime gameTime)
         {
+            if (transitionDone && safeTimeWindow > 0)
+            {
+                safeTimeWindow -= (float)gameTime.ElapsedGameTime.TotalSeconds;
+                if (safeTimeWindow <= 0)
+                    MouseCursor.Icon = MouseCursorIcon.Talk;
+            }
+
             opacityTween.Update(gameTime);
-            descriptionText.Update(gameTime);
-            backButton.Update(gameTime);
-            descriptionText.Opacity = opacityTween.CurrentValue;
-            titleText.Opacity = opacityTween.CurrentValue;
-            transition.Update(gameTime);
+            text.Update(gameTime);
+            text.Opacity = opacityTween.CurrentValue;
+            transitionImage.Update(gameTime);
         }
 
         #endregion
@@ -120,26 +115,7 @@ namespace Remizione
         // Show
         public void Show(string text)
         {
-            var values = text.Split('|');
-
-            titleText.Text = string.Empty;
-            descriptionText.Text = string.Empty;
-
-            // Empty
-            if (values.Length == 0)
-                return;
-
-            // Decription only
-            if (values.Length == 1)
-            {
-                titleText.Text = string.Empty;
-                descriptionText.Text = text;
-                return;
-            }
-
-            var doubleNewLine = Environment.NewLine + Environment.NewLine;
-            titleText.Text = values[0];
-            descriptionText.Text = string.Join(doubleNewLine, values[1..]);
+            this.text.Text = text;
         }
     }
 }
