@@ -163,7 +163,7 @@ namespace Remizione
     public enum MeterColor { Green, Orange, Purple, SkyBlue, White }
 
     // MouseCursorIcon
-    public enum MouseCursorIcon { Cross, Arrow, Down, Eye, Hand, Left, Lift, Disabled, Right, Sack, Talk, TargetOff, TargetOn, TargetDisabled, Up, Wait }
+    public enum MouseCursorIcon { Cross, Arrow, Build, Down, Eye, Hand, Left, Lift, Disabled, Right, Sack, Talk, TargetOff, TargetOn, TargetDisabled, Up, Wait }
 
     // NameValidationRule
     public enum NameValidationRule
@@ -240,7 +240,7 @@ namespace Remizione
     public enum UserAction { Discard, Drop, Use }
 
     // Verb
-    public enum Verb { None, Use, LookAt, Talk, Attack, Lift, GoLeft, GoRight, GoUp, GoDown, PickUp, NoInteraction }
+    public enum Verb { None, Build, Use, LookAt, Talk, Attack, Lift, GoLeft, GoRight, GoUp, GoDown, PickUp, NoInteraction }
 
     // VolumeCategory
     public enum VolumeCategory { Ambient, FX, Music, Voice, Master }

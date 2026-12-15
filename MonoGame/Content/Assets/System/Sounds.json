@@ -13,6 +13,7 @@
     { "name": "BareFist", "soundCount": 3 },
     { "name": "Bible", "soundCount": 3 },
     { "name": "BibleBreak" },
+    { "name": "BoatConstruction" },
     { "name": "BodyFallMedium", "soundCount": 1 },
     { "name": "Bones" },
     { "name": "Bonfire", "volume": 0.5 },

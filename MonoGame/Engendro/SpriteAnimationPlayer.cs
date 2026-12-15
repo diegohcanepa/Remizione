@@ -105,12 +105,10 @@ namespace Engendro
             if (Animation == null || !IsPlaying)
                 return;
 
-            if (frameCooldown > 0f)
-            {
+            if (frameCooldown > 0)
                 frameCooldown -= (float)gameTime.ElapsedGameTime.TotalMilliseconds * sprite.TimeScale;
-            }
 
-            if (frameCooldown <= 0f)
+            if (frameCooldown <= 0)
             {
                 if (Animation.FrameCount > 1)
                     NextFrame();
@@ -145,11 +143,11 @@ namespace Engendro
             CodeContract.EqualOrGreaterThanZero(frameIndex, nameof(frameIndex));
 
             if (Animation == null || Animation.FrameCount == 0 || frameIndex >= Animation.FrameCount)
-            {
                 return false;
-            }
 
             this.frameIndex = frameIndex;
+
+            sprite.InvalidateInternalImage();
 
             return true;
         }

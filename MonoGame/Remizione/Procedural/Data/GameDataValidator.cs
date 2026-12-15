@@ -37,15 +37,7 @@ namespace Remizione
 
                 // The overload part must be the item name
                 if (script.ScriptType == ScriptType.Outcome && script.OverloadName.Length > 0)
-                {
                     itemName = script.OverloadName;
-                }
-
-                // If script name is an item verb
-                else if (script.Name.StartsWith("Item-", StringComparison.Ordinal))
-                {
-                    itemName = ExtractItemName(script);
-                }
 
                 if (itemName != null && GameData.Items.Find(itemName) == null)
                     throw new InvalidOperationException($"The item definition supplied in [{script.Name}] does not exist.");

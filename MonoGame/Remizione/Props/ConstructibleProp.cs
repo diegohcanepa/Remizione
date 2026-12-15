@@ -1,5 +1,6 @@
 ﻿using Adberration.Scripting;
-using Windows.Graphics.Printing3D;
+using Engendro;
+using Engendro.Audio;
 
 namespace Remizione
 {
@@ -27,12 +28,35 @@ namespace Remizione
 
         #endregion
 
+        #region Protected members
+
         // OnLoad
         protected override void OnLoad()
         {
             base.OnLoad();
             AnimationPlayer.GoTo(CurrentPieces);
         }
+
+        #endregion
+
+        // Apply
+        public void Apply(MaterialProp material)
+        {
+            if (BuildSound != null)
+                PlaySound(BuildSound);
+
+            CurrentPieces++;
+
+            Tweens.XTween = FloatTween.Create(TweenStyle.Linear, X, X + .5f, 60, 12);
+        }
+
+        // BuildSound
+        [ScriptProperty]
+        public Sound? BuildSound { get; set; }
+
+        // Built
+        [ScriptProperty]
+        public bool Built => RequiredPieces == CurrentPieces;
 
         // CurrentPieces
         [ScriptProperty]
@@ -44,10 +68,23 @@ namespace Remizione
                 if (value != field)
                 {
                     field = value;
-                    AnimationPlayer.GoTo(CurrentPieces);
+
+                    if (field > RequiredPieces)
+                        field = RequiredPieces;
+                    else
+                        AnimationPlayer.GoTo(CurrentPieces);
+
+                    ProgressLabel = RequiredPieces == 0 ? string.Empty : $"{(float)CurrentPieces / RequiredPieces * 100}%";
                 }
             }
         }
+
+        // PieceName
+        [ScriptProperty]
+        public string PieceName { get; set; } = string.Empty;
+
+        // ProgressLabel
+        public string ProgressLabel { get; private set; } = string.Empty;
 
         // RequiredPieces
         [ScriptProperty]

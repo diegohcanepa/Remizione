@@ -14,6 +14,7 @@ namespace Remizione
         #region Private fields
 
         private InteractionCommand? activeCommand;
+        private readonly BuildCommand buildCommand = new();
         private readonly ExecuteActionCommand combatCommand = new();
         private readonly InteractionCommand[] commandChain;
         private readonly HoldCommand holdCommand = new();
@@ -28,7 +29,7 @@ namespace Remizione
         public InteractionData(GameSession session)
         {
             this.session = session;
-            this.commandChain = [unarmedAttackCommand, combatCommand, holdCommand, scriptCommand, itemCommand];
+            this.commandChain = [unarmedAttackCommand, buildCommand, combatCommand, holdCommand, scriptCommand, itemCommand];
         }
 
         #region Private members
@@ -140,7 +141,7 @@ namespace Remizione
             switch (context.HandMode)
             {
                 case HandMode.Prop:
-                    verb = Verb.NoInteraction;
+                    verb = player.CanBuild(target) ? Verb.Build : Verb.NoInteraction;
                     break;
 
                 case HandMode.Item:

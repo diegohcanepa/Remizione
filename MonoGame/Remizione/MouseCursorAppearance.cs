@@ -46,7 +46,16 @@ namespace Remizione
             {
                 case HandMode.Prop:
                     if (target != null)
-                        return target.IsPlayer ? MouseCursorIcon.Cross : MouseCursorIcon.Disabled;
+                    {
+                        if (target.IsPlayer)
+                            return MouseCursorIcon.Cross;
+
+                        else if (context.Session.Player?.CanBuild(target) == true)
+                            return MouseCursorIcon.Build;
+
+                        else
+                            return MouseCursorIcon.Disabled;
+                    }
                     break;
 
                 case HandMode.Item:
@@ -77,6 +86,28 @@ namespace Remizione
             }
 
             return MouseCursorIcon.Cross;
+        }
+
+        // MapVerbToIcon
+        private static MouseCursorIcon MapVerbToIcon(Verb verb)
+        {
+            return verb switch
+            {
+                Verb.Attack => MouseCursorIcon.TargetOn,
+                Verb.Build => MouseCursorIcon.Build,
+                Verb.LookAt => MouseCursorIcon.Eye,
+                Verb.GoDown => MouseCursorIcon.Down,
+                Verb.GoLeft => MouseCursorIcon.Left,
+                Verb.GoRight => MouseCursorIcon.Right,
+                Verb.GoUp => MouseCursorIcon.Up,
+                Verb.Lift => MouseCursorIcon.Lift,
+                Verb.PickUp => MouseCursorIcon.Sack,
+                Verb.Talk => MouseCursorIcon.Talk,
+                Verb.Use => MouseCursorIcon.Hand,
+                Verb.None => MouseCursorIcon.Cross,
+                Verb.NoInteraction => MouseCursorIcon.Disabled,
+                _ => MouseCursorIcon.Cross
+            };
         }
 
         // RefreshIcon
@@ -112,27 +143,6 @@ namespace Remizione
                 MouseCursor.Icon = targetIcon.Value;
         }
 
-        // MapVerbToIcon
-        private static MouseCursorIcon MapVerbToIcon(Verb verb)
-        {
-            return verb switch
-            {
-                Verb.Attack => MouseCursorIcon.TargetOn,
-                Verb.LookAt => MouseCursorIcon.Eye,
-                Verb.GoDown => MouseCursorIcon.Down,
-                Verb.GoLeft => MouseCursorIcon.Left,
-                Verb.GoRight => MouseCursorIcon.Right,
-                Verb.GoUp => MouseCursorIcon.Up,
-                Verb.Lift => MouseCursorIcon.Lift,
-                Verb.PickUp => MouseCursorIcon.Sack,
-                Verb.Talk => MouseCursorIcon.Talk,
-                Verb.Use => MouseCursorIcon.Hand,
-                Verb.None => MouseCursorIcon.Cross,
-                Verb.NoInteraction => MouseCursorIcon.Disabled,
-                _ => MouseCursorIcon.Cross
-            };
-        }
-
         // SyncText
         private void SyncText()
         {
@@ -145,8 +155,16 @@ namespace Remizione
             {
                 // Prop
                 case HandMode.Prop:
-                    MouseCursor.Text = null;
-                    MouseCursor.SubText = null;
+                    if (target is ConstructibleProp cp)
+                    {
+                        MouseCursor.Text = cp.Label;
+                        MouseCursor.SubText = cp.ProgressLabel;
+                    }
+                    else
+                    {
+                        MouseCursor.Text = null;
+                        MouseCursor.SubText = null;
+                    }
                     break;
 
                 // Item
@@ -173,9 +191,10 @@ namespace Remizione
                     if (target != null)
                     {
                         MouseCursor.Text = target.Label;
-
                         if (target.ItemRewardAmount > 1)
                             MouseCursor.Text += $" (x{target.ItemRewardAmount})";
+                        else if (target is ConstructibleProp cp2)
+                            MouseCursor.SubText = cp2.ProgressLabel;
                     }
                     else
                     {

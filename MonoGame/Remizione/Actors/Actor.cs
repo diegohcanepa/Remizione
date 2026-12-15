@@ -673,6 +673,21 @@ namespace Remizione
             }
         }
 
+        // CanBuild
+        public bool CanBuild(GameThing target)
+        {
+            if (HeldProp == null)
+                return false;
+            
+            if (target is not ConstructibleProp cp)
+                return false;
+
+            if (cp.CurrentPieces == cp.RequiredPieces)
+                return false;
+
+            return cp.PieceName == HeldProp.DeclaredName;
+        }
+
         // CanInteract
         public override bool CanInteract()
         {
