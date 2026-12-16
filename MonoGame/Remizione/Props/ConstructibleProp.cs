@@ -39,15 +39,26 @@ namespace Remizione
 
         #endregion
 
-        // Apply
-        public void Apply(MaterialProp material)
+        // Build
+        public void Build(MaterialProp material)
         {
+            if (Built)
+                return;
+
+            if (PieceName != material.DeclaredName)
+                return;
+
             if (BuildSound != null)
                 PlaySound(BuildSound);
 
             CurrentPieces++;
 
             Tweens.XTween = FloatTween.Create(TweenStyle.Linear, X, X + .5f, 60, 12);
+            Tweens.AltitudeTween = FloatTween.Create(TweenStyle.CubicIn, Altitude, 2, 150, 2);
+
+            ShowFlyOff(ProgressLabel, Colors.Palette.Text);
+
+            material.Consume();
         }
 
         // BuildSound

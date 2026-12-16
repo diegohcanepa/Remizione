@@ -19,8 +19,14 @@
 
             if (player.HeldProp is MaterialProp materialProp && target is ConstructibleProp { } cp)
             {
+                /*
                 player.ReleaseHeldProp();
                 materialProp.Apply(cp);
+                */
+
+                var scriptOutcome = data.Session.ScriptLibrary.FindOutcomeOverload(target.DeclaredName, GameSettings.BuildSuffix);
+                if (scriptOutcome != null)
+                    data.Session.BeginOutcome(scriptOutcome, target);
             }
         }
     }

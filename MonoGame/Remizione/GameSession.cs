@@ -200,6 +200,7 @@ namespace Remizione
             AotTypeRegistry.Register("apply-usage", typeof(ApplyUsageCommand));
             AotTypeRegistry.Register("attach-light", typeof(AttachLightCommand), CodingContext.EntityDeclaration);
             AotTypeRegistry.Register("await-approach", typeof(AwaitApproachCommand));
+            AotTypeRegistry.Register("await-build", typeof(AwaitBuildCommand));
             AotTypeRegistry.Register("await-credits", typeof(AwaitCreditsCommand));
             AotTypeRegistry.Register("await-dialog", typeof(AwaitDialogCommand));
             AotTypeRegistry.Register("await-info-scene", typeof(AwaitInfoSceneCommand));

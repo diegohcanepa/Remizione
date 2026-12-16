@@ -32,6 +32,7 @@ namespace Remizione
             {
                 eventDone = true;
                 Owner.HeldProp = Target;
+                Owner.Stand();
                 return;
             }
 

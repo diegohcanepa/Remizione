@@ -52,6 +52,7 @@
     { "name": "GutsMedium" },
     { "name": "GutsSmall", "soundCount": 3 },
     { "name": "HitStone", "maxInstances": 5, "pitchVariance": 0.5 },
+    { "name": "HitWood", "maxInstances": 5, "pitchVariance": 0.5 },
     { "name": "HopelessDeath" },
     { "name": "HopelessVanish" },
     { "name": "ImpactA" },

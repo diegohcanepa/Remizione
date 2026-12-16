@@ -8,6 +8,9 @@
         // Build
         public const int Build = 168;
 
+        // BuildSuffix
+        public const string BuildSuffix = "Build";
+
         // CameraFollowSpeed
         public const float CameraSmoothSpeed = 2;
 

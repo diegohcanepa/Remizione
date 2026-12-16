@@ -760,9 +760,10 @@ namespace Remizione
             if (HeldProp == null)
                 return;
 
+            StopMoving();
+
             if (HeldProp.MaxHP > 0)
             {
-                StopMoving();
                 var thrownObject = new FallingProp(this, HeldProp);
                 thrownObject.Fall();
                 HeldProp = null;
@@ -780,8 +781,6 @@ namespace Remizione
         {
             if (HeldProp == null || Room == null)
                 return;
-
-            StopMoving();
 
             Room.Children.Add(HeldProp);
 
@@ -858,9 +857,6 @@ namespace Remizione
 
             return true;
         }
-
-        // ExecutingActionTarget
-        public GameThing? ExecutingActionTarget => (BodyMachine.CurrentState as BodyExecuteActionState)?.Target;
 
         // Faction
         [ScriptProperty]
@@ -945,8 +941,6 @@ namespace Remizione
                     {
                         heldPropSprite?.RenderImage = null;
                     }
-
-                    Stand();
                 }
             }
         }
@@ -995,6 +989,9 @@ namespace Remizione
 
         // IsLockedByPlayer
         public bool IsLockedByPlayer { get; set; }
+
+        // IsStanding
+        public bool IsStanding => BodyMachine.CurrentState is BodyStandState;
 
         // Label
         public override string Label
@@ -1246,7 +1243,6 @@ namespace Remizione
             if (HeldProp == null || Room == null)
                 return;
 
-            DropHeldProp();
             var state = BodyMachine.FindOrCreateState<BodyPlaceHeldPropState>();
             BodyMachine.ChangeState(state.GetType());
         }

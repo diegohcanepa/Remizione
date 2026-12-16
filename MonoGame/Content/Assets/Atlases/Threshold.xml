@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with TexturePacker https://www.codeandweb.com/texturepacker -->
-<!-- $TexturePacker:SmartUpdate:299f2ff2b60f7d93a3b547ffdc62757d:797b82b6dbc3b05f442bf7a18b43e11e:50dafd640d12dc5b727443ba106e9849$ -->
+<!-- $TexturePacker:SmartUpdate:1ebb31eef271ac2ea39861b372a1f819:a9ae44b5fe0a1cd1242698141f85e442:50dafd640d12dc5b727443ba106e9849$ -->
 <!--Format:
 n  => name of the sprite
 x  => sprite x pos in texture
@@ -25,6 +25,7 @@ triangles  => sprite triangulation, 3 vertex indices per triangle
     <sprite n="Boat03.png" x="2" y="385" w="45" h="15"/>
     <sprite n="Boat04.png" x="2" y="402" w="45" h="15"/>
     <sprite n="Boat05.png" x="2" y="419" w="45" h="15"/>
+    <sprite n="BoatShadow.png" x="2" y="436" w="42" h="7"/>
     <sprite n="Map.png" x="2" y="274" w="132" h="75"/>
     <sprite n="Threshold.png" x="2" y="2" w="480" h="270"/>
 </TextureAtlas>

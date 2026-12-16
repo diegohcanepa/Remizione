@@ -19,7 +19,6 @@ namespace Remizione
         private readonly InteractionCommand[] commandChain;
         private readonly HoldCommand holdCommand = new();
         private readonly ItemCommand itemCommand = new();
-        private readonly GameSession session;
         private readonly OutcomeCommand scriptCommand = new();
         private readonly UnarmedAttackCommand unarmedAttackCommand = new();
 
@@ -28,7 +27,7 @@ namespace Remizione
         // Constructor
         public InteractionData(GameSession session)
         {
-            this.session = session;
+            this.Session = session;
             this.commandChain = [unarmedAttackCommand, buildCommand, combatCommand, holdCommand, scriptCommand, itemCommand];
         }
 
@@ -37,7 +36,7 @@ namespace Remizione
         // ApproachAndExecute
         private void ApproachAndExecute(Actor player, GameThing target)
         {
-            var context = session.InteractionContext;
+            var context = Session.InteractionContext;
             AttackRange range = GetCurrentAttackRange(context);
             Vector2 destination;
 
@@ -136,7 +135,7 @@ namespace Remizione
         {
             Clear();
 
-            var context = session.InteractionContext;
+            var context = Session.InteractionContext;
 
             switch (context.HandMode)
             {
@@ -192,7 +191,7 @@ namespace Remizione
             if (player.IsDead || Target == null || activeCommand == null)
                 return;
 
-            if (session.State != GameSessionState.Idle)
+            if (Session.State != GameSessionState.Idle)
                 return;
 
             activeCommand.Execute(this, player, Target, Verb);
@@ -209,13 +208,13 @@ namespace Remizione
             if (player.IsDead)
                 return;
 
-            var context = session.InteractionContext;
+            var context = Session.InteractionContext;
 
             // 1. Walk to (no target)
             if (context.Target == null || (context.Target is Actor actor && actor.HeldProp != null))
             {
                 Clear();
-                var destination = InputManager.DefaultPlayer.Mouse.WorldPosition(session.Camera);
+                var destination = InputManager.DefaultPlayer.Mouse.WorldPosition(Session.Camera);
                 var fastMove = Vector2.Distance(player.Position, destination) > GameSettings.WalkThreshold;
                 player.MoveTo(destination, fastMove);
                 MouseCursor.Click(true);
@@ -257,7 +256,7 @@ namespace Remizione
             if (player.IsDead)
                 return;
 
-            var context = session.InteractionContext;
+            var context = Session.InteractionContext;
 
             Clear();
 
@@ -284,6 +283,9 @@ namespace Remizione
                     break;
             }
         }
+
+        // Session
+        public GameSession Session { get; }
 
         // Target
         public GameThing? Target { get; private set; }

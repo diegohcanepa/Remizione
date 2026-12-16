@@ -30,6 +30,7 @@ namespace Remizione
         {
             if (!eventDone && Owner.AnimationPlayer.Frame?.IsTrigger == true)
             {
+                Owner.DropHeldProp();
                 eventDone = true;
                 return;
             }

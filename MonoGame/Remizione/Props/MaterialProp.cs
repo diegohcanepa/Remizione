@@ -7,7 +7,7 @@ namespace Remizione
     /// </summary>
     public class MaterialProp : Prop
     {
-        private bool applied;
+        private bool consumed;
 
         // Constrcutor
         public MaterialProp(GameSession session, string name)
@@ -15,28 +15,17 @@ namespace Remizione
         {
         }
 
-        // Apply
-        public bool Apply(ConstructibleProp target)
-        {
-            if (target.PieceName != DeclaredName)
-                return false;
-
-            if (target.Built)
-                return false;
-
-            applied = true;
-
-            target.Apply(this);
-
-            Tweens.OpacityTween = FloatTween.Create(TweenStyle.Linear, Opacity, 0, 1000, Unparent);
-
-            return true;
-        }
-
         // CanInteract
         public override bool CanInteract()
         {
-            return !applied && base.CanInteract();
+            return !consumed && base.CanInteract();
+        }
+
+        // Consume
+        public void Consume()
+        {
+            consumed = true;
+            Tweens.OpacityTween = FloatTween.Create(TweenStyle.Linear, Opacity, 0, 1000, Unparent);
         }
     }
 }
