@@ -267,13 +267,16 @@ namespace Remizione
         // UpdateFootstep
         private void UpdateFootstep()
         {
-            if (Room == null)
+            if (Room == null || !IsMoving)
                 return;
 
             if (IsPlayer && MaxHP == 0)
                 return;
 
             if (Sprite.Player.Frame == null || Sprite.Player.Frame == footstepLastUsedFrame || !Sprite.Player.Frame.IsTrigger)
+                return;
+
+            if (!IsMoving)
                 return;
 
             for (var i = 0; i < Room.CulledThings.Count; i++)
@@ -1243,6 +1246,7 @@ namespace Remizione
             if (HeldProp == null || Room == null)
                 return;
 
+            ForceStand();
             var state = BodyMachine.FindOrCreateState<BodyPlaceHeldPropState>();
             BodyMachine.ChangeState(state.GetType());
         }

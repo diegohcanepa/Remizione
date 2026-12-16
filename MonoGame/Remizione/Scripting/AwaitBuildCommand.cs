@@ -1,4 +1,5 @@
 ﻿using Adberration.Scripting;
+using Engendro.Audio;
 
 namespace Remizione.Scripting
 {
@@ -42,7 +43,12 @@ namespace Remizione.Scripting
         protected override void OnExecutionCompleted()
         {
             if (target != null && materialProp != null)
+            {
                 target.Build(materialProp);
+
+                if (target.Built)
+                    Sound.Play(SoundNames.BuiltNotification);
+            }
 
             actor = null;
             materialProp = null;

@@ -11,6 +11,7 @@
         internal const string Bonfire = nameof(Bonfire);
         internal const string BonfireMenu = nameof(BonfireMenu);
         internal const string Break = nameof(Break);
+        internal const string BuiltNotification = nameof(BuiltNotification);
         internal const string ButtonHover = nameof(ButtonHover);
         internal const string ButtonPress = nameof(ButtonPress);
         internal const string CineraryUrnBreak = nameof(CineraryUrnBreak);

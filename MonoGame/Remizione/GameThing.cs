@@ -1536,7 +1536,7 @@ namespace Remizione
         // ShowFlyOff
         public FlyOff? ShowFlyOff(string text, Color color)
         {
-            return ShowFlyOff(text, color, ScaleInfo.Text.Small.X);
+            return ShowFlyOff(text, color, ScaleInfo.Text.Medium.X);
         }
 
         // ShowFlyOff

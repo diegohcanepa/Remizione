@@ -85,7 +85,7 @@ namespace Remizione
                     else
                         AnimationPlayer.GoTo(CurrentPieces);
 
-                    ProgressLabel = RequiredPieces == 0 ? string.Empty : $"{(float)CurrentPieces / RequiredPieces * 100}%";
+                    ProgressLabel = Built ? string.Empty : $"{(float)CurrentPieces / RequiredPieces * 100}%";
                 }
             }
         }
