@@ -3,16 +3,18 @@
 namespace Remizione
 {
     /// <summary>
-    /// MaterialProp
+    /// Material
     /// </summary>
-    public class MaterialProp : Prop
+    public abstract class Material : Prop
     {
         private bool consumed;
 
         // Constrcutor
-        public MaterialProp(GameSession session, string name)
+        protected Material(GameSession session, string name)
             : base(session, name)
         {
+            Atlas = Atlases.Props;
+            Verb = Verb.Lift;
         }
 
         // CanInteract
@@ -27,5 +29,8 @@ namespace Remizione
             consumed = true;
             Tweens.OpacityTween = FloatTween.Create(TweenStyle.Linear, Opacity, 0, 1000, Unparent);
         }
+
+        // MaterialType
+        public abstract MaterialType MaterialType { get; }
     }
 }

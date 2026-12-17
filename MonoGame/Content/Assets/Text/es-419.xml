@@ -101,6 +101,8 @@
   <String Key="Languages.es-es">Español (España)</String>
   <String Key="Languages.fr-fr">Français</String>
   <String Key="Languages.ru-ru">Русский</String>
+  <String Key="MaterialType.Stone">Piedra</String>
+  <String Key="MaterialType.Wood">Madera</String>
   <String Key="Menu.Controls.Keyboard.Interact">Interactuar</String>
   <String Key="Menu.Controls.Keyboard.Inventory">Inventario</String>
   <String Key="Menu.Controls.Keyboard.Kick">Patear (cuando esté disponible)</String>
@@ -282,7 +284,6 @@ Bla bla bla</String>
   <String Key="Prop.Gravestone">Lápida</String>
   <String Key="Prop.Lever">Palanca</String>
   <String Key="Prop.PetrifiedTree">Árbol petrificado</String>
-  <String Key="Prop.Plank">Tablón</String>
   <String Key="Prop.Pottery">Vasija</String>
   <String Key="Prop.Sack">Saco</String>
   <String Key="Prop.Skull">Cráneo</String>
@@ -293,6 +294,7 @@ Bla bla bla</String>
   <String Key="Prop.Tree">Árbol desollado</String>
   <String Key="Prop.Trunk">Baúl</String>
   <String Key="Prop.Tunnel">Túnel</String>
+  <String Key="Prop.Wood">Madera</String>
   <String Key="Room.Threshold">El Umbral</String>
   <String Key="StatusType.Laceration">¡LACERACIÓN!</String>
   <String Key="StatusType.Putrefaction">Putrefacción</String>

@@ -178,6 +178,7 @@
             <key type="filename">Boat-assets/Boat03.png</key>
             <key type="filename">Boat-assets/Boat04.png</key>
             <key type="filename">Boat-assets/Boat05.png</key>
+            <key type="filename">Boat-assets/BoatShadow.png</key>
             <struct type="IndividualSpriteSettings">
                 <key>pivotPoint</key>
                 <point_f>0.5,0.5</point_f>

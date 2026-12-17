@@ -101,6 +101,8 @@
   <String Key="Languages.es-es">Español (España)</String>
   <String Key="Languages.fr-fr">Français</String>
   <String Key="Languages.ru-ru">Русский</String>
+  <String Key="MaterialType.Stone">Stone</String>
+  <String Key="MaterialType.Wood">Wood</String>
   <String Key="Menu.Controls.Keyboard.Interact">Interact</String>
   <String Key="Menu.Controls.Keyboard.Inventory">Inventory</String>
   <String Key="Menu.Controls.Keyboard.Kick">Kick (when available)</String>
@@ -282,7 +284,6 @@ Bla bla bla</String>
   <String Key="Prop.Gravestone">Gravestone</String>
   <String Key="Prop.Lever">Lever</String>
   <String Key="Prop.PetrifiedTree">Petrified tree</String>
-  <String Key="Prop.Plank">Plank</String>
   <String Key="Prop.Pottery">Clay pot</String>
   <String Key="Prop.Sack">Sack</String>
   <String Key="Prop.Skull">Skull</String>
@@ -293,6 +294,7 @@ Bla bla bla</String>
   <String Key="Prop.Tree">Flayed Tree</String>
   <String Key="Prop.Trunk">Trunk</String>
   <String Key="Prop.Tunnel">Tunnel</String>
+  <String Key="Prop.Wood">Wood</String>
   <String Key="Room.Threshold">The Threshold</String>
   <String Key="StatusType.Laceration">LACERATION!</String>
   <String Key="StatusType.Putrefaction">Putrefaction</String>

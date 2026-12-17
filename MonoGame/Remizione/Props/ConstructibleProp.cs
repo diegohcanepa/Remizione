@@ -23,7 +23,13 @@ namespace Remizione
         {
             Sprite.ClearAnimations();
             var animation = AddAnimation("Default");
-            animation.AddFrameSequence(DefaultImageName, 1000, 1, RequiredPieces);
+            animation.AddFrameSequence(DefaultImageName, 1000, 1, RequiredMaterial);
+        }
+
+        // RefreshProgressLabel
+        private void RefreshProgressLabel()
+        {
+            ProgressLabel = Built ? string.Empty : $"{Localization.GetValue(MaterialType)} {CurrentMaterial}/{RequiredMaterial}";
         }
 
         #endregion
@@ -34,24 +40,25 @@ namespace Remizione
         protected override void OnLoad()
         {
             base.OnLoad();
-            AnimationPlayer.GoTo(CurrentPieces);
+            AnimationPlayer.GoTo(CurrentMaterial);
+            RefreshProgressLabel();
         }
 
         #endregion
 
         // Build
-        public void Build(MaterialProp material)
+        public void Build(Material material)
         {
             if (Built)
                 return;
 
-            if (PieceName != material.DeclaredName)
+            if (MaterialType != material.MaterialType)
                 return;
 
             if (BuildSound != null)
                 PlaySound(BuildSound);
 
-            CurrentPieces++;
+            CurrentMaterial++;
 
             Tweens.XTween = FloatTween.Create(TweenStyle.Linear, X, X + .5f, 60, 12);
             Tweens.AltitudeTween = FloatTween.Create(TweenStyle.CubicIn, Altitude, 2, 150, 2);
@@ -67,11 +74,11 @@ namespace Remizione
 
         // Built
         [ScriptProperty]
-        public bool Built => RequiredPieces == CurrentPieces;
+        public bool Built => RequiredMaterial == CurrentMaterial;
 
-        // CurrentPieces
+        // CurrentMaterial
         [ScriptProperty]
-        public int CurrentPieces
+        public int CurrentMaterial
         {
             get;
             set
@@ -80,26 +87,26 @@ namespace Remizione
                 {
                     field = value;
 
-                    if (field > RequiredPieces)
-                        field = RequiredPieces;
+                    if (field > RequiredMaterial)
+                        field = RequiredMaterial;
                     else
-                        AnimationPlayer.GoTo(CurrentPieces);
+                        AnimationPlayer.GoTo(CurrentMaterial);
 
-                    ProgressLabel = Built ? string.Empty : $"{(float)CurrentPieces / RequiredPieces * 100}%";
+                    RefreshProgressLabel();
                 }
             }
         }
 
-        // PieceName
+        // Material
         [ScriptProperty]
-        public string PieceName { get; set; } = string.Empty;
+        public MaterialType MaterialType { get; set; }
 
         // ProgressLabel
         public string ProgressLabel { get; private set; } = string.Empty;
 
-        // RequiredPieces
+        // RequiredMaterial
         [ScriptProperty]
-        public int RequiredPieces
+        public int RequiredMaterial
         {
             get;
             set

@@ -679,16 +679,16 @@ namespace Remizione
         // CanBuild
         public bool CanBuild(GameThing target)
         {
-            if (HeldProp == null)
+            if (HeldProp is not Material material)
                 return false;
             
             if (target is not ConstructibleProp cp)
                 return false;
 
-            if (cp.CurrentPieces == cp.RequiredPieces)
+            if (cp.CurrentMaterial == cp.RequiredMaterial)
                 return false;
 
-            return cp.PieceName == HeldProp.DeclaredName;
+            return cp.MaterialType == material.MaterialType;
         }
 
         // CanInteract

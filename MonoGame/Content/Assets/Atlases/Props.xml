@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with TexturePacker https://www.codeandweb.com/texturepacker -->
-<!-- $TexturePacker:SmartUpdate:b44a5f32e0107822461f5bdfc2267ae5:831c9d807a9c8aeb8a8c2ea2c88679f0:124b3bd0ff56be329062dd178e80040a$ -->
+<!-- $TexturePacker:SmartUpdate:b3835eb6ae313daed24fe85f64166a3a:5ad7c03db7cd6f5735f0ac46f2027bf0:124b3bd0ff56be329062dd178e80040a$ -->
 <!--Format:
 n  => name of the sprite
 x  => sprite x pos in texture
@@ -84,7 +84,6 @@ triangles  => sprite triangulation, 3 vertex indices per triangle
     <sprite n="LargeRockBShadow.png" x="63" y="65" w="44" h="16"/>
     <sprite n="LargeRockC.png" x="175" y="21" w="49" h="51"/>
     <sprite n="LargeRockCShadow.png" x="119" y="46" w="45" h="16"/>
-    <sprite n="Plank.png" x="2" y="506" w="18" h="4"/>
     <sprite n="PotteryA.png" x="166" y="46" w="7" h="12"/>
     <sprite n="PotteryARemains1.png" x="212" y="114" w="5" h="4"/>
     <sprite n="PotteryARemains2.png" x="303" y="46" w="4" h="5"/>
@@ -150,4 +149,5 @@ triangles  => sprite triangulation, 3 vertex indices per triangle
     <sprite n="WaterPuddleA.png" x="226" y="55" w="22" h="7"/>
     <sprite n="WaterPuddleB.png" x="192" y="135" w="15" h="13"/>
     <sprite n="WaterPuddleC.png" x="277" y="87" w="19" h="12"/>
+    <sprite n="Wood.png" x="2" y="506" w="18" h="4"/>
 </TextureAtlas>

@@ -22,7 +22,7 @@ namespace Remizione
         private static readonly Sprite cursorSprite;
         private static OutlineEffect? effect;
         private static readonly FloatTween shakeTween = new();
-        private static readonly TextSprite subTextSprite = new(Fonts.CommonOutline) { Scale = ScaleInfo.Text.VeryLarge };
+        private static readonly TextSprite subTextSprite = new(Fonts.CommonOutline) { Scale = ScaleInfo.Text.Large };
         private static readonly TextSprite textSprite;
 
         #endregion

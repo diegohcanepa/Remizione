@@ -9,7 +9,7 @@ namespace Remizione.Scripting
     internal sealed class AwaitBuildCommand : AwaitableCommand
     {
         private Actor? actor;
-        private MaterialProp? materialProp;
+        private Material? materialProp;
         private ConstructibleProp? target;
 
         // Constructor
@@ -28,7 +28,7 @@ namespace Remizione.Scripting
             if (actor == null || actor.HeldProp == null)
                 return;
 
-            materialProp = actor.HeldProp as MaterialProp;
+            materialProp = actor.HeldProp as Material;
             if (materialProp == null)
                 return;
 

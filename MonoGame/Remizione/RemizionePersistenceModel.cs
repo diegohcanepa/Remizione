@@ -32,7 +32,7 @@ namespace Remizione
 
             // ConstructibleProp
             persistentType = Track(typeof(ConstructibleProp));
-            persistentType.Track(nameof(ConstructibleProp.CurrentPieces));
+            persistentType.Track(nameof(ConstructibleProp.CurrentMaterial));
 
             // FigTree
             persistentType = Track(typeof(FigTree));

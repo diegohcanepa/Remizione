@@ -17,7 +17,7 @@
             if (!CanExecute(data, player, target, verb))
                 return;
 
-            if (player.HeldProp is MaterialProp materialProp && target is ConstructibleProp { } cp)
+            if (player.HeldProp is Material materialProp && target is ConstructibleProp { } cp)
             {
                 /*
                 player.ReleaseHeldProp();

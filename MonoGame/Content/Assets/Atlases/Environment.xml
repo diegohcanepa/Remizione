@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with TexturePacker https://www.codeandweb.com/texturepacker -->
-<!-- $TexturePacker:SmartUpdate:8a2efb110bfedb8b944f6d94f009fb48:ab7eef13f094f28328665328fdcaf6f4:90dd61259f597836213851943cf8b193$ -->
+<!-- $TexturePacker:SmartUpdate:4a8a8b4571b5e191b6549851448e6ed3:bce8ebc246b92fe01e84840895b6e3f7:90dd61259f597836213851943cf8b193$ -->
 <!--Format:
 n  => name of the sprite
 x  => sprite x pos in texture
@@ -80,7 +80,6 @@ triangles  => sprite triangulation, 3 vertex indices per triangle
     <sprite n="LightningLight.png" x="2" y="2" w="266" h="158"/>
     <sprite n="Orb.png" x="17" y="393" w="11" h="11"/>
     <sprite n="PistolBullet.png" x="28" y="469" w="8" h="1"/>
-    <sprite n="Plank.png" x="55" y="354" w="18" h="3"/>
     <sprite n="PotteryA.png" x="17" y="445" w="12" h="7"/>
     <sprite n="PotteryB.png" x="2" y="487" w="12" h="12"/>
     <sprite n="PotteryB_Cracked.png" x="16" y="487" w="12" h="12"/>
@@ -125,4 +124,5 @@ triangles  => sprite triangulation, 3 vertex indices per triangle
     <sprite n="ToxicGut12.png" x="58" y="497" w="4" h="2"/>
     <sprite n="ToxicGutStain1.png" x="17" y="380" w="18" h="11"/>
     <sprite n="ToxicGutStain2.png" x="37" y="366" w="17" h="10"/>
+    <sprite n="Wood.png" x="55" y="354" w="18" h="3"/>
 </TextureAtlas>

@@ -180,7 +180,7 @@ namespace Remizione
             AotTypeRegistry.Register(typeof(Flesh));
             AotTypeRegistry.Register(typeof(GameRoom));
             AotTypeRegistry.Register(typeof(GroundTorch));
-            AotTypeRegistry.Register(typeof(MaterialProp));
+            AotTypeRegistry.Register(typeof(Wood));
             AotTypeRegistry.Register(typeof(Orb));
             AotTypeRegistry.Register(typeof(Pottery));
             AotTypeRegistry.Register(typeof(ProceduralRoom));

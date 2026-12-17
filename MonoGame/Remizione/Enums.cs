@@ -140,6 +140,9 @@ namespace Remizione
     // MapNodeState
     public enum MapNodeState { Current, Start, Visited, NotVisited, End };
 
+    // MaterialType
+    public enum MaterialType { Stone, Wood }
+
     // MenuItemName
     public enum MenuItemName { Options, Resume, Start, Exit, ExitToMainMenu, Yes, No, Cancel, Accept, Credits, WishlistNow, Memoirs }
 
