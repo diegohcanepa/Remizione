@@ -26,7 +26,7 @@ namespace Remizione.Scripting
                 Sound.Play(SoundNames.CycleDark);
             }
         }
-        
+
         #endregion
 
         // IsAwaiting

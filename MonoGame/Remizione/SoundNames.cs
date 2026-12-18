@@ -14,6 +14,7 @@
         internal const string BuiltNotification = nameof(BuiltNotification);
         internal const string ButtonHover = nameof(ButtonHover);
         internal const string ButtonPress = nameof(ButtonPress);
+        internal const string CineraryUrnAction = nameof(CineraryUrnAction);
         internal const string CineraryUrnBreak = nameof(CineraryUrnBreak);
         internal const string CraftActive = nameof(CraftActive);
         internal const string CycleDark = nameof(CycleDark);

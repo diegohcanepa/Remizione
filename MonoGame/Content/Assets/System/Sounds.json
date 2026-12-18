@@ -25,6 +25,7 @@
     { "name": "ButtonHover", "pitchVariance": 0.25, "volume": 0.5 },
     { "name": "ButtonPress", "soundCount": 2, "scope": "Global" },
     { "name": "CardWhoosh", "soundCount": 6 },
+    { "name": "CineraryUrnAction", "scope": "Global" },
     { "name": "CineraryUrnBreak" },
     { "name": "CineraryUrnUnlock" },
     { "name": "ConsumeBite" },

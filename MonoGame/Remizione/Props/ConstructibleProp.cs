@@ -129,7 +129,7 @@ namespace Remizione
         public override void DrawMeter(GameTime gameTime)
         {
             base.DrawMeter(gameTime);
-            
+
             if (IsAmountVisible())
                 amountText.Draw(gameTime);
         }

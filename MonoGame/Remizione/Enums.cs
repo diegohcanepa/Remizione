@@ -40,6 +40,9 @@ namespace Remizione
     // BodySize
     public enum BodySize { Small, Medium, Large }
 
+    // CineraryUrnAction
+    public enum CineraryUrnAction { None, PlaceTarget, ReloadTarget }
+
     // CombatDecisionType
     public enum CombatDecisionType { None, Attack, Curse, Charge, LurkMove, MoveNearby, RandomMove }
 

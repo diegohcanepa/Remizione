@@ -91,7 +91,7 @@ namespace Remizione
                 amountText.Text = $"{Value}/{MaximumValue}";
             else
                 amountText.Text = Value.ToString(CultureInfo.InvariantCulture);
-            
+
             amountText.Position = container.BoundingBox.GetPoint(RectanglePoint.Top, 0, .5f);
         }
 
@@ -204,7 +204,7 @@ namespace Remizione
                 {
                     field = value;
                     Invalidate();
-                }   
+                }
             }
         }
 

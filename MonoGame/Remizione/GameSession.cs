@@ -678,7 +678,7 @@ namespace Remizione
         // DisplayHPMeter
         [ScriptProperty]
         public bool DisplayHPMeter { get; set; }
-        
+
         // EnoughMaterials
         [ScriptProperty]
         public bool EnoughMaterials => PlayerData.Inventory.Find(ItemNames.Material) is Item item && item.Amount >= 5;
@@ -752,7 +752,7 @@ namespace Remizione
 
                 // Session is awaiting script
                 //if (IsAwaiting)
-                  //  return false;
+                //  return false;
 
                 return true;
             }

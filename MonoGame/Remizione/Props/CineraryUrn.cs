@@ -15,6 +15,8 @@ namespace Remizione
         private Cycle lastKnownCycle = Cycle.Light;
         private readonly FloatTween amountTextTween = new();
 
+        #region Constructor
+
         // Constructor
         public CineraryUrn(GameSession session, string name)
             : base(session, name)
@@ -46,6 +48,8 @@ namespace Remizione
             };
         }
 
+        #endregion
+
         #region Private members
 
         // InvalidateAmount
@@ -76,7 +80,7 @@ namespace Remizione
                     PlaySound(SoundNames.VesselCover);
                 }
             }
-            
+
             IsOpen = lastKnownCycle == Cycle.Dark;
         }
 
@@ -85,8 +89,21 @@ namespace Remizione
         {
             if (Ashes >= AshCost)
             {
+                if (Target == null || Action == CineraryUrnAction.None)
+                    return;
+
+                if (Action == CineraryUrnAction.ReloadTarget)
+                {
+                    Target?.Reload();
+                }
+                else if (Action == CineraryUrnAction.PlaceTarget)
+                {
+                    Sound.Play(SoundNames.CineraryUrnAction);
+                    Room?.Children.Add(Target);
+                    Target.Tweens.OpacityTween = FloatTween.Create(TweenStyle.CubicIn, 0, 1, 3000);
+                }
+
                 Die();
-                Target?.Reload();
             }
         }
 
@@ -129,6 +146,10 @@ namespace Remizione
         }
 
         #endregion
+
+        // Action
+        [ScriptProperty]
+        public CineraryUrnAction Action { get; set; }
 
         // Ashes
         [ScriptProperty]

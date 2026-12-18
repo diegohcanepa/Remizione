@@ -681,7 +681,7 @@ namespace Remizione
         {
             if (HeldProp is not Material material)
                 return false;
-            
+
             if (target is not ConstructibleProp cp)
                 return false;
 

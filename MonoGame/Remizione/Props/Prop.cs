@@ -199,6 +199,7 @@ namespace Remizione
         {
             base.OnUpdate(gameTime);
 
+            Shadow.OpacityFactor = Opacity;
             Shadow.Update(gameTime);
 
             if (!RevealArea.IsEmpty && Session.Player?.MaxHP > 0)
