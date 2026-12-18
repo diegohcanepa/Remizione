@@ -91,7 +91,7 @@ namespace Engendro
     public enum SwitchState { Off, On }
 
     // TransformChange
-    public enum TransformChange { Altitude, Effects, PivotOrigin, Position, Rotation, Scale }
+    public enum TransformChange { Altitude, BoundingBox, Effects, PivotOrigin, Position, Rotation, Scale }
 
     // TransitionState
     public enum TransitionState { In, Out }

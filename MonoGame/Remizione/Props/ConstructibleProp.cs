@@ -1,6 +1,7 @@
 ﻿using Adberration.Scripting;
 using Engendro;
 using Engendro.Audio;
+using Microsoft.Xna.Framework;
 
 namespace Remizione
 {
@@ -9,11 +10,20 @@ namespace Remizione
     /// </summary>
     public class ConstructibleProp : Prop
     {
+        private readonly TextSprite amountText;
+
         // Constructor
         public ConstructibleProp(GameSession session, string name)
             : base(session, name)
         {
             AutoPlayAnimation = false;
+
+            this.amountText = new(Fonts.CommonOutline)
+            {
+                Color = Colors.Palette.AmountText,
+                PivotOrigin = RectanglePoint.Bottom,
+                Scale = ScaleInfo.Text.Medium
+            };
         }
 
         #region Private members
@@ -26,10 +36,19 @@ namespace Remizione
             animation.AddFrameSequence(DefaultImageName, 1000, 1, RequiredMaterial);
         }
 
-        // RefreshProgressLabel
-        private void RefreshProgressLabel()
+        // InvalidateAmount
+        private void InvalidateAmount()
         {
-            ProgressLabel = Built ? string.Empty : $"{Localization.GetValue(MaterialType)} {CurrentMaterial}/{RequiredMaterial}";
+            amountText.Text = Built ? string.Empty : $"{Localization.GetValue(MaterialType)} {CurrentMaterial} / {RequiredMaterial}";
+        }
+
+        // IsAmountVisible
+        private bool IsAmountVisible()
+        {
+            if (Session.IsAwaiting)
+                return false;
+
+            return Session.InteractionContext.Target == this || Session.InteractionData.Target == this;
         }
 
         #endregion
@@ -41,7 +60,16 @@ namespace Remizione
         {
             base.OnLoad();
             AnimationPlayer.GoTo(CurrentMaterial);
-            RefreshProgressLabel();
+            InvalidateAmount();
+        }
+
+        // OnTransform
+        protected override void OnTransform(TransformChange change)
+        {
+            base.OnTransform(change);
+
+            if (change is TransformChange.BoundingBox or TransformChange.Position)
+                amountText.Position = GetOverheadPosition();
         }
 
         #endregion
@@ -92,9 +120,18 @@ namespace Remizione
                     else
                         AnimationPlayer.GoTo(CurrentMaterial);
 
-                    RefreshProgressLabel();
+                    InvalidateAmount();
                 }
             }
+        }
+
+        // DrawMeter
+        public override void DrawMeter(GameTime gameTime)
+        {
+            base.DrawMeter(gameTime);
+            
+            if (IsAmountVisible())
+                amountText.Draw(gameTime);
         }
 
         // Material

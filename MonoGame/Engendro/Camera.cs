@@ -198,7 +198,7 @@ namespace Engendro
 
         #region Public members
 
-        public float ApproachTolerance { get; set; } = 1.5f;
+        public float ApproachTolerance { get; set; } = 1f;
         public bool AtBottom => position.Y >= bottomBarrier - 0.1f;
         public bool AtLeft => position.X <= leftBarrier + 0.1f;
         public bool AtRight => position.X >= rightBarrier - 0.1f;

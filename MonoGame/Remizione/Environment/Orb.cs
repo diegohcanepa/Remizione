@@ -18,6 +18,7 @@ namespace Remizione
         public Orb(GameSession session, string name)
             : base(session, name)
         {
+            AllowDestinationMark = false;
             ApproachBehavior = ApproachBehavior.Over;
             Atlas = Atlases.Environment;
             Hotspot = new Polygon("11,0;11,9;0,9;0,0");
@@ -73,9 +74,9 @@ namespace Remizione
         {
             base.OnLoad();
 
-            fadeTween.Start(TweenStyle.CubicIn, 0, 1, 1000);
+            fadeTween.Start(TweenStyle.CubicIn, 0, 1, 600);
             Tweens.OpacityTween = FloatTween.Create(TweenStyle.Linear, .9f, 1, 90, -1);
-            Tweens.ScaleTween = Vector2Tween.Create(TweenStyle.CubicIn, .1f, .6f, 400);
+            Tweens.ScaleTween = Vector2Tween.Create(TweenStyle.CubicIn, .1f, .6f, 100);
         }
 
         // OnUpdate

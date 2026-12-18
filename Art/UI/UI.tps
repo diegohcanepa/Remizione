@@ -204,6 +204,21 @@
                 <key>scale9FromFile</key>
                 <false/>
             </struct>
+            <key type="filename">GrainBackground-assets/GrainBackground.png</key>
+            <struct type="IndividualSpriteSettings">
+                <key>pivotPoint</key>
+                <point_f>0.5,0.5</point_f>
+                <key>spriteScale</key>
+                <double>1</double>
+                <key>scale9Enabled</key>
+                <false/>
+                <key>scale9Borders</key>
+                <rect>60,34,120,67</rect>
+                <key>scale9Paddings</key>
+                <rect>60,34,120,67</rect>
+                <key>scale9FromFile</key>
+                <false/>
+            </struct>
             <key type="filename">Inventory-assets/InventoryItemSlot1.png</key>
             <key type="filename">Inventory-assets/InventoryItemSlot2.png</key>
             <key type="filename">Inventory-assets/InventoryItemSlot3.png</key>
@@ -905,6 +920,7 @@
                     <filename>DialogBox-assets</filename>
                     <filename>Modifiers-assets</filename>
                     <filename>Statuses-assets</filename>
+                    <filename>GrainBackground-assets</filename>
                 </array>
             </struct>
         </map>

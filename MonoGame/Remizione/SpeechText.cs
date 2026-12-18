@@ -15,9 +15,6 @@ namespace Remizione
     {
         #region Constants
 
-        private const string exclamationLow = "!";
-        private const string exclamationMedium = "!!";
-        private const string exclamationHigh = "!!!";
         private const int maxWidth = 120;
 
         #endregion
@@ -27,10 +24,8 @@ namespace Remizione
         private static readonly List<SpeechText> activeTexts = [];
         private int autoHideCooldown;
         private int inputCooldown;
-        private readonly Vector2Tween shakeTween = new();
         private SoundInstance? speakerSoundInstance;
         private readonly TextSprite text;
-
         private bool isPositionedBelow;
 
         #endregion
@@ -87,28 +82,6 @@ namespace Remizione
             text.Position = new Vector2(expectedX, expectedY);
         }
 
-        // Shake
-        private void Shake(string text)
-        {
-            shakeTween.Stop();
-            var bounces = 0;
-            float force = 0;
-
-            if (text.Contains(exclamationMedium) || text.Contains(exclamationHigh))
-            {
-                force = .4f;
-                bounces = 9;
-            }
-            else if (text.Contains(exclamationLow))
-            {
-                force = .1f;
-                bounces = 6;
-            }
-
-            if (force > 0)
-                shakeTween.Start(TweenStyle.Linear, new Vector2(-force), new Vector2(force), 50, bounces);
-        }
-
         // UpdateState
         private void UpdateState(GameTime gameTime)
         {
@@ -150,15 +123,7 @@ namespace Remizione
         protected override void OnDraw(GameTime gameTime)
         {
             Game.SpriteBatch.Begin(Actor.Session.Camera, SamplerState.LinearClamp);
-
-            if (shakeTween.IsRunning)
-                text.Position += shakeTween.CurrentValue;
-
             text.Draw(gameTime);
-
-            if (shakeTween.IsRunning)
-                text.Position -= shakeTween.CurrentValue;
-
             Game.SpriteBatch.End();
         }
 
@@ -169,7 +134,6 @@ namespace Remizione
                 inputCooldown -= gameTime.ElapsedGameTime.Milliseconds;
 
             UpdateState(gameTime);
-            shakeTween.Update(gameTime);
             text.Update(gameTime);
 
             if (!text.IsTyping && speakerSoundInstance?.Looped == true)
@@ -210,7 +174,6 @@ namespace Remizione
             AwaitInput = false;
             text.Clear();
             text.StopTyping();
-            shakeTween.Stop();
             speakerSoundInstance?.Stop();
             speakerSoundInstance = null;
             State = SpeechTextState.Hidden;
@@ -240,7 +203,7 @@ namespace Remizione
                 activeTexts.Add(this);
 
             this.text.Text = text;
-            this.text.Scale = ScaleInfo.Text.Large;
+            this.text.Scale = ScaleInfo.Text.VeryLarge;
 
             if (awaitInput)
                 autoHideCooldown = 0;
@@ -261,7 +224,6 @@ namespace Remizione
             }
 
             Layout();
-            Shake(text);
             Actor.StartTalking();
             inputCooldown = 100;
         }

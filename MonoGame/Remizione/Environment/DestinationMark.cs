@@ -21,7 +21,7 @@ namespace Remizione
             this.sprite = new Sprite(Atlases.Environment.DestinationMark)
             {
                 Color = Colors.DestinationMark,
-                Opacity = .5f,
+                Opacity = .8f,
                 PivotOrigin = RectanglePoint.Center,
                 Scale = new(.7f)
             };

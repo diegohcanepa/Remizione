@@ -146,7 +146,7 @@ namespace Remizione
                 }
                 else if (RemainingTime > 0)
                 {
-                    float elapsed = (float)gameTime.ElapsedGameTime.TotalSeconds;
+                    float elapsed = (float)gameTime.ElapsedGameTime.TotalSeconds * Session.CycleManager.TimeScale;
                     RemainingTime -= elapsed;
 
                     if (RemainingTime <= 0)

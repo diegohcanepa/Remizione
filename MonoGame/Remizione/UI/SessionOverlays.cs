@@ -43,13 +43,6 @@ namespace Remizione
                 session.Game.SceneManager.Push(scene);
         }
 
-        // StopPlayer
-        private void StopPlayer()
-        {
-            session.Player?.StopMoving();
-            session.Camera.FocusTarget();
-        }
-
         #endregion
 
         // ShowDialog
@@ -73,7 +66,7 @@ namespace Remizione
             if (session.Game.SceneManager.CurrentScene is not InfoScene)
             {
                 session.Game.SceneManager.PopUntil(session);
-                var scene = new InfoScene();
+                var scene = new InfoScene(session);
                 session.Game.SceneManager.Push(scene);
                 scene.Show(text);
             }

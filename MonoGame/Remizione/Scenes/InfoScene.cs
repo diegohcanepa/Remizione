@@ -12,8 +12,10 @@ namespace Remizione
     {
         #region Private members
 
+        private readonly Sprite background = new(Atlases.UI.GrainBackground) { Opacity = .7f };
         private readonly FloatTween opacityTween = new();
         private float safeTimeWindow;
+        private readonly GameSession session;
         private readonly TextSprite text;
         private bool transitionDone;
         private readonly Sprite transitionImage = new(Atlases.UI.TransitionBackground)
@@ -26,16 +28,20 @@ namespace Remizione
         #region Constructor
 
         // Constructor
-        public InfoScene()
+        public InfoScene(GameSession session)
             : base()
         {
+            this.session = session;
+            this.BackgroundColor = Color.Black;
+            this.PausePreviousScenes = true;
+
             // Text
             this.text = new(Fonts.Common)
             {
                 Color = Colors.Palette.TextDark,
                 MaximumWidth = 150,
-                PivotOrigin = RectanglePoint.Top,
-                Position = Screen.Area.GetPoint(RectanglePoint.Center, 0, -20),
+                PivotOrigin = RectanglePoint.Center,
+                Position = Screen.Area.GetPoint(RectanglePoint.Center, 0, -5),
                 Scale = ScaleInfo.Text.ExtraLarge,
             };
         }
@@ -62,6 +68,7 @@ namespace Remizione
             base.OnActivate();
             transitionDone = false;
             text.Opacity = 0;
+            background.Opacity = 0;
             transitionImage.Tweens.YTween = FloatTween.Create(TweenStyle.CubicIn, 0, 200, 1000, ShowCore);
             MouseCursor.Icon = MouseCursorIcon.Wait;
             MouseCursor.Text = null;
@@ -74,14 +81,17 @@ namespace Remizione
         {
             Game.SpriteBatch.Begin(Game.Camera);
             transitionImage.Draw(gameTime);
+            background.Draw(gameTime);
             text.Draw(gameTime);
             Game.SpriteBatch.End();
+
+            session.Environment.DrawAshParticles(gameTime);
         }
 
         // OnHandleInput
         protected override HandleInputResult OnHandleInput(GameTime gameTime)
         {
-            if (safeTimeWindow <= 0)
+            if (transitionDone && safeTimeWindow <= 0)
             {
                 if (InputManager.DefaultPlayer.Mouse.IsLeftButtonPressed())
                 {
@@ -97,6 +107,8 @@ namespace Remizione
         // OnUpdate
         protected override void OnUpdate(GameTime gameTime)
         {
+            session.Environment.Update(gameTime);
+
             if (transitionDone && safeTimeWindow > 0)
             {
                 safeTimeWindow -= (float)gameTime.ElapsedGameTime.TotalSeconds;
@@ -107,6 +119,7 @@ namespace Remizione
             opacityTween.Update(gameTime);
             text.Update(gameTime);
             text.Opacity = opacityTween.CurrentValue;
+            background.Opacity = text.Opacity;
             transitionImage.Update(gameTime);
         }
 

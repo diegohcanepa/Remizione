@@ -36,8 +36,6 @@
   <String Key="InputBinding.Inspect">Examinar</String>
   <String Key="InputBinding.NextDialog">Siguiente</String>
   <String Key="InputBinding.Select">Seleccionar</String>
-  <String Key="InteractionMode.Explore">Explorar</String>
-  <String Key="InteractionMode.Strike">Golpear</String>
   <String Key="Item.AmberSap.Description">Savia espesa y amarga extraída de cortezas antiguas. Al untarse sobre troncos secos, penetra las grietas resecas y fuerza el brote en la madera que ya se creía muerta.</String>
   <String Key="Item.AmberSap.Effect">Despierta madera muerta</String>
   <String Key="Item.AmberSap.Name">Savia de Ámbar</String>
@@ -54,28 +52,28 @@
   <String Key="Item.FulguriteCrystal.Description">Una concreción áspera de sílice y escoria, nacida en el instante en que la rabia del cielo calcinó la tierra muerta. En su cara más llana lleva grabado a punzón el glifo de la fijación alquímica, sellado con cera rancia. Al romper el sello sobre un condenado, la piedra clama a las alturas y descarga un rayo fulminante que consume su carne.</String>
   <String Key="Item.FulguriteCrystal.Name">Fulgurite crystal</String>
   <String Key="Item.GadlingKnuckle.Description">Una placa de hierro tosco, martillada a golpes sobre el cuero podrido de un guante de verdugo. De la articulación sobresale una púa piramidal, mellada y negra de mugre seca.</String>
-  <String Key="Item.GadlingKnuckle.Effect"></String>
+  <String Key="Item.GadlingKnuckle.Effect" />
   <String Key="Item.GadlingKnuckle.Name">Puño de púa</String>
-  <String Key="Item.IronKey.Description">Un pedazo de hierro deforme, limado a mano. Puede abrir cerrojos forjados en hierro.</String>
-  <String Key="Item.IronKey.Effect">Abre cerrojos forjados</String>
+  <String Key="Item.IronKey.Description">Un pedazo de hierro deforme, limado a mano que sirve para abrir cerrojos.</String>
+  <String Key="Item.IronKey.Effect">Abre cerrojos</String>
   <String Key="Item.IronKey.Name">Llave de hierro</String>
   <String Key="Item.Lift.Description">Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</String>
   <String Key="Item.Lift.Name">Alzar</String>
   <String Key="Item.Loquat.Description">Níspero silvestre de cáscara rugosa y semillas grandes. Un sustento amargo que remienda levemente la carnadura.</String>
-  <String Key="Item.Loquat.Effect"></String>
+  <String Key="Item.Loquat.Effect" />
   <String Key="Item.Loquat.Name">Níspero</String>
   <String Key="Item.Material.Description">Acumulación de restos inertes de piedra, vegetal y hueso. Debe llevarse al descanso de la fogata para labrarse en herramientas y útiles de supervivencia.</String>
   <String Key="Item.Material.Effect">Construye un item</String>
   <String Key="Item.Material.Name">Material</String>
   <String Key="Item.PrayerBonfire.Name">Plegaria de la hoguera</String>
-  <String Key="Item.Punch.Description" />
-  <String Key="Item.Punch.Effect" />
+  <String Key="Item.Punch.Description"></String>
+  <String Key="Item.Punch.Effect"></String>
   <String Key="Item.Punch.Name">Punch</String>
   <String Key="Item.PyritePebble.Description">Mineral rojo de ignición. Al frotarse contra otra superficie del mismo mineral, la fricción genera chispas de fuego cálido.</String>
   <String Key="Item.PyritePebble.Effect">Enciende fuego</String>
   <String Key="Item.PyritePebble.Name">Guijarro de Pirita</String>
   <String Key="Item.RusticAxe.Description">Un hacha primitiva de piedra caliza.</String>
-  <String Key="Item.RusticAxe.Effect"></String>
+  <String Key="Item.RusticAxe.Effect" />
   <String Key="Item.RusticAxe.Name">Hacha rústica</String>
   <String Key="Item.ServantCross.Name">Cruz del Siervo</String>
   <String Key="Item.SulfurStone.Description">Un fragmento de piedra que al entrar en contacto con el azufre desata una llama. Puede brillar por si sola si se la frota contra el suelo.</String>
@@ -251,7 +249,7 @@ Bla bla bla</String>
   <String Key="Misc.Recovering">Recuperando</String>
   <String Key="Misc.SelectSlot">Seleccionar ranura</String>
   <String Key="Misc.Stamina">Resistencia</String>
-  <String Key="Misc.StandUp"></String>
+  <String Key="Misc.StandUp" />
   <String Key="Misc.Threshold">Umbral</String>
   <String Key="Misc.Unknown">???</String>
   <String Key="Misc.WithPreposition">con</String>
@@ -298,6 +296,13 @@ Bla bla bla</String>
   <String Key="Room.Threshold">El Umbral</String>
   <String Key="StatusType.Laceration">¡LACERACIÓN!</String>
   <String Key="StatusType.Putrefaction">Putrefacción</String>
+  <String Key="Tip.Death">Sin carnadura el cuerpo se quiebra y vuelve a regenerarse para seguir padeciendo. La tierra se traga todo excepto los ítems benditos.</String>
+  <String Key="Tip.Flesh">Una lápida parida por la tierra junto a un charco de sangre y vísceras. Es la huella de un penitente que renunció a la Redención.
+
+Pronto, un alma errante reclamará los restos para empezar a padecer por su perdón.</String>
+  <String Key="Tip.Gloom">Cuando cae la cerrazón, la oscuridad lo invade todo, las urnas cinerarias abren sus bocas a las ofrendas y la tierra vuelve a parir.</String>
+  <String Key="Tip.InteractionMode">Usa el botón derecho para alternar la cruz entre modo exploración y modo golpe.</String>
+  <String Key="Tip.ItemDiscarded">Los ítems descartados son devorados por la tierra al poco rato.</String>
   <String Key="UserAction.Discard">Descartar</String>
   <String Key="UserAction.Drop">Soltar</String>
   <String Key="UserAction.Use">Usar</String>

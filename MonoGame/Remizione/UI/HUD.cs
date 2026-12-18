@@ -2,7 +2,6 @@
 using Engendro;
 using Engendro.Input;
 using Microsoft.Xna.Framework;
-using Remizione.UI;
 
 namespace Remizione
 {
@@ -13,7 +12,6 @@ namespace Remizione
     {
         #region Private fields
 
-        private readonly UIModeTip modeTip;
         private readonly UIStatuses statuses;
 
         #endregion
@@ -24,7 +22,6 @@ namespace Remizione
         public HUD(GameSession session)
             : base(session)
         {
-            this.modeTip = new(session);
             this.CycleMeter = new(session);
             this.PlayerHPMeter = new(session);
             this.InventoryMeter = new(session.PlayerData.Inventory);
@@ -43,9 +40,6 @@ namespace Remizione
         protected override void OnDraw(GameTime gameTime)
         {
             Game.SpriteBatch.Begin(Game.Camera);
-
-            if (!Session.AshesEnabled && Session.IsCurrentScene)
-                modeTip.Draw(gameTime);
 
             if (Session.DisplayHPMeter)
             {

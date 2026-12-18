@@ -155,16 +155,8 @@ namespace Remizione
             {
                 // Prop
                 case HandMode.Prop:
-                    if (target is ConstructibleProp cp)
-                    {
-                        MouseCursor.Text = cp.Label;
-                        MouseCursor.SubText = cp.ProgressLabel;
-                    }
-                    else
-                    {
-                        MouseCursor.Text = null;
-                        MouseCursor.SubText = null;
-                    }
+                    MouseCursor.Text = null;
+                    MouseCursor.SubText = null;
                     break;
 
                 // Item
@@ -193,8 +185,6 @@ namespace Remizione
                         MouseCursor.Text = target.Label;
                         if (target.ItemRewardAmount > 1)
                             MouseCursor.Text += $" (x{target.ItemRewardAmount})";
-                        else if (target is ConstructibleProp cp2)
-                            MouseCursor.SubText = cp2.ProgressLabel;
                     }
                     else
                     {

@@ -12,7 +12,6 @@ namespace Remizione
         private float darknessDamageTimer;
         private static readonly Color defaultLightMapColor = new(25, 25, 25);
         private readonly GameSession session;
-        private float timeScale = 1;
 
         #region Constructor
 
@@ -101,7 +100,7 @@ namespace Remizione
         // SetCycle
         public void SetCycle(Cycle cycle, float? remainingTime = null, bool skipTransition = false)
         {
-            timeScale = 1;
+            TimeScale = 1;
             CurrentCycle = cycle;
 
             if (remainingTime.HasValue)
@@ -123,18 +122,21 @@ namespace Remizione
         public void SpeedUp(float timeScale = 3)
         {
             if (CurrentCycle == Cycle.Light)
-                this.timeScale = Math.Max(1, timeScale);
+                this.TimeScale = Math.Max(1, timeScale);
         }
+
+        // TimeScale
+        public float TimeScale { get; private set; } = 1;
 
         // Update
         public void Update(GameTime gameTime)
         {
-            float dt = (float)gameTime.ElapsedGameTime.TotalSeconds * timeScale;
+            float dt = (float)gameTime.ElapsedGameTime.TotalSeconds * TimeScale;
             CycleRemainingTime -= dt;
 
             if (CycleRemainingTime <= 0)
             {
-                timeScale = 1f; // Vuelve a velocidad normal al entrar a la Cerrazón (o cambiar de ciclo)
+                TimeScale = 1f; // Vuelve a velocidad normal al entrar a la Cerrazón (o cambiar de ciclo)
                 Cycle nextCycle = CurrentCycle == Cycle.Dark ? Cycle.Light : Cycle.Dark;
                 if (nextCycle == Cycle.Light)
                     darknessDamageTimer = 0;

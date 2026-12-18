@@ -42,7 +42,6 @@ namespace Remizione
 
         #endregion
 
-
         #region Protected members
 
         // OnLoad
@@ -59,7 +58,7 @@ namespace Remizione
 
             if (RemainingTime >= 0)
             {
-                RemainingTime -= (float)gameTime.ElapsedGameTime.TotalSeconds;
+                RemainingTime -= (float)gameTime.ElapsedGameTime.TotalSeconds * Session.CycleManager.TimeScale;
                 if (RemainingTime <= 0)
                 {
                     AttachedLight?.Unlit(1000);

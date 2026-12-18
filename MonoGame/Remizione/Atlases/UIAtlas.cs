@@ -27,6 +27,7 @@ namespace Remizione
             DialogOptionBullet = this[nameof(DialogOptionBullet)];
             EchoBackground = this[nameof(EchoBackground)];
             FakeItem = this[nameof(FakeItem)];
+            GrainBackground = this[nameof(GrainBackground)];
             HeartIcon = this[nameof(HeartIcon)];
             HeartMeter = this[nameof(HeartMeter)];
             InspectItem = this[nameof(InspectItem)];
@@ -98,6 +99,9 @@ namespace Remizione
 
         // FakeItem
         public AtlasImage FakeItem { get; }
+
+        // GrainBackground
+        public AtlasImage GrainBackground { get; }
 
         // HeartIcon
         public AtlasImage HeartIcon { get; }

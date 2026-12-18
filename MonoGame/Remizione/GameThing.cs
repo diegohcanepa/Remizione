@@ -208,7 +208,7 @@ namespace Remizione
             var fore = Colors.HPMeter.Fore;
             var diff = Colors.HPMeter.Diff;
 
-            return new(border, back, fore, diff, new(12, 3.5f), .75f);
+            return new(border, back, fore, diff, new(12, 3), .85f);
         }
 
         // GetPivotBasedPolyOffset
@@ -630,6 +630,9 @@ namespace Remizione
         [ScriptProperty]
         public bool AffectsPathfinding { get; set; } = true;
 
+        // AllowDestinationMark
+        public bool AllowDestinationMark { get; init; } = true;
+
         // AllowInteraction
         [ScriptProperty]
         public bool AllowInteraction { get; set; } = true;
@@ -892,7 +895,7 @@ namespace Remizione
         }
 
         // DrawMeter
-        public void DrawMeter(GameTime gameTime)
+        public virtual void DrawMeter(GameTime gameTime)
         {
             if (IsHPMeterVisible())
                 hpMeter?.Draw(gameTime);

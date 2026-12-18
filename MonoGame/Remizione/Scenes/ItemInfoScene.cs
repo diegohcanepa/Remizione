@@ -15,6 +15,7 @@ namespace Remizione
         private readonly UITextButton actionButton;
         private readonly TextSprite amountText;
         private readonly UIImageButton backButton = UIImageButton.CreateBackButton();
+        private readonly Sprite background = new(Atlases.UI.GrainBackground);
         private readonly TextSprite breakChancesText;
         private readonly UITextButton dropButton;
         private readonly TextSprite effectText;
@@ -163,6 +164,7 @@ namespace Remizione
         protected override void OnDraw(GameTime gameTime)
         {
             Game.SpriteBatch.Begin(Game.Camera);
+            background.Draw(gameTime);
             imageSlot.Draw(gameTime);
             shadow.Draw(gameTime);
             image.Draw(gameTime);
@@ -211,6 +213,7 @@ namespace Remizione
                 if (dropButton.TestPressed())
                 {
                     Game.SceneManager.Pop();
+                    Session.ShowTip(Tip.ItemDiscarded);
                     player.DropItem(item);
                     return HandleInputResult.Handled;
                 }

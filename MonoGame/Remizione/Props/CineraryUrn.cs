@@ -40,9 +40,9 @@ namespace Remizione
 
             this.amountText = new(Fonts.CommonOutline)
             {
-                Color = Colors.Palette.Text,
+                Color = Colors.Palette.AmountText,
                 PivotOrigin = RectanglePoint.Bottom,
-                Scale = ScaleInfo.Text.Small
+                Scale = ScaleInfo.Text.Medium
             };
         }
 
@@ -94,14 +94,6 @@ namespace Remizione
 
         #region Protected members
 
-        // OnDraw
-        protected override void OnDraw(GameTime gameTime)
-        {
-            base.OnDraw(gameTime);
-            if (IsAmountVisible())
-                amountText.Draw(gameTime);
-        }
-
         // OnLoad
         protected override void OnLoad()
         {
@@ -116,7 +108,7 @@ namespace Remizione
             base.OnTransform(change);
 
             if (change == TransformChange.Position)
-                amountText.Position = GetOverheadPosition(new(0, 3));
+                amountText?.Position = GetOverheadPosition(new(0, 3));
         }
 
         // OnUpdate
@@ -151,6 +143,15 @@ namespace Remizione
                     InvalidateAmount();
                 }
             }
+        }
+
+        // DrawMeter
+        public override void DrawMeter(GameTime gameTime)
+        {
+            base.DrawMeter(gameTime);
+
+            if (IsAmountVisible())
+                amountText.Draw(gameTime);
         }
 
         // IsOpen

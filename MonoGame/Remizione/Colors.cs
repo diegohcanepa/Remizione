@@ -46,10 +46,10 @@ namespace Remizione
         // HPMeter
         internal static class HPMeter
         {
-            internal static Color Back { get; } = Palette.TerraDarker;
+            internal static Color Back { get; } = Color.DarkGray;
             internal static Color Border { get; } = Palette.AlmostBlack;
-            internal static Color Diff { get; } = Palette.Orange;
-            internal static Color Fore { get; } = new(145, 56, 56);
+            internal static Color Diff { get; } = Color.Gray;
+            internal static Color Fore { get; } = Palette.TextDark;
         }
 
         // Inventory

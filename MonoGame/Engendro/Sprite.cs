@@ -370,6 +370,7 @@ namespace Engendro
                 {
                     field = value;
                     IsBoundingBoxDirty = true;
+                    OnTransform(TransformChange.Position);
                 }
             }
         }

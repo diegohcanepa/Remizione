@@ -126,16 +126,14 @@ namespace Engendro
             }
 
             // ToString
-            public static string ToString(IList items, string separator)
+            public static string ToString(IEnumerable items, string separator)
             {
                 List<string> list = [];
 
-                for (var i = 0; i < items.Count; i++)
+                foreach (var item in items)
                 {
-                    if (items[i]?.ToString() is string value)
-                    {
+                    if (item.ToString() is string value)
                         list.Add(value);
-                    }
                 }
 
                 return string.Join(separator, list.ToArray());

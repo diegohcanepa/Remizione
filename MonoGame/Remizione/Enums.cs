@@ -230,6 +230,9 @@ namespace Remizione
     // TestPolygon
     public enum TestPolygon { Hotspot, Collider }
 
+    // Tip
+    public enum Tip { Death, Gloom, Flesh, InteractionMode, ItemDiscarded }
+
     // TrapState
     public enum TrapState { None, Idle, Warning, Activating, Active, Cooldown, Disabled }
 

@@ -72,7 +72,6 @@
 		{
 			"name": "IronKey",
 			"category": "Access",
-			"itemKind": "Key",
 			"actionKind": "Outcome",
 			"isDepletable": true,
 			"isStackable": true,

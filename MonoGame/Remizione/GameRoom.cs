@@ -87,7 +87,7 @@ namespace Remizione
         // DrawMeters
         private void DrawMeters(GameTime gameTime)
         {
-            Game.SpriteBatch.Begin(Session.Camera, SamplerState.PointClamp, BlendState.AlphaBlend, null);
+            Game.SpriteBatch.Begin(Session.Camera);
             for (int i = 0; i < CulledThings.Count; i++)
             {
                 if (CulledThings[i] is GameThing thing)
@@ -304,7 +304,7 @@ namespace Remizione
             DrawShadows();
 
             // Move destination mark
-            if (Session.InteractionData.Target == null && Session.Player?.RemainsKind != RemainsKind.None)
+            if (Session.InteractionData.Target?.AllowDestinationMark == true)
             {
                 Game.SpriteBatch.Begin(Session.Camera);
                 Session.HUD.DestinationMark.Draw(gameTime);

@@ -26,11 +26,11 @@ namespace Remizione
         #region Private fields
 
         private readonly ScriptConsole? console;
-        private readonly Sprite interactionTargetMarker;
         private readonly List<(ItemDefinition itemDef, int amount, GameRoom room, Vector2 position)> droppedKeyItems = [];
         private Vector2? playerPosition;
         private FrozenDictionary<string, GameThing>? proceduralCatalog;
         private readonly RoomEditor? roomEditor;
+        private readonly HashSet<Tip> tips = [];
 
         #endregion
 
@@ -91,14 +91,6 @@ namespace Remizione
             }
 
             LocalizationSource = LocalizationSource.Script;
-
-            this.interactionTargetMarker = new(Atlases.UI.InteractionTarget)
-            {
-                PivotOrigin = RectanglePoint.Bottom,
-                Scale = ScaleInfo.UIElement.Medium,
-            };
-
-            interactionTargetMarker.Tweens.OpacityTween = FloatTween.Create(TweenStyle.Linear, .7f, 1, 200, -1);
         }
 
         #endregion
@@ -114,20 +106,6 @@ namespace Remizione
             Game.SpriteBatch.Begin(effect: RemizioneGame.Effects.Grain.Effect);
             Game.SpriteBatch.Draw(Game.RenderTargets.PreviousTarget, Vector2.Zero, Color.White);
             Game.SpriteBatch.End();
-        }
-
-        // DrawInteractionTargetMarker
-        private void DrawInteractionTargetMarker(GameTime gameTime)
-        {
-            if (InteractionData.Target?.IsHPMeterVisible() == false)
-            {
-                if (Player?.IsMoving == true)
-                {
-                    Game.SpriteBatch.Begin(Camera);
-                    interactionTargetMarker.Draw(gameTime);
-                    Game.SpriteBatch.End();
-                }
-            }
         }
 
         // DrawFlyOffs
@@ -155,7 +133,7 @@ namespace Remizione
                 }
 
                 if (DarkCycleCount == 1)
-                    AwaitRoutine(RoutineNames.InfoSceneGloom);
+                    ShowTip(Tip.Gloom);
                 else
                     HUD.Message.Show(MessageKind.GloomComing);
 
@@ -203,9 +181,9 @@ namespace Remizione
             AotTypeRegistry.Register("await-build", typeof(AwaitBuildCommand));
             AotTypeRegistry.Register("await-credits", typeof(AwaitCreditsCommand));
             AotTypeRegistry.Register("await-dialog", typeof(AwaitDialogCommand));
-            AotTypeRegistry.Register("await-info-scene", typeof(AwaitInfoSceneCommand));
             AotTypeRegistry.Register("await-input", typeof(AwaitInputCommand));
             AotTypeRegistry.Register("await-gloom", typeof(AwaitGloomCommand));
+            AotTypeRegistry.Register("await-tip", typeof(AwaitTipCommand));
             AotTypeRegistry.Register("craft-item", typeof(CraftItemCommand));
             AotTypeRegistry.Register("create-dialog", typeof(CreateDialogCommand));
             AotTypeRegistry.Register("echo", typeof(EchoCommand));
@@ -281,10 +259,7 @@ namespace Remizione
             DrawFlyOffs(gameTime);
 
             if (Player != null && !Player.IsDead && Player.MaxHP > 0)
-            {
-                DrawInteractionTargetMarker(gameTime);
                 HUD?.Draw(gameTime);
-            }
 
             console?.Draw(gameTime);
 
@@ -423,6 +398,17 @@ namespace Remizione
             // SepiaIntensity
             if (sessionNode.Attributes["SepiaIntensity"]?.Value is string sepiaIntensityValue)
                 SepiaEffect.Intensity = XmlConvert.ToSingle(sepiaIntensityValue);
+
+            // Tips
+            if (sessionNode.Attributes["Tips"]?.Value is string tipsValue)
+            {
+                var names = tipsValue.Split(',');
+                foreach (var name in names)
+                {
+                    if (Enum.TryParse(name, out Tip tip))
+                        tips.Add(tip);
+                }
+            }
 
             // UnlockedDefinitions
             if (sessionNode.Attributes["UnlockedDefinitions"]?.Value is string UnlockedDefinitionsValue)
@@ -589,12 +575,6 @@ namespace Remizione
                         }
                     }
                 }
-
-                if (InteractionData.Target != null && !InteractionData.Target.IsPlayer)
-                {
-                    interactionTargetMarker.Update(gameTime);
-                    interactionTargetMarker.Position = InteractionData.Target.GetOverheadPosition(new(0, -3));
-                }
             }
         }
 
@@ -656,6 +636,9 @@ namespace Remizione
 
             // SepiaIntensity
             output.WriteAttributeString("SepiaIntensity", XmlConvert.ToString(SepiaEffect.Intensity));
+
+            // Tips
+            output.WriteAttributeString("Tips", XmlConvert.ToString(tips, ","));
 
             // UnlockedDefinitions
             output.WriteAttributeString("UnlockedDefinitions", UnlockManager.Serialize());
@@ -768,8 +751,8 @@ namespace Remizione
                     return false;
 
                 // Session is awaiting script
-                if (IsAwaiting)
-                    return false;
+                //if (IsAwaiting)
+                  //  return false;
 
                 return true;
             }
@@ -923,6 +906,17 @@ namespace Remizione
 
             else
                 Camera.Shake(TweenStyle.Linear, new Vector2(3.4f), 50, 4);
+        }
+
+        // ShowTip
+        public void ShowTip(Tip tip)
+        {
+            if (tips.Contains(tip))
+                return;
+
+            tips.Add(tip);
+            var text = Localization.GetValue(tip);
+            Overlays.ShowInfo(text);
         }
 
         // SoulMode
