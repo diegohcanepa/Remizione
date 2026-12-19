@@ -89,8 +89,10 @@ namespace Remizione
         {
             if (Ashes >= AshCost)
             {
-                if (Target == null || Action == CineraryUrnAction.None)
+                if (Target == null || Action == CineraryUrnAction.None || Room is not { }  room)
                     return;
+
+                Die();
 
                 if (Action == CineraryUrnAction.ReloadTarget)
                 {
@@ -99,11 +101,9 @@ namespace Remizione
                 else if (Action == CineraryUrnAction.PlaceTarget)
                 {
                     Sound.Play(SoundNames.CineraryUrnAction);
-                    Room?.Children.Add(Target);
+                    room.Children.Add(Target);
                     Target.Tweens.OpacityTween = FloatTween.Create(TweenStyle.CubicIn, 0, 1, 3000);
                 }
-
-                Die();
             }
         }
 
@@ -149,7 +149,7 @@ namespace Remizione
 
         // Action
         [ScriptProperty]
-        public CineraryUrnAction Action { get; set; }
+        public CineraryUrnAction Action { get; set; } = CineraryUrnAction.ReloadTarget;
 
         // Ashes
         [ScriptProperty]

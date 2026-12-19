@@ -67,25 +67,9 @@ namespace Remizione
         #region Private members
 
         // CanShowText
-        private static bool CanShowText
+        private static bool CanShowText()
         {
-            get
-            {
-                if (CustomImage != null)
-                {
-                    return true;
-                }
-                else if (Icon is MouseCursorIcon.Up or MouseCursorIcon.Down or
-                                 MouseCursorIcon.Right or MouseCursorIcon.Left or
-                                 MouseCursorIcon.Cross or MouseCursorIcon.Wait)
-                {
-                    return false;
-                }
-                else
-                {
-                    return true;
-                }
-            }
+            return Icon is not MouseCursorIcon.Cross and not MouseCursorIcon.Wait;
         }
 
         // ClampTextToScreen
@@ -195,7 +179,7 @@ namespace Remizione
             cursorSprite.X -= shakeTween.IsRunning ? shakeTween.CurrentValue : 0;
             EngendroGame.Instance.SpriteBatch.End();
 
-            if (CanShowText)
+            if (CanShowText())
             {
                 EngendroGame.Instance.SpriteBatch.Begin(EngendroGame.Instance.Camera, SamplerState.PointClamp);
                 textSprite.Draw(gameTime);

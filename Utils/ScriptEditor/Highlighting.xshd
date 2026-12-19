@@ -98,7 +98,6 @@
 			<Word>await-enter-room</Word>
 			<Word>await-examine-item</Word>
 			<Word>await-gloom</Word>
-			<Word>await-info-scene</Word>
 			<Word>await-input</Word>
 			<Word>await-message</Word>
 			<Word>await-monitor-text</Word>
@@ -124,6 +123,7 @@
 			<Word>await-stand</Word>
 			<Word>await-sync-scripts</Word>
 			<Word>await-this-routine</Word>
+			<Word>await-tip</Word>
 			<Word>await-transition</Word>
 			<Word>await-x-tween</Word>
 			<Word>await-y-tween</Word>

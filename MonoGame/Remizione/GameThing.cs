@@ -138,9 +138,6 @@ namespace Remizione
             }
         }
 
-        // IsEmittingLight
-        bool ILightSource.IsEmittingLight => AttachedLight?.IsEmitting == true && !IgnoreAttachedLight;
-
         #endregion
 
         #region Private members
@@ -829,7 +826,7 @@ namespace Remizione
                 if (Definition?.AshReward > 0)
                 {
                     Session.PlayerData.Ashes += Definition.AshReward;
-                    var text = $"{Definition.AshReward} {Localization.GetValue(PlayerStat.Ashes)}";
+                    var text = $"+{Definition.AshReward} {Localization.GetValue(PlayerStat.Ashes)}";
                     Session.ObjectPools.FlyOffs.Get()?.ShowText(GetOverheadPosition(), text, Colors.Palette.Text, ScaleInfo.Text.Medium.X, 2000);
                 }
 
@@ -1270,6 +1267,9 @@ namespace Remizione
 
         // IsDealingContactDamage
         public bool IsDealingContactDamage { get; set; }
+
+        // IsEmittingLight
+        public bool IsEmittingLight => AttachedLight?.IsEmitting == true && !IgnoreAttachedLight;
 
         // IsFacingTarget
         public bool IsFacingTarget(GameThing target)

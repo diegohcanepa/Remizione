@@ -18,7 +18,6 @@
     { "name": "Bones" },
     { "name": "Bonfire", "volume": 0.5 },
     { "name": "BonfireIgnition" },
-    { "name": "BonfireMenu" },
     { "name": "Break" },
     { "name": "BuiltNotification" },
     { "name": "BulletRicochet", "soundCount": 3 },
