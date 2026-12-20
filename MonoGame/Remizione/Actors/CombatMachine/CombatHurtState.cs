@@ -16,7 +16,7 @@ namespace Remizione
         {
             // 1. Cancelamos cualquier movimiento o acción que estuviera ejecutando
             Owner.StopMoving();
-            Owner.IsDealingContactDamage = false;
+            Owner.IsDealingChargeDamage = false;
 
             // 2. Seteamos la duración del stun
             stunTimer = DefaultStunDuration;

@@ -10,7 +10,7 @@
       "requiredDarkCycles": 1,
       "effects": [
         {
-          "context": "Contact",
+          "context": "Charge",
           "effectType": "Damage",
           "sound": "RatAttack",
           "amount": "3"
@@ -35,14 +35,6 @@
       "hp": 1,
       "unlockMode": "DarkCycles",
       "requiredDarkCycles": 1,
-      "effects": [
-        {
-          "context": "Contact",
-          "effectType": "Damage",
-          "sound": "RatAttack",
-          "amount": "3"
-        }
-      ],
       "lootPool": [
         {
           "item": "Loquat",

@@ -74,13 +74,13 @@ namespace Remizione
 
         #region Private members
 
-        // CheckContactDamage
-        private void CheckContactDamage()
+        // CheckChargeDamage
+        private void CheckChargeDamage()
         {
-            if (!IsDealingContactDamage || Room == null || Definition == null)
+            if (!IsDealingChargeDamage || Room == null || Definition == null)
                 return;
 
-            if (!Definition.HasEffectsForContactContext)
+            if (!Definition.HasEffectsForChargeContext)
                 return;
 
             for (int i = 0; i < Room.CulledThings.Count; i++)
@@ -104,14 +104,59 @@ namespace Remizione
                     if (candidate is Actor targetActor)
                     {
                         if (FactionMatrix.IsHostile(this, targetActor))
-                            EffectDescriptor.Apply(Definition.EffectDescriptors, this, targetActor, EffectContext.Contact);
+                            EffectDescriptor.Apply(Definition.EffectDescriptors, this, targetActor, EffectContext.Charge);
                     }
 
                     // CASO B: El objetivo es un objeto destructible del escenario (vasijas, antorchas)
                     else
                     {
-                        EffectDescriptor.Apply(Definition.EffectDescriptors, this, candidate, EffectContext.Contact);
+                        EffectDescriptor.Apply(Definition.EffectDescriptors, this, candidate, EffectContext.Charge);
                     }
+                }
+            }
+        }
+
+        // CheckContactDamage
+        private void CheckContactDamage()
+        {
+            if (!IsPlayer || Room == null || MaxHP <= 0 || !CanTakeDamage() || CollisionSize == Vector2.Zero)
+                return;
+
+            float myRadiusX = CollisionSize.X * .5f;
+            float myRadiusY = CollisionSize.Y * .5f;
+            float aspectY = myRadiusX / MathF.Max(0.1f, myRadiusY);
+
+            for (int i = 0; i < Room.CulledThings.Count; i++)
+            {
+                if (Room.CulledThings[i] is not Actor other || other == this)
+                    continue;
+
+                if (other.IsDead || other.IsDealingChargeDamage || other.CollisionSize == Vector2.Zero)
+                    continue;
+
+                if (Altitude > other.CollisionHeight || other.Altitude > CollisionHeight)
+                    continue;
+
+                if (!FactionMatrix.IsHostile(other, this))
+                    continue;
+
+                Vector2 diff = Position - other.Position;
+                diff.Y *= aspectY;
+
+                float minDistX = myRadiusX + (other.CollisionSize.X * .5f);
+
+                if (diff.LengthSquared() < (minDistX * minDistX))
+                {
+                    if (other.Definition is { HasEffectsForContactContext: true } definition)
+                    {
+                        EffectDescriptor.Apply(definition.EffectDescriptors, other, this, EffectContext.Contact);
+                    }
+                    else
+                    {
+                        TakeDamage(other, DamageType.Physical, 1, EffectDescriptor.GetKnockbackForce(KnockbackIntensity.Medium));
+                    }
+
+                    break;
                 }
             }
         }
@@ -517,7 +562,7 @@ namespace Remizione
         protected override void OnTakeDamage(GameThing attacker, int amount, DamageType damageType)
         {
             // 2. Flujo nativo de reacción al impacto en Actor
-            IsDealingContactDamage = false;
+            IsDealingChargeDamage = false;
 
             if (Faction == Faction.Neutral && attacker is Actor targetActor && FactionMatrix.IsHostile(targetActor, this))
                 Faction = Faction.Penitent;
@@ -592,6 +637,7 @@ namespace Remizione
                 }
             }
 
+            CheckChargeDamage();
             CheckContactDamage();
         }
 

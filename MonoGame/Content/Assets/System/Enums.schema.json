@@ -60,6 +60,7 @@
       "type": "string",
       "enum": [
         "Collect",
+        "Charge",
         "Contact",
         "Attack",
         "Update",

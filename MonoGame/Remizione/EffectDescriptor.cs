@@ -271,9 +271,12 @@ namespace Remizione
         public EffectType EffectType { get; init; } = EffectType.None;
 
         // GetKnockbackForce
-        public Vector2 GetKnockbackForce()
+        public Vector2 GetKnockbackForce() => GetKnockbackForce(KnockbackIntensity);
+
+        // GetKnockbackForce
+        public static Vector2 GetKnockbackForce(KnockbackIntensity intensity)
         {
-            return KnockbackIntensity switch
+            return intensity switch
             {
                 KnockbackIntensity.None => Vector2.Zero,
                 KnockbackIntensity.Low => KnockbackLow,

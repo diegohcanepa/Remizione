@@ -145,8 +145,8 @@ namespace Remizione
         // ApplySoftSeparation
         private void ApplySoftSeparation()
         {
-            // Si YO tengo Collider rígido, ignoro separación suave o estoy en knockback, salgo
-            if (IgnoreSoftSeparation || IsDead || !Collider.IsEmpty || knockbackVelocity != Vector2.Zero || Room == null || CollisionSize == Vector2.Zero)
+            // Si YO tengo Collider rígido, ignoro separación suave, estoy en knockback o embistiendo, salgo
+            if (IgnoreSoftSeparation || IsDead || !Collider.IsEmpty || knockbackVelocity != Vector2.Zero || IsDealingChargeDamage || Room == null || CollisionSize == Vector2.Zero)
                 return;
 
             // Leemos la masa de esta entidad
@@ -158,7 +158,7 @@ namespace Remizione
                     continue;
 
                 // Solo nos separamos de cosas dinámicas con cuerpo físico que participen en separación suave
-                if (other.IgnoreSoftSeparation || other.IsDead || !other.Collider.IsEmpty || other.knockbackVelocity != Vector2.Zero || other.CollisionSize == Vector2.Zero)
+                if (other.IgnoreSoftSeparation || other.IsDead || !other.Collider.IsEmpty || other.knockbackVelocity != Vector2.Zero || other.IsDealingChargeDamage || other.CollisionSize == Vector2.Zero)
                     continue;
 
                 // Leemos la masa de la otra entidad
@@ -178,6 +178,10 @@ namespace Remizione
 
                 if (distSq > 0 && distSq < (minDistX * minDistX))
                 {
+                    // El jugador se desplaza, pero no empuja a otros actores (enemigos/NPCs)
+                    if (!IsPlayer && other.IsPlayer)
+                        continue;
+
                     float dist = MathF.Sqrt(distSq);
 
                     Vector2 pushDir = diff / dist;
@@ -186,10 +190,18 @@ namespace Remizione
                     float overlap = minDistX - dist;
 
                     // --- CÁLCULO DE MASA APLICADO ---
-                    float totalMass = myMass + otherMass;
+                    float myMoveRatio;
+                    if (IsPlayer && other is Actor)
+                    {
+                        myMoveRatio = 1f;
+                    }
+                    else
+                    {
+                        float totalMass = myMass + otherMass;
 
-                    // Cuanto más masa tiene el otro respecto al total, más me empuja a mí.
-                    float myMoveRatio = totalMass > 0f ? (otherMass / totalMass) : 0.5f;
+                        // Cuanto más masa tiene el otro respecto al total, más me empuja a mí.
+                        myMoveRatio = totalMass > 0f ? (otherMass / totalMass) : 0.5f;
+                    }
 
                     // Aplicamos separación (multiplicador base de ~0.4f para un tacto elástico)
                     Position += pushDir * (overlap * myMoveRatio * 0.4f);
@@ -269,20 +281,6 @@ namespace Remizione
 
             shouldClampToWalkablePosition = true;
             isCollisionDirty = true;
-        }
-
-        // ProcessDamageFlyOff
-        private void ProcessDamageFlyOff(int amount, DamageType damageType)
-        {
-            var damageAmount = Math.Abs(amount);
-
-            if (IsPlayer)
-            {
-                for (var i = 0; i < damageAmount; i++)
-                {
-                    ShowFlyOff(Atlases.UI.HeartIcon, ScaleInfo.UIElement.Tiny.X);
-                }
-            }
         }
 
         // RefreshFloatingForce
@@ -1265,8 +1263,8 @@ namespace Remizione
         [ScriptProperty]
         public bool IsDead => (HP <= 0 && MaxHP > 0) || (HP == int.MinValue);
 
-        // IsDealingContactDamage
-        public bool IsDealingContactDamage { get; set; }
+        // IsDealingChargeDamage
+        public bool IsDealingChargeDamage { get; set; }
 
         // IsEmittingLight
         public bool IsEmittingLight => AttachedLight?.IsEmitting == true && !IgnoreAttachedLight;
@@ -1579,7 +1577,7 @@ namespace Remizione
             if (HurtSound != null)
                 PlaySound(HurtSound);
 
-            // Shake: El objeto tiembla por el golpe (incluso una pared dura puede vibrar)
+            // Shake: El objeto tiembla por el golpe
             hurtShakeTween ??= new();
             hurtShakeTween.Start(TweenStyle.Linear, Vector2.Zero, hurtShakeForce, 40, 4);
 
@@ -1614,8 +1612,14 @@ namespace Remizione
 
                     OnTakeDamage(attacker, amount, damageType);
 
-                    if (amount > 0 && MaxHP > 1 && !IsDead && damageType != DamageType.Status)
-                        ProcessDamageFlyOff(amount, damageType);
+                    if (IsPlayer && amount > 0 && damageType != DamageType.Status)
+                    {
+                        var damageAmount = Math.Abs(amount);
+                        for (var i = 0; i < damageAmount; i++)
+                        {
+                            ShowFlyOff(Atlases.UI.HeartIcon, ScaleInfo.UIElement.Tiny.X);
+                        }
+                    }
 
                     if (attacker.IsPlayer)
                         Session.Camera.ShakeHorizontally(TweenStyle.Linear, 1.5f, 40, 6);

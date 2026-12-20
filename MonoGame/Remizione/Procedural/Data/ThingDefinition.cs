@@ -10,7 +10,7 @@ namespace Remizione
     /// ThingDefinition
     /// </summary>
     public abstract class ThingDefinition : EntityDefinition
-    {
+    {   
         private readonly List<EffectDescriptor> effects = [];
 
         #region Constructor

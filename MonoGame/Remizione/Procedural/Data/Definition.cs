@@ -72,11 +72,14 @@ namespace Remizione
 
             foreach (var effect in EffectDescriptors)
             {
+                if (effect.Context == EffectContext.Charge)
+                    HasEffectsForChargeContext = true;
+
                 if (effect.Context == EffectContext.Contact)
-                {
                     HasEffectsForContactContext = true;
+
+                if (HasEffectsForChargeContext && HasEffectsForContactContext)
                     break;
-                }
             }
 
             all.Add(this);
@@ -108,6 +111,9 @@ namespace Remizione
 
         // EffectDescriptors
         public ReadOnlyCollection<EffectDescriptor> EffectDescriptors { get; }
+
+        // HasEffectsForChargeContext
+        public bool HasEffectsForChargeContext { get; }
 
         // HasEffectsForContactContext
         public bool HasEffectsForContactContext { get; }

@@ -21,7 +21,7 @@ namespace Remizione
             }
 
             bool isCharge = Intent.IsCharge;
-            Owner.IsDealingContactDamage = isCharge;
+            Owner.IsDealingChargeDamage = isCharge;
 
             var interactionPoint = isCharge ? Target.Position : Target.GetApproachPosition(Owner, ApproachBehavior.ClosestSide);
 
@@ -53,7 +53,7 @@ namespace Remizione
         // Exit
         public override void Exit()
         {
-            Owner.IsDealingContactDamage = false;
+            Owner.IsDealingChargeDamage = false;
         }
 
         // Intent

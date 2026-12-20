@@ -111,7 +111,6 @@ namespace Remizione
 
                 if (Room.CulledThings[i] is IHoleArea holeArea && holeArea.IsActive)
                 {
-                    // Si la entidad es estática, ya está en el grafo estático. La ignoramos aquí.
                     if (holeArea.IsStatic)
                         continue;
 
