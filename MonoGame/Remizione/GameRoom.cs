@@ -140,7 +140,7 @@ namespace Remizione
             Game.GraphicsDevice.SetRenderTarget(renderTarget);
             Game.GraphicsDevice.Clear(Session.CycleManager.LightMapColor);
 
-            //            if (AllowGlobalLight)
+            if (AllowCycleLight)
             {
                 Game.SpriteBatch.Begin(Session.Camera, SamplerState.LinearClamp, BlendState.Additive, null);
                 Session.Environment.DrawLightMask(gameTime);
@@ -428,6 +428,10 @@ namespace Remizione
         // AllowAshParticles
         [ScriptProperty]
         public bool AllowAshParticles { get; set; } = true;
+
+        // AllowCycleLight
+        [ScriptProperty]
+        public bool AllowCycleLight { get; set; } = true;
 
         // AllowPauseMenu
         [ScriptProperty]

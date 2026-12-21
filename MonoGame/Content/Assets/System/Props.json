@@ -78,7 +78,18 @@
           "weight": 100
         }
       ]    
-    },    
+    },
+    {
+      "name": "SpearTrap",
+      "hp": 0,
+       "effects": [
+        {
+          "context": "Contact",
+          "effectType": "Damage",
+          "amount": "6"
+        }
+      ]
+    },       
     {
       "name": "TreeA",
       "hp": 3,

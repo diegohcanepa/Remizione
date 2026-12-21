@@ -681,7 +681,7 @@ namespace Adberration
         }
 
         // OnEnterRoom
-        protected virtual void OnEnterRoom(Room room)
+        protected virtual void OnEnterRoom(Room room, Vector2? position)
         {
         }
 
@@ -990,7 +990,7 @@ namespace Adberration
         public int Difficulty { get; set; }
 
         // EnterRoom
-        public bool EnterRoom(Room nextRoom)
+        public bool EnterRoom(Room nextRoom, Vector2? position = null)
         {
             AssertInitialized();
 
@@ -1013,7 +1013,7 @@ namespace Adberration
             nextRoom.Load();
             nextRoom.Activate();
 
-            OnEnterRoom(nextRoom);
+            OnEnterRoom(nextRoom, position);
             BeginEnterRoomOutcome();
 
             if (busyRooms.Count == 0)

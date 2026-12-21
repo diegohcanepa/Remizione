@@ -269,13 +269,20 @@ namespace Remizione
         }
 
         // OnEnterRoom
-        protected override void OnEnterRoom(Room room)
+        protected override void OnEnterRoom(Room room, Vector2? position)
         {
             Game.SceneManager.PopUntil(this);
             MouseCursor.Reset();
 
             if (room is GameRoom gameRoom)
                 gameRoom.WalkArea?.BuildStaticNavGraph();
+
+            if (position.HasValue && Player != null)
+            {
+                room.Children.Add(Player);
+                Player.Position = position.Value;
+                Player.Direction = Player.Position.X > room.BoundingBox.Center.X ? FacingDirection.Left : FacingDirection.Right;
+            }
         }
 
         // OnExitRoom

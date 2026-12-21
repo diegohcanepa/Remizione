@@ -773,6 +773,26 @@
                 <key>scale9FromFile</key>
                 <false/>
             </struct>
+            <key type="filename">SpearTrap-assets/SpearTrap01.png</key>
+            <key type="filename">SpearTrap-assets/SpearTrap02.png</key>
+            <key type="filename">SpearTrap-assets/SpearTrap03.png</key>
+            <key type="filename">SpearTrap-assets/SpearTrap04.png</key>
+            <key type="filename">SpearTrap-assets/SpearTrap05.png</key>
+            <key type="filename">SpearTrap-assets/SpearTrap06.png</key>
+            <struct type="IndividualSpriteSettings">
+                <key>pivotPoint</key>
+                <point_f>0.5,0.5</point_f>
+                <key>spriteScale</key>
+                <double>1</double>
+                <key>scale9Enabled</key>
+                <false/>
+                <key>scale9Borders</key>
+                <rect>10,11,19,21</rect>
+                <key>scale9Paddings</key>
+                <rect>10,11,19,21</rect>
+                <key>scale9FromFile</key>
+                <false/>
+            </struct>
             <key type="filename">StoneSmallA-assets/StoneSmallA.png</key>
             <key type="filename">StoneSmallA-assets/StoneSmallAShadow.png</key>
             <struct type="IndividualSpriteSettings">
@@ -1000,6 +1020,7 @@
                     <filename>CineraryUrn-assets</filename>
                     <filename>Skull-assets</filename>
                     <filename>Wood-assets</filename>
+                    <filename>SpearTrap-assets</filename>
                 </array>
             </struct>
         </map>

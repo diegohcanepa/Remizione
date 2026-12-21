@@ -36,6 +36,9 @@
           "fillChance": 0.75
         }
       ]
-    }
+    },
+    {
+      "name": "ThresholdCave1"
+    }    
   ]
 }

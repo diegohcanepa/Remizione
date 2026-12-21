@@ -32,15 +32,15 @@ namespace Remizione
             DepthOffset = -10;
             PivotOrigin = RectanglePoint.Center;
             attackCooldown = Random.Shared.Next(2500, 4500);
+            Scale = new(.75f);
 
             var animation = AddAnimation(PreparedAnimationName);
             animation.AddFrame("SpearTrap01", 1000);
 
             animation = AddAnimation(AttackAnimationName);
-            animation.AddFrameSequence("SpearTrap", 20, 2, 6);
+            animation.AddFrameSequence("SpearTrap", 20, 2, 5);
 
             animation = AddAnimation(ReloadAnimationName);
-            animation.AddFrame("SpearTrap06", 20);
             animation.AddFrame("SpearTrap05", 20);
             animation.AddFrame("SpearTrap04", 20);
             animation.AddFrame("SpearTrap03", 20);
