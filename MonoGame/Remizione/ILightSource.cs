@@ -14,6 +14,9 @@ namespace Remizione
         // DrawLights
         void DrawLights(GameTime gameTime, LightBlendMode blendMode);
 
+        // Illuminates
+        bool Illuminates(Vector2 point);
+
         // IsEmittingLight
         bool IsEmittingLight { get; }
     }

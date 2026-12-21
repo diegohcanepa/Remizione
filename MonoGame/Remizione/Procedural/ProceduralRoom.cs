@@ -17,7 +17,7 @@ namespace Remizione
 
         private int darkCycleCount = -1;
         private readonly List<Vector2> occupiedPositions = [];
-        private readonly record struct SavedClone(string DeclaredName, int HP, Vector2 Position, Vector2 HomePosition);
+        private readonly record struct SavedClone(string DeclaredName, int HP, Vector2 Position, Vector2 HomePosition, float expiresAt);
         private readonly List<SavedClone> savedClones = [];
         private readonly CounterBank spawnCounter = new();
 
@@ -171,6 +171,10 @@ namespace Remizione
                 instance.HP = saved.HP;
                 instance.HomePosition = saved.HomePosition;
                 instance.Position = saved.Position;
+
+                if (instance is IExpirable expirable)
+                    expirable.ExpiresAt = saved.expiresAt;
+
                 Children.Add(instance);
 
                 spawnCounter.Increment(saved.DeclaredName);
@@ -357,15 +361,16 @@ namespace Remizione
             for (int i = 0; i < entries.Length; i++)
             {
                 string[] parts = entries[i].Split(';');
-                if (parts.Length != 4)
+                if (parts.Length != 5)
                     continue;
 
                 string declaredName = parts[0];
                 int hp = XmlConvert.ToInt32(parts[1]);
                 Vector2 position = XmlConvert.ToVector2(parts[2]);
                 Vector2 homePosition = XmlConvert.ToVector2(parts[3]);
+                var expiresAt = XmlConvert.ToSingle(parts[4]);
 
-                savedClones.Add(new SavedClone(declaredName, hp, position, homePosition));
+                savedClones.Add(new SavedClone(declaredName, hp, position, homePosition, expiresAt));
             }
         }
 
@@ -386,7 +391,8 @@ namespace Remizione
                 if (thing is Orb { Transient: true })
                     continue;
 
-                var value = $"{thing.DeclaredName};{XmlConvert.ToString(thing.HP)};{XmlConvert.ToString(thing.Position)};{XmlConvert.ToString(thing.HomePosition)}";
+                var expiresAt = XmlConvert.ToString(thing is IExpirable expirable ? expirable.ExpiresAt : 0);
+                var value = $"{thing.DeclaredName};{XmlConvert.ToString(thing.HP)};{XmlConvert.ToString(thing.Position)};{XmlConvert.ToString(thing.HomePosition)};{expiresAt}";
                 list.Add(value);
             }
 

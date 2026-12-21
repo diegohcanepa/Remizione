@@ -1242,6 +1242,12 @@ namespace Remizione
         [ScriptProperty]
         public bool IgnoreWalkArea { get; set; } = true;
 
+        // Illuminates
+        public bool Illuminates(Vector2 point)
+        {
+            return IsEmittingLight && AttachedLight != null && AttachedLight.Illuminates(point);
+        }
+
         // InteractCondition
         [ScriptProperty]
         public FlagCondition? InteractCondition { get; set; }

@@ -1,5 +1,4 @@
-﻿using Adberration;
-using Adberration.Scripting;
+﻿using Adberration.Scripting;
 using Engendro;
 using Engendro.Audio;
 using Microsoft.Xna.Framework;
@@ -9,7 +8,7 @@ namespace Remizione
     /// <summary>
     /// Bonfire
     /// </summary>
-    public class Bonfire : Prop, ITransientLight
+    public class Bonfire : TransientLight
     {
         #region Private members
 
@@ -19,7 +18,6 @@ namespace Remizione
         private static readonly Vector2 maxLightScale = new(22, 16);
         private static readonly Vector2 minLightScale = new(12, 8);
         private readonly Sprite patch;
-        private readonly FloatTween resetTween = new();
         private SoundInstance? soundInstance;
 
         #endregion
@@ -37,9 +35,7 @@ namespace Remizione
             this.flame = new()
             {
                 Atlas = Atlases.Props,
-                Opacity = .8f,
-                PivotOrigin = RectanglePoint.Bottom,
-                Scale = new(.6f)
+                PivotOrigin = RectanglePoint.Bottom
             };
 
             // Patch
@@ -55,11 +51,8 @@ namespace Remizione
             {
                 BlendMode = LightBlendMode.Additive,
                 PivotOrigin = RectanglePoint.Center,
-                Position = new(9),
                 Scale = minLightScale
             };
-
-            AttachedLight.Unlit(true);
 
             AttachedLightPosition = new(10, 4);
 
@@ -68,31 +61,56 @@ namespace Remizione
 
         #endregion
 
-        #region ITransientLight interface
-
-        // Reset
-        void ITransientLight.Reset()
-        {
-            IsLit = false;
-        }
-
-        #endregion
-
-        #region Private members
-
-        // RefreshAttachedLightScale
-        private void RefreshAttachedLightScale()
-        {
-            if (AttachedLight != null)
-            {
-                float progress = MathHelper.Clamp(RemainingTime / GameData.WorldSettings.BonfireDuration, 0f, 1f);
-                AttachedLight.Scale = Vector2.Lerp(minLightScale, maxLightScale, progress);
-            }
-        }
-
-        #endregion
-
         #region Protected members
+
+        // ApplyLitVisuals
+        protected override void ApplyLitVisuals(bool immediate)
+        {
+            flame.Player.Play("Default", true);
+            soundInstance = PlaySound(SoundNames.Bonfire, true);
+
+            if (immediate)
+            {
+                flame.Opacity = flameOpacity;
+                flame.Scale = new(flameScale);
+            }
+            else
+            {
+                flame.Tweens.OpacityTween = FloatTween.Create(TweenStyle.CubicIn, 0, flameOpacity, 500);
+                flame.Tweens.ScaleTween = Vector2Tween.Create(TweenStyle.CubicIn, .2f, flameScale, 1000);
+            }
+
+            Hotspot = new("18,1;24,15;5,15;12,1");
+        }
+
+        // ApplyUnlitVisuals
+        protected override void ApplyUnlitVisuals(bool immediate)
+        {
+            if (immediate)
+            {
+                soundInstance?.Stop(0);
+                soundInstance = null;
+                flame.Opacity = 0;
+                flame.Scale = new(.2f);
+            }
+            else
+            {
+                soundInstance?.Stop(2000);
+                flame.Tweens.OpacityTween = FloatTween.Create(TweenStyle.CubicIn, flame.Opacity, 0, 2500);
+                flame.Tweens.ScaleTween = Vector2Tween.Create(TweenStyle.CubicIn, flame.Scale.X, .2f, 2000);
+            }
+
+            Hotspot = new("18,5;24,15;5,15;12,5");
+        }
+
+        // Duration
+        protected override float Duration => GameData.WorldSettings.BonfireDuration;
+
+        // MaxLightScale
+        protected override Vector2 MaxLightScale => maxLightScale;
+
+        // MinLightScale
+        protected override Vector2 MinLightScale => minLightScale;
 
         // OnDraw
         protected override void OnDraw(GameTime gameTime)
@@ -106,11 +124,11 @@ namespace Remizione
             }
         }
 
-        // OnLoad
-        protected override void OnLoad()
+        // OnStopActiveEffects
+        protected override void OnStopActiveEffects()
         {
-            base.OnLoad();
-            RefreshAttachedLightScale();
+            soundInstance?.Stop(0);
+            soundInstance = null;
         }
 
         // OnTransform
@@ -125,102 +143,17 @@ namespace Remizione
             }
         }
 
-        // OnUnload
-        protected override void OnUnload()
-        {
-            base.OnUnload();
-            IsLit = false;
-        }
-
         // OnUpdate
         protected override void OnUpdate(GameTime gameTime)
         {
             base.OnUpdate(gameTime);
-
-            if (IsLit && Session.IsGameplayActive)
-            {
-                if (resetTween.IsRunning)
-                {
-                    resetTween.Update(gameTime);
-                    RemainingTime = resetTween.CurrentValue;
-                }
-                else if (RemainingTime > 0)
-                {
-                    float elapsed = (float)gameTime.ElapsedGameTime.TotalSeconds * Session.CycleManager.TimeScale;
-                    RemainingTime -= elapsed;
-
-                    if (RemainingTime <= 0)
-                    {
-                        RemainingTime = 0;
-                        IsLit = false;
-                    }
-                }
-
-                // Ajusta la escala de la luz proporcionalmente al tiempo restante
-                RefreshAttachedLightScale();
-            }
-
             flame.Update(gameTime);
         }
 
+        // RefuelTweenDuration
+        protected override int RefuelTweenDuration => 2000;
+
         #endregion
-
-        // IsLit
-        [ScriptProperty]
-        public bool IsLit
-        {
-            get;
-            set
-            {
-                if (value != field)
-                {
-                    field = value;
-
-                    if (field)
-                    {
-                        ResetRemainingTime();
-                        flame.Player.Play("Default", true);
-                        soundInstance = PlaySound(SoundNames.Bonfire, true);
-                        AttachedLight?.Lit(Session.State == GameSessionState.Loading);
-                        RefreshAttachedLightScale();
-
-                        if (Session.State != GameSessionState.Loading)
-                        {
-                            flame.Tweens.OpacityTween = FloatTween.Create(TweenStyle.CubicIn, 0, flameOpacity, 500);
-                            flame.Tweens.ScaleTween = Vector2Tween.Create(TweenStyle.CubicIn, .2f, flameScale, 1000);
-                        }
-
-                        Hotspot = new("18,1;24,15;5,15;12,1");
-                    }
-                    else
-                    {
-                        RemainingTime = 0;
-                        AttachedLight?.Unlit(Session.State == GameSessionState.Loading);
-
-                        AttachedLight?.Scale = minLightScale;
-
-                        if (Session.State != GameSessionState.Loading)
-                        {
-                            soundInstance?.Stop(2000);
-                            flame.Tweens.OpacityTween = FloatTween.Create(TweenStyle.CubicIn, flame.Opacity, 0, 2500);
-                            flame.Tweens.ScaleTween = Vector2Tween.Create(TweenStyle.CubicIn, flame.Scale.X, .2f, 2000);
-                        }
-
-                        Hotspot = new("18,5;24,15;5,15;12,5");
-                    }
-                }
-            }
-        }
-
-        // RemainingTime
-        public float RemainingTime { get; set; }
-
-        // ResetRemainingTime
-        [ScriptMethod]
-        public void ResetRemainingTime()
-        {
-            resetTween.Start(TweenStyle.Linear, RemainingTime, GameData.WorldSettings.BonfireDuration, 2000);
-        }
 
         // SetAsDefault
         [ScriptMethod]

@@ -207,8 +207,6 @@ namespace Adberration.Scripting
             if (persistent)
                 result.Persistent = persistent;
 
-            result.Initialize();
-
             return result;
         }
 

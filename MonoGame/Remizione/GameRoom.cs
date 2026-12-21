@@ -484,19 +484,17 @@ namespace Remizione
                 return true;
             */
 
+            // Owned lights
             for (int i = 0; i < lights.Count; i++)
             {
-                Light light = lights[i];
-                if (light.IsEmitting && light.BoundingBox.Contains(target.Position))
-                {
+                if (lights[i].Illuminates(target.Position))
                     return true;
-                }
             }
 
+            // Light sources
             for (int i = 0; i < CulledThings.Count; i++)
             {
-                if (CulledThings[i] is ILightSource { IsEmittingLight: true } lightSource &&
-                    lightSource.BoundingBox.Contains(target.Position))
+                if (CulledThings[i] is ILightSource lightSource && lightSource.Illuminates(target.Position))
                     return true;
             }
 

@@ -71,7 +71,7 @@ namespace Remizione
             {
                 var instance = Owner.Session.CreateThingClone<Prop>(action.Name);
                 instance.Position = Owner.Position;
-                room.Children.Add(instance);
+                room.Children.Spawn(instance);
             }
         }
 

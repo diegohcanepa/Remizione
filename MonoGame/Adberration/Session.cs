@@ -1344,8 +1344,6 @@ namespace Adberration
 
             foreach (var entity in entities.Values)
             {
-                entity.Initialize();
-
                 if (entity.Persistent)
                     persistentEntities.Add(entity);
             }

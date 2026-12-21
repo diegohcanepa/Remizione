@@ -489,18 +489,12 @@ namespace Remizione
         {
         }
 
-        // OnInitialize
-        protected override void OnInitialize()
-        {
-            base.OnInitialize();
-            BodyMachine.Start();
-            combatMachine?.Start();
-        }
-
         // OnLoad
         protected override void OnLoad()
         {
             base.OnLoad();
+            BodyMachine.Start();
+            combatMachine?.Start();
             OpacityFactor = 1;
             Stand();
         }

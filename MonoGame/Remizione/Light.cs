@@ -203,6 +203,31 @@ namespace Remizione
             }
         }
 
+        // Illuminates
+        public bool Illuminates(Vector2 point)
+        {
+            const float falloff = .7f;
+            const float minOpacity = .15f;
+
+            if (!IsEmitting || Opacity < minOpacity)
+                return false;
+
+            var box = BoundingBox;
+            if (!box.Contains(point))
+                return false;
+
+            float rx = box.Width * 0.5f * falloff;
+            float ry = box.Height * 0.5f * falloff;
+
+            if (rx <= 0f || ry <= 0f)
+                return false;
+
+            float dx = point.X - (box.X + box.Width * 0.5f);
+            float dy = point.Y - (box.Y + box.Height * 0.5f);
+
+            return (dx * dx) / (rx * rx) + (dy * dy) / (ry * ry) <= 1f;
+        }
+
         // IsEmitting
         public bool IsEmitting => currentFade > 0;
 
@@ -266,7 +291,7 @@ namespace Remizione
                 if (value != field)
                 {
                     field = value;
-                    lightSprite.Scale = value;
+                    lightSprite.Scale = field;
                 }
             }
         } = Vector2.One;

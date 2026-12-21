@@ -17,7 +17,6 @@ namespace Adberration
     {
         #region Private fields
 
-        private bool isInitialized;
         private bool isUnloading;
         private readonly Script? loadScript;
         private int pauseCount;
@@ -197,11 +196,6 @@ namespace Adberration
             Sprite.Draw(gameTime);
         }
 
-        // OnInitialize
-        protected virtual void OnInitialize()
-        {
-        }
-
         // OnLoad
         protected virtual void OnLoad()
         {
@@ -224,6 +218,11 @@ namespace Adberration
 
         // OnResume
         protected virtual void OnResume()
+        {
+        }
+
+        // OnSpawn
+        protected virtual void OnSpawn()
         {
         }
 
@@ -278,16 +277,6 @@ namespace Adberration
         #endregion
 
         #region Internal members
-
-        // Initialize
-        internal void Initialize()
-        {
-            if (!isInitialized)
-            {
-                isInitialized = true;
-                OnInitialize();
-            }
-        }
 
         // Read
         internal void Read(XmlNode node)
@@ -942,6 +931,13 @@ namespace Adberration
                 {
                     Remove(list[i]);
                 }
+            }
+
+            // Spawn
+            public void Spawn(Thing item)
+            {
+                Add(item);
+                item.OnSpawn();
             }
 
             // Sort

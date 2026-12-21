@@ -456,6 +456,10 @@ namespace Remizione
             if (sessionNode.Attributes[nameof(CycleManager.CycleRemainingTime)]?.Value is string cycleRemainingTimeValue)
                 cycleRemainingTime = XmlConvert.ToSingle(cycleRemainingTimeValue);
 
+            // CycleWorldTime
+            if (sessionNode.Attributes["CycleWorldTime"]?.Value is string cycleWorldTimeValue)
+                CycleManager.WorldTime = XmlConvert.ToSingle(cycleWorldTimeValue);
+
             CycleManager.SetCycle(currentCycle, cycleRemainingTime);
         }
 
@@ -605,6 +609,9 @@ namespace Remizione
 
             // CycleRemainingTime
             output.WriteAttributeString(nameof(CycleManager.CycleRemainingTime), XmlConvert.ToString(CycleManager.CycleRemainingTime));
+
+            // CycleWorldTime
+            output.WriteAttributeString("CycleWorldTime", XmlConvert.ToString(CycleManager.WorldTime));
 
             // DarkCycleCount
             output.WriteAttributeString(nameof(DarkCycleCount), XmlConvert.ToString(DarkCycleCount));
@@ -860,10 +867,12 @@ namespace Remizione
 
             CycleManager.SetCycle(Cycle.Light, skipTransition: true);
             LastBonfire.Room.Children.Add(Player);
-            foreach (var thing in LastBonfire.Room.Children.OfType<ITransientLight>())
+            /*
+            foreach (var thing in LastBonfire.Room.Children.OfType<TransientLight>())
             {
                 thing.Reset();
             }
+            */
 
             Player.Position = LastBonfire.GetApproachPosition(Player);
             Camera.Follow(Player, true);

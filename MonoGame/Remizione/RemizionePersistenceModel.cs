@@ -23,8 +23,7 @@ namespace Remizione
 
             // Bonfire
             persistentType = Track(typeof(Bonfire));
-            persistentType.Track(nameof(Bonfire.RemainingTime));
-            persistentType.Track(nameof(Bonfire.IsLit));
+            persistentType.Track(nameof(Bonfire.ExpiresAt));
 
             // CinearyUrn
             persistentType = Track(typeof(CineraryUrn));

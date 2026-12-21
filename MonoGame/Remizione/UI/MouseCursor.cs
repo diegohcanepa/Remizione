@@ -69,6 +69,9 @@ namespace Remizione
         // CanShowText
         private static bool CanShowText()
         {
+            if (CustomImage != null)
+                return true;
+
             return Icon is not MouseCursorIcon.Cross and not MouseCursorIcon.Wait;
         }
 
