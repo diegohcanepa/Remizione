@@ -778,7 +778,6 @@
             <key type="filename">SpearTrap-assets/SpearTrap03.png</key>
             <key type="filename">SpearTrap-assets/SpearTrap04.png</key>
             <key type="filename">SpearTrap-assets/SpearTrap05.png</key>
-            <key type="filename">SpearTrap-assets/SpearTrap06.png</key>
             <struct type="IndividualSpriteSettings">
                 <key>pivotPoint</key>
                 <point_f>0.5,0.5</point_f>

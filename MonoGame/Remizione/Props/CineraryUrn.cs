@@ -89,7 +89,7 @@ namespace Remizione
         {
             if (Ashes >= AshCost)
             {
-                if (Target == null || Action == CineraryUrnAction.None || Room is not { }  room)
+                if (Target == null || Action == CineraryUrnAction.None || Room is not { } room)
                     return;
 
                 Die();

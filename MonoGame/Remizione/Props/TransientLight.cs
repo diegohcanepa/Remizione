@@ -170,7 +170,7 @@ namespace Remizione
 
                 if (AttachedLight != null)
                 {
-                    AttachedLight.Unlit(immediate);                                      
+                    AttachedLight.Unlit(immediate);
                     AttachedLight.Scale = MinLightScale;
                 }
 
