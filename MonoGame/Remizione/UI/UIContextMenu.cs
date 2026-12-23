@@ -38,14 +38,6 @@ namespace Remizione
         // Refresh
         private void Refresh()
         {
-            int NewLine(RectangleF bbox)
-            {
-                var vOffset = (int)bbox.Height.Round(0);
-                Width = (int)MathHelper.Max(Width, bbox.Width).Round(0);
-                Height += vOffset;
-                return vOffset;
-            }
-
             Height = 0;
             Width = 0;
             var pos = Position;
@@ -53,12 +45,19 @@ namespace Remizione
             for (var i = 0; i < optionList.Count; i++)
             {
                 var option = optionList[i];
+                Width = MathHelper.Max(Width, option.BoundingBox.Width);
+                Height += option.BoundingBox.Height;
                 option.IsSelected = false;
                 option.Position = pos;
-                pos.Y += NewLine(option.BoundingBox) + OptionSpacing;
+                pos.Y += option.BoundingBox.Height + OptionSpacing;
             }
 
-            BoundingBox = new RectangleF(Position.X, Position.Y, Width, Height);
+            if (optionList.Count == 0)
+                BoundingBox = RectangleF.Empty;
+            else if (optionList.Count == 1)
+                BoundingBox = optionList[0].BoundingBox;
+            else
+                BoundingBox = RectangleF.Union(optionList[0].BoundingBox, optionList[^1].BoundingBox);
 
             if (SelectedIndex != -1)
                 optionList[SelectedIndex].IsSelected = true;
@@ -191,7 +190,7 @@ namespace Remizione
         }
 
         // Height
-        public int Height { get; private set; }
+        public float Height { get; private set; }
 
         // HoveredOption
         public UIContextMenuOption<T>? HoveredOption { get; private set; }
@@ -300,7 +299,7 @@ namespace Remizione
         public UIContextMenuOption<T>? SelectedOption => SelectedIndex == -1 ? null : optionList[SelectedIndex];
 
         // Width
-        public int Width { get; private set; }
+        public float Width { get; private set; }
 
         // X
         public float X

@@ -32,7 +32,7 @@ namespace Remizione
             this.menu = new UIContextMenu<int>(Fonts.CommonOutline)
             {
                 Alignment = HorizontalAlignment.Center,
-                OptionSpacing = 2,
+                OptionSpacing = 1.5f,
                 OptionColor = Colors.Button.Text,
                 OptionSelectedColor = Colors.Button.Hover,
                 OptionTextScale = ScaleInfo.Text.VeryLarge,
@@ -86,9 +86,9 @@ namespace Remizione
         {
             menu.X = Screen.Area.Center.X;
             menu.Y = Screen.HUDArea.Bottom - menu.BoundingBox.Height - 12;
-            bottomOrnament.Position = Screen.Area.GetPoint(RectanglePoint.Bottom, 0, -9);
+            bottomOrnament.Position = menu.BoundingBox.GetPoint(RectanglePoint.Bottom, 0, 2);
             topOrnament.X = bottomOrnament.X;
-            topOrnament.Y = menu.BoundingBox.Top - 3;
+            topOrnament.Y = menu.BoundingBox.Top - 2;
         }
 
         #endregion

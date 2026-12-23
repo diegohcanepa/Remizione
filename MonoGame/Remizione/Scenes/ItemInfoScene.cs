@@ -69,7 +69,7 @@ namespace Remizione
             };
 
             // Name text
-            this.nameText = new(Fonts.Common)
+            this.nameText = new(Fonts.CommonOutline)
             {
                 Color = Colors.Palette.Text,
                 PivotOrigin = RectanglePoint.Top,
@@ -79,7 +79,7 @@ namespace Remizione
             };
 
             // Effect
-            this.effectText = new(Fonts.Common)
+            this.effectText = new(Fonts.CommonOutline)
             {
                 Color = Colors.Inventory.EffectDescription,
                 MaximumWidth = 150,
@@ -108,7 +108,7 @@ namespace Remizione
             };
 
             // Perish state text
-            this.stateText = new(Fonts.Common)
+            this.stateText = new(Fonts.CommonOutline)
             {
                 Color = Colors.Palette.Text,
                 PivotOrigin = RectanglePoint.Left,
@@ -116,7 +116,7 @@ namespace Remizione
             };
 
             // Amount text
-            this.amountText = new(Fonts.Common)
+            this.amountText = new(Fonts.CommonOutline)
             {
                 Color = Colors.Palette.Text,
                 PivotOrigin = RectanglePoint.Left,
@@ -125,7 +125,7 @@ namespace Remizione
             };
 
             // Break chances text
-            this.breakChancesText = new(Fonts.Common)
+            this.breakChancesText = new(Fonts.CommonOutline)
             {
                 Color = Colors.Palette.Text,
                 PivotOrigin = RectanglePoint.Left,
