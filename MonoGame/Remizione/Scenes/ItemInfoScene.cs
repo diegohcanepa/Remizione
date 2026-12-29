@@ -164,7 +164,7 @@ namespace Remizione
         protected override void OnDraw(GameTime gameTime)
         {
             Game.SpriteBatch.Begin(Game.Camera);
-            background.Draw(gameTime);
+            //background.Draw(gameTime);
             imageSlot.Draw(gameTime);
             shadow.Draw(gameTime);
             image.Draw(gameTime);
@@ -198,9 +198,7 @@ namespace Remizione
         // OnHandleInput
         protected override HandleInputResult OnHandleInput(GameTime gameTime)
         {
-            if (backButton.TestPressed() ||
-                InputBindings.Back.IsPressed(PlayerIndex.One) ||
-                InputManager.DefaultPlayer.Mouse.IsRightButtonPressed())
+            if (backButton.TestPressed() || InputBindings.Back.IsPressed(PlayerIndex.One))
             {
                 Game.SceneManager.Pop();
                 Sound.Play(SoundNames.ButtonPress);

@@ -198,22 +198,6 @@
                 <key>scale9FromFile</key>
                 <false/>
             </struct>
-            <key type="filename">Chest-assets/Chest.png</key>
-            <key type="filename">Chest-assets/ChestShadow.png</key>
-            <struct type="IndividualSpriteSettings">
-                <key>pivotPoint</key>
-                <point_f>0.5,0.5</point_f>
-                <key>spriteScale</key>
-                <double>1</double>
-                <key>scale9Enabled</key>
-                <false/>
-                <key>scale9Borders</key>
-                <rect>4,4,8,7</rect>
-                <key>scale9Paddings</key>
-                <rect>4,4,8,7</rect>
-                <key>scale9FromFile</key>
-                <false/>
-            </struct>
             <key type="filename">CineraryUrn-assets/CineraryUrnDark.png</key>
             <key type="filename">CineraryUrn-assets/CineraryUrnLight.png</key>
             <key type="filename">GravestoneA-assets/GravestoneA01.png</key>
@@ -270,6 +254,9 @@
             </struct>
             <key type="filename">CineraryUrn-assets/CineraryUrnRemains3.png</key>
             <key type="filename">TreeA-assets/TreeARemains2.png</key>
+            <key type="filename">WoodenCrate-assets/WoodenCrateRemains2.png</key>
+            <key type="filename">WoodenCrate-assets/WoodenCrateRemains3.png</key>
+            <key type="filename">WoodenCrate-assets/WoodenCrateRemains4.png</key>
             <struct type="IndividualSpriteSettings">
                 <key>pivotPoint</key>
                 <point_f>0.5,0.5</point_f>
@@ -980,6 +967,51 @@
                 <key>scale9FromFile</key>
                 <false/>
             </struct>
+            <key type="filename">WoodenCrate-assets/WoodenCrate.png</key>
+            <struct type="IndividualSpriteSettings">
+                <key>pivotPoint</key>
+                <point_f>0.5,0.5</point_f>
+                <key>spriteScale</key>
+                <double>1</double>
+                <key>scale9Enabled</key>
+                <false/>
+                <key>scale9Borders</key>
+                <rect>3,3,7,6</rect>
+                <key>scale9Paddings</key>
+                <rect>3,3,7,6</rect>
+                <key>scale9FromFile</key>
+                <false/>
+            </struct>
+            <key type="filename">WoodenCrate-assets/WoodenCrateRemains1.png</key>
+            <struct type="IndividualSpriteSettings">
+                <key>pivotPoint</key>
+                <point_f>0.5,0.5</point_f>
+                <key>spriteScale</key>
+                <double>1</double>
+                <key>scale9Enabled</key>
+                <false/>
+                <key>scale9Borders</key>
+                <rect>1,0,1,1</rect>
+                <key>scale9Paddings</key>
+                <rect>1,0,1,1</rect>
+                <key>scale9FromFile</key>
+                <false/>
+            </struct>
+            <key type="filename">WoodenCrate-assets/WoodenCrateShadow.png</key>
+            <struct type="IndividualSpriteSettings">
+                <key>pivotPoint</key>
+                <point_f>0.5,0.5</point_f>
+                <key>spriteScale</key>
+                <double>1</double>
+                <key>scale9Enabled</key>
+                <false/>
+                <key>scale9Borders</key>
+                <rect>3,1,7,2</rect>
+                <key>scale9Paddings</key>
+                <rect>3,1,7,2</rect>
+                <key>scale9FromFile</key>
+                <false/>
+            </struct>
         </map>
         <key>fileLists</key>
         <map type="SpriteSheetMap">
@@ -1007,7 +1039,6 @@
                     <filename>CrossA-assets</filename>
                     <filename>CrossB-assets</filename>
                     <filename>CrossC-assets</filename>
-                    <filename>Chest-assets</filename>
                     <filename>Trunk-assets</filename>
                     <filename>LargeRockC-assets</filename>
                     <filename>TreeA-assets</filename>
@@ -1020,6 +1051,7 @@
                     <filename>Skull-assets</filename>
                     <filename>Wood-assets</filename>
                     <filename>SpearTrap-assets</filename>
+                    <filename>WoodenCrate-assets</filename>
                 </array>
             </struct>
         </map>

@@ -226,6 +226,7 @@
       "enum": [
         "Bonfire",
         "Ceiling",
+        "Crate",
         "Floor",
         "GateLever",
         "Grate",

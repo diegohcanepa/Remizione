@@ -23,5 +23,6 @@
     <PackageReference Include="MonoGame.Tool.FFprobe" Version="7.0.0.*" />
     <PackageReference Include="AssimpNetter" Version="6.0.5.0" ExcludeAssets="native;build" />
     <PackageReference Include="MonoGame.Library.Assimp" Version="6.0.5.*" />
+    <PackageReference Include="YamlDotNet" Version="18.1.2" />
   </ItemGroup>
 </Project>

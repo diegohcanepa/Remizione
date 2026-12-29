@@ -155,6 +155,7 @@ namespace Remizione
         {
             if (Room != null && remainsPieces?.Count > 0)
             {
+                
                 SpawnRemains(Room);
                 Unparent();
             }

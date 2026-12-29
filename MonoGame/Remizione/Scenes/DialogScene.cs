@@ -17,7 +17,7 @@ namespace Remizione
         private readonly Dialog dialog;
         private readonly UIContextMenu<int> menu;
         private readonly GameSession session;
-        private readonly Sprite topOrnament = new(Atlases.UI.GetImage("DialogOrnament")) { PivotOrigin = RectanglePoint.Bottom, Scale = ScaleInfo.UIElement.Small, Effects = Microsoft.Xna.Framework.Graphics.SpriteEffects.FlipVertically };
+        private readonly Sprite topOrnament = new(Atlases.UI.DialogOrnament) { PivotOrigin = RectanglePoint.Bottom, Scale = ScaleInfo.UIElement.Small, Effects = Microsoft.Xna.Framework.Graphics.SpriteEffects.FlipVertically };
 
         #endregion
 

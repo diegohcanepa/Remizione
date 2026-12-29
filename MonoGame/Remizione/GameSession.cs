@@ -578,7 +578,7 @@ namespace Remizione
                 {
                     if (Player.HeldProp == null)
                     {
-                        if (InventoryEnabled && InputManager.DefaultPlayer.Mouse.VirtualPosition.Y > 133)
+                        if (InventoryEnabled && InputManager.DefaultPlayer.Mouse.VirtualPosition.Y >= 134)
                         {
                             InteractionContext.HeldItem = null;
                             Overlays.ShowInventory();

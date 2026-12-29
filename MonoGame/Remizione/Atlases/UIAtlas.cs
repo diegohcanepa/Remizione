@@ -25,6 +25,7 @@ namespace Remizione
             CycleMeterMarker = this[nameof(CycleMeterMarker)];
             DialogArrowLarge = this[nameof(DialogArrowLarge)];
             DialogOptionBullet = this[nameof(DialogOptionBullet)];
+            DialogOrnament = this[nameof(DialogOrnament)];
             EchoBackground = this[nameof(EchoBackground)];
             FakeItem = this[nameof(FakeItem)];
             GrainBackground = this[nameof(GrainBackground)];
@@ -93,6 +94,9 @@ namespace Remizione
 
         // DialogOptionBullet
         public AtlasImage DialogOptionBullet { get; }
+
+        // DialogOrnament
+        public AtlasImage DialogOrnament { get; }
 
         // EchoBackground
         public AtlasImage EchoBackground { get; }

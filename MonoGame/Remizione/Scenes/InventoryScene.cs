@@ -97,7 +97,10 @@ namespace Remizione
                 }
                 else
                 {
-                    MouseCursor.InvalidClick();
+                    //MouseCursor.InvalidClick();
+                    Game.SceneManager.Pop();
+                    if (Session.Player != null)
+                        Session.InteractionData.ProcessPrimaryAction(Session.Player);
                 }
             }
 

@@ -111,7 +111,7 @@ namespace Remizione
             if (leftIcon.RenderImage != null)
             {
                 leftIcon.Opacity = currentOpacity;
-                leftIcon.Position = messageText.BoundingBox.GetPoint(RectanglePoint.Left, -1, 0);
+                leftIcon.Position = messageText.BoundingBox.GetPoint(RectanglePoint.Left, -1, -1);
             }
 
             if (topIcon.RenderImage != null)

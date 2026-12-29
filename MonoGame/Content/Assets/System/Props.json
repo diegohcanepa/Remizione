@@ -96,6 +96,26 @@
       "tags": [
         "Tree"
       ]
-    }
+    },
+    {
+      "name": "WoodenCrate",
+      "baseDropChance": 0.5,
+      "unlockMode": "DarkCycles",
+      "requiredDarkCycles": 1,
+      "hp": 2,
+      "tags": [
+        "Crate"
+      ],
+      "lootPool": [
+        {
+          "item": "SulfurStone",
+          "weight": 50
+        },
+        {
+          "item": "<Nothing>",
+          "weight": 200
+        }
+      ]    
+    }    
   ]
 }
